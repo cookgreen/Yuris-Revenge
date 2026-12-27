@@ -29,10 +29,12 @@ jobs:
         run: .\make.cmd engine
       - name: Validate content installer
         if: runner.os == 'Linux'
-        run: Mod=yr-content ./utility.sh --check-yaml
+        run: Mod=yr-content ./utility.sh --resolved-rules World
       - name: Validate content installer (Windows)
         if: runner.os == 'Windows'
-        run: .\utility.cmd yr-content --check-yaml
+        run: .\utility.cmd yr-content --resolved-rules World
+      - name: Validate content sources with OpenRA ModContent
+        run: dotnet run --project tests/Installer -c Release
       - name: Compile all YR sources
         if: always() && !cancelled() && hashFiles('engine/bin/OpenRA.Utility.dll') != ''
         run: dotnet build OpenRA.Mods.YR.sln -c Release --nologo

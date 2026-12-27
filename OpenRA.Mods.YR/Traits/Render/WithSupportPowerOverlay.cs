@@ -42,8 +42,7 @@ namespace OpenRA.Mods.YR.Traits.Render
         private SupportPowerManager supportPowerManager;
         private IEnumerable<SupportPowerInstance> powers;
         private string key;
-        private ConditionManager conditionManager;
-        private int conditionToken = ConditionManager.InvalidConditionToken;
+        private int conditionToken = Actor.InvalidConditionToken;
 		private Animation overlay;
 		bool buildComplete;
 		bool visible;
@@ -69,7 +68,6 @@ namespace OpenRA.Mods.YR.Traits.Render
 
         protected override void Created(Actor self)
 		{
-			conditionManager = self.Trait<ConditionManager>();
 
 			base.Created(self);
         }

@@ -58,8 +58,7 @@ namespace OpenRA.Mods.YR.Traits
 	{
 		public new MissileSpawnerMasterInfo Info { get; private set; }
 
-		ConditionManager conditionManager;
-		int loadedConditionToken = ConditionManager.InvalidConditionToken;
+		int loadedConditionToken = Actor.InvalidConditionToken;
 
 		//// Stack<int> loadedTokens = new Stack<int>();
 
@@ -73,12 +72,11 @@ namespace OpenRA.Mods.YR.Traits
 		protected override void Created(Actor self)
 		{
 			base.Created(self);
-			conditionManager = self.Trait<ConditionManager>();
 
 			if (!string.IsNullOrEmpty(Info.LoadedCondition) &&
-				loadedConditionToken == ConditionManager.InvalidConditionToken)
+				loadedConditionToken == Actor.InvalidConditionToken)
 			{
-				loadedConditionToken = conditionManager.GrantCondition(self, 
+				loadedConditionToken = self.GrantCondition(
 					Info.LoadedCondition);
 			}
 		}
@@ -89,11 +87,11 @@ namespace OpenRA.Mods.YR.Traits
 			return;
 		}
 
-		void INotifyAttack.PreparingAttack(Actor self, Target target, Armament a, Barrel barrel) { }
+		void INotifyAttack.PreparingAttack(Actor self, in Target target, Armament a, Barrel barrel) { }
 
 		// The rate of fire of the dummy weapon determines the launch cycle as each shot
 		// invokes Attacking()
-		void INotifyAttack.Attacking(Actor self, Target target, Armament a, Barrel barrel)
+		void INotifyAttack.Attacking(Actor self, in Target target, Armament a, Barrel barrel)
 		{
 			if (IsTraitDisabled)
 				return;
@@ -170,9 +168,9 @@ namespace OpenRA.Mods.YR.Traits
 					Replenish(self, SlaveEntries);
 
 					if (!string.IsNullOrEmpty(Info.LoadedCondition) &&
-						loadedConditionToken == ConditionManager.InvalidConditionToken)
+						loadedConditionToken == Actor.InvalidConditionToken)
 					{
-						loadedConditionToken = conditionManager.GrantCondition(self, Info.LoadedCondition);
+						loadedConditionToken = self.GrantCondition(Info.LoadedCondition);
 					}
 
 					// If there's something left to spawn, restart the timer.
@@ -181,9 +179,9 @@ namespace OpenRA.Mods.YR.Traits
 				}
 				else
 				{
-					if (loadedConditionToken != ConditionManager.InvalidConditionToken)
+					if (loadedConditionToken != Actor.InvalidConditionToken)
 					{
-						loadedConditionToken = conditionManager.RevokeCondition(self, loadedConditionToken);
+						loadedConditionToken = self.RevokeCondition(loadedConditionToken);
 					}
 				}
 			}

@@ -35,7 +35,7 @@ namespace OpenRA.Mods.YR.Traits.Conditions
     /// <summary>
     /// This kind of weapon can grant a external condition to the victim
     /// </summary>
-    public class GrantExternalConditionWeaponInfo : ITraitInfo
+    public class GrantExternalConditionWeaponInfo : TraitInfo
     {
         [FieldLoader.Require]
         [Desc("The condition to apply. Must be included in the target actor's ExternalConditions list.")]
@@ -60,7 +60,7 @@ namespace OpenRA.Mods.YR.Traits.Conditions
         [Desc("Range of the damage")]
         public readonly int DamageRange = 1;
 
-        public object Create(ActorInitializer init)
+        public override object Create(ActorInitializer init)
         {
             return new GrantExternalConditionWeapon(init, this);
         }
@@ -76,7 +76,7 @@ namespace OpenRA.Mods.YR.Traits.Conditions
             self = init.Self;
         }
 
-        public void Attacking(Actor self, Target target, Armament a, Barrel barrel)
+        public void Attacking(Actor self, in Target target, Armament a, Barrel barrel)
         {
             if (a.Info.Name != info.ArmamentName)
                 return;
@@ -119,7 +119,7 @@ namespace OpenRA.Mods.YR.Traits.Conditions
             }
         }
 
-        public void PreparingAttack(Actor self, Target target, Armament a, Barrel barrel) { }
+        public void PreparingAttack(Actor self, in Target target, Armament a, Barrel barrel) { }
 
         public void Tick(Actor self)
         {

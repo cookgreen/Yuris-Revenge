@@ -39,7 +39,7 @@ namespace OpenRA.Mods.YR.Warheads
         private Actor actor;
         private TypeDictionary typeDic;
         private string[] excludeActors;
-        public override void DoImpact(Target target, WarheadArgs args)
+        public override void DoImpact(in Target target, WarheadArgs args)
         {
             var firedBy = args.SourceActor;
 

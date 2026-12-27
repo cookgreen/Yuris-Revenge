@@ -56,7 +56,7 @@ namespace OpenRA.Mods.AS.Traits
 		public override object Create(ActorInitializer init) { return new ChronoResourceDelivery(init.Self, this); }
 	}
 
-	public class ChronoResourceDelivery : ConditionalTrait<ChronoResourceDeliveryInfo>, INotifyHarvesterAction, ITick
+	public class ChronoResourceDelivery : ConditionalTrait<ChronoResourceDeliveryInfo>, INotifyHarvestAction, INotifyDockClientMoving, ITick
 	{
 		CPos? destination = null;
 		CPos harvestedField;
@@ -85,9 +85,9 @@ namespace OpenRA.Mods.AS.Traits
 			Reset();
 		}
 
-		public void MovingToRefinery(Actor self, Actor refineryActor)
+		public void MovingToDock(Actor self, Actor refineryActor, IDockHost host)
 		{
-			var deliverypos = refineryActor.Location + refineryActor.Trait<IAcceptResources>().DeliveryOffset;
+			var deliverypos = self.World.Map.CellContaining(host.DockPosition);
 
 			if (destination != null && destination.Value != deliverypos)
 				ticksTillCheck = 0;
@@ -102,7 +102,7 @@ namespace OpenRA.Mods.AS.Traits
 			Reset();
 		}
 
-		public void Harvested(Actor self, ResourceType resource) { }
+		public void Harvested(Actor self, string resource) { }
 		public void Docked() { }
 		public void Undocked() { }
 

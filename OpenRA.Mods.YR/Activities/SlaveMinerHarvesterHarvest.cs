@@ -41,7 +41,6 @@ namespace OpenRA.Mods.YR.Activities
 		private readonly MobileInfo mobileInfo;
 		private readonly ResourceClaimLayer claimLayer;
 		private readonly IPathFinder pathFinder;
-		private readonly DomainIndex domainIndex;
 		private readonly GrantConditionOnDeploy deploy;
 		private readonly Transforms tranforms;
 		private CPos deployDestPosition;
@@ -57,7 +56,6 @@ namespace OpenRA.Mods.YR.Activities
 			deploy = self.Trait<GrantConditionOnDeploy>();
 			claimLayer = self.World.WorldActor.TraitOrDefault<ResourceClaimLayer>();
 			pathFinder = self.World.WorldActor.Trait<IPathFinder>();
-			domainIndex = self.World.WorldActor.Trait<DomainIndex>();
             tranforms = self.Trait<Transforms>();
 			ChildHasPriority = false;
         }
@@ -100,7 +98,7 @@ namespace OpenRA.Mods.YR.Activities
 			}
 
 			// TODO: The harvest-deliver-return sequence is a horrible mess of duplicated code and edge-cases
-			var notify = self.TraitsImplementing<INotifyHarvesterAction>();
+			var notify = self.TraitsImplementing<INotifyHarvestAction>();
 			foreach (var n in notify)
 				n.MovingToResources(self, deployPosition.Value);
 
@@ -258,8 +256,7 @@ namespace OpenRA.Mods.YR.Activities
 			// var passable = (uint)mobileInfo.GetMovementClass(self.World.Map.Rules.TileSet);
 			List<CPos> path;
 			using (var search = PathSearch.Search(self.World, mobile.Locomotor, self, BlockedByActor.All,
-				loc => domainIndex.IsPassable(self.Location, loc, mobileInfo.LocomotorInfo)
-					&& harv.CanHarvestCell(self, loc) && claimLayer.CanClaimCell(self, loc))
+				loc => harv.CanHarvestCell(self, loc) && claimLayer.CanClaimCell(self, loc))
 				.WithCustomCost(loc =>
 				{
 					if ((avoidCell.HasValue && loc == avoidCell.Value) ||

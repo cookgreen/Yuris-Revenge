@@ -39,7 +39,6 @@ namespace OpenRA.Mods.YR.Activities
 		readonly SlaveMinerMasterInfo harvInfo;
 		readonly ResourceClaimLayer claimLayer;
 		readonly IPathFinder pathFinder;
-		readonly DomainIndex domainIndex;
         int lastScanRange = 1;
 
 		CPos? avoidCell;
@@ -50,7 +49,6 @@ namespace OpenRA.Mods.YR.Activities
 			harvInfo = self.Info.TraitInfo<SlaveMinerMasterInfo>();
 			claimLayer = self.World.WorldActor.TraitOrDefault<ResourceClaimLayer>();
 			pathFinder = self.World.WorldActor.Trait<IPathFinder>();
-			domainIndex = self.World.WorldActor.Trait<DomainIndex>();
             lastScanRange = harvInfo.LongScanRadius;
 			ChildHasPriority = false;
 		}
@@ -150,8 +148,7 @@ namespace OpenRA.Mods.YR.Activities
                 // var passable = (uint)mobileInfo.GetMovementClass(self.World.Map.Rules.TileSet);
                 List<CPos> path;
                 using (var search = PathSearch.Search(self.World, mobile.Locomotor, self, BlockedByActor.All,
-                    loc => domainIndex.IsPassable(self.Location, loc, mobileInfo.LocomotorInfo)
-                        && harv.CanHarvestCell(self, loc) && claimLayer.CanClaimCell(self, loc))
+                    loc => harv.CanHarvestCell(self, loc) && claimLayer.CanClaimCell(self, loc))
                     .WithCustomCost(loc =>
                     {
                         if ((avoidCell.HasValue && loc == avoidCell.Value) ||

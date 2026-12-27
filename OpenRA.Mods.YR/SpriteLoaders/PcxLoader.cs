@@ -28,7 +28,7 @@ namespace OpenRA.Mods.YR.SpriteLoaders
 				}
 			}
 		}
-		public bool TryParseSprite(Stream s, out ISpriteFrame[] frames, out TypeDictionary metadata)
+		public bool TryParseSprite(Stream s, string filename, out ISpriteFrame[] frames, out TypeDictionary metadata)
 		{
 			frames = new ISpriteFrame[1];
 			metadata = new TypeDictionary();

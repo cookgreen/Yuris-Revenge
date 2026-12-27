@@ -71,7 +71,7 @@ namespace OpenRA.Mods.AS.Warheads
 			}
 		}
 
-		public override void DoImpact(Target target, WarheadArgs args)
+		public override void DoImpact(in Target target, WarheadArgs args)
 		{
 			var firedBy = args.SourceActor;
 
@@ -102,13 +102,13 @@ namespace OpenRA.Mods.AS.Warheads
 				// Immobile does not offer a check directly if the actor can exist in a position.
 				// It also crashes the game if it's actor's created without a LocationInit.
 				// See AS/Engine#84.
-				if (ai.HasTraitInfo<ImmobileInfo>())
+				var occupied = ai.TraitInfoOrDefault<IOccupySpaceInfo>();
+				if (occupied != null && occupied.GetType().Name == "ImmobileInfo")
 				{
-					var immobileInfo = ai.TraitInfo<ImmobileInfo>();
 
 					while (cell.MoveNext())
 					{
-						if (!immobileInfo.OccupiesSpace || !firedBy.World.ActorMap.GetActorsAt(cell.Current).Any())
+						if (occupied.OccupiedCells(ai, cell.Current).Count == 0 || !firedBy.World.ActorMap.GetActorsAt(cell.Current).Any())
 						{
 							td.Add(new LocationInit(cell.Current));
 							var immobileunit = firedBy.World.CreateActor(false, a.ToLowerInvariant(), td);

@@ -23,7 +23,7 @@ using Color = OpenRA.Primitives.Color;
 namespace OpenRA.Mods.YR.Traits
 {
     using GUtil = OpenRA.Graphics.Util;
-    public class EnvironmentPaletteEffectInfo : ITraitInfo
+    public class EnvironmentPaletteEffectInfo : TraitInfo
     {
         public readonly string[] ExcludePalette = { "cursor", "chrome", "colorpicker", "fog", "shroud", "effect" };
 
@@ -37,7 +37,7 @@ namespace OpenRA.Mods.YR.Traits
         [Desc("Set this when using multiple independent flash effects.")]
         public readonly string Type = null;
 
-        public object Create(ActorInitializer init) { return new EnvironmentPaletteEffect(this); }
+        public override object Create(ActorInitializer init) { return new EnvironmentPaletteEffect(this); }
     }
 
     public class EnvironmentPaletteEffect : IPaletteModifier, ITick

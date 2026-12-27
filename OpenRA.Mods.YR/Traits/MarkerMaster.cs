@@ -83,7 +83,6 @@ namespace OpenRA.Mods.YR.Traits
         public new MarkerMasterInfo Info { get; private set; }
 
         CarrierSlaveEntry[] slaveEntries;
-        ConditionManager conditionManager;
 
         Stack<int> loadedTokens = new Stack<int>();
 
@@ -119,7 +118,6 @@ namespace OpenRA.Mods.YR.Traits
         protected override void Created(Actor self)
         {
             base.Created(self);
-            conditionManager = self.Trait<ConditionManager>();
         }
 
         public override BaseSpawnerSlaveEntry[] CreateSlaveEntries(BaseSpawnerMasterInfo info)
@@ -142,11 +140,11 @@ namespace OpenRA.Mods.YR.Traits
             se.SpawnerSlave = slave.Trait<MarkerSlave>();
         }
 
-        void INotifyAttack.PreparingAttack(Actor self, Target target, Armament a, Barrel barrel) { }
+        void INotifyAttack.PreparingAttack(Actor self, in Target target, Armament a, Barrel barrel) { }
 
         // The rate of fire of the dummy weapon determines the launch cycle as each shot
         // invokes Attacking()
-        void INotifyAttack.Attacking(Actor self, Target target, Armament a, Barrel barrel)
+        void INotifyAttack.Attacking(Actor self, in Target target, Armament a, Barrel barrel)
         {
             if (IsTraitDisabled)
                 return;
@@ -177,7 +175,7 @@ namespace OpenRA.Mods.YR.Traits
 			// Launching condition is timed, so not saving the token.
 			if (Info.LaunchingCondition != null)
 			{
-				conditionManager.GrantCondition(self, Info.LaunchingCondition/*, Info.LaunchingTicks*/);
+				self.GrantCondition(Info.LaunchingCondition/*, Info.LaunchingTicks*/);
 			}
 
             //Spawn the attackers into world
@@ -301,11 +299,11 @@ namespace OpenRA.Mods.YR.Traits
 				slaveEntry.RearmTicks = Info.RearmTicks;
 
 				string spawnContainCondition;
-				if (conditionManager != null && Info.SpawnContainConditions.TryGetValue(a.Info.Name, out spawnContainCondition))
-					spawnContainTokens.GetOrAdd(a.Info.Name).Push(conditionManager.GrantCondition(self, spawnContainCondition));
+				if (Info.SpawnContainConditions.TryGetValue(a.Info.Name, out spawnContainCondition))
+					spawnContainTokens.GetOrAdd(a.Info.Name).Push(self.GrantCondition(spawnContainCondition));
 
-				if (conditionManager != null && !string.IsNullOrEmpty(Info.LoadedCondition))
-					loadedTokens.Push(conditionManager.GrantCondition(self, Info.LoadedCondition));
+				if (!string.IsNullOrEmpty(Info.LoadedCondition))
+					loadedTokens.Push(self.GrantCondition(Info.LoadedCondition));
 			}
         }
 

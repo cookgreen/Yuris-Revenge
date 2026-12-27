@@ -16,7 +16,7 @@ using OpenRA.Mods.Common.Graphics;
 using OpenRA.Mods.Common.Traits.Render;
 using OpenRA.Traits;
 using OpenRA.Mods.Common.Traits;
-using OpenRA;
+using OpenRA.Orders;
 
 namespace OpenRA.Mods.YR.Traits
 {
@@ -184,6 +184,8 @@ namespace OpenRA.Mods.YR.Traits
 				return power.UnitsInRange(cell).Any() ? power.info.Cursor : power.info.BlockedCursor;
 			}
 
+            public void SelectionChanged(World world, IEnumerable<Actor> selected) { }
+
             public void Deactivate()
             {
             }
@@ -195,7 +197,14 @@ namespace OpenRA.Mods.YR.Traits
 
 			public IEnumerable<IRenderable> RenderAnnotations(WorldRenderer wr, World world)
 			{
-				throw new System.NotImplementedException();
+				var xy = wr.Viewport.ViewToWorld(Viewport.LastMousePos);
+				foreach (var unit in power.UnitsInRange(xy))
+				{
+					var decorations = unit.TraitsImplementing<ISelectionDecorations>().FirstEnabledTraitOrDefault();
+					if (decorations != null)
+						foreach (var d in decorations.RenderSelectionAnnotations(unit, wr, Primitives.Color.Red))
+							yield return d;
+				}
 			}
 		}
 	}

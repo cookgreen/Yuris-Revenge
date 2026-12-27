@@ -37,7 +37,7 @@ namespace OpenRA.Mods.AS.Traits.Render
 				facing = init.Get<DynamicFacingInit, Func<int>>();
 			else
 			{
-				var f = init.Contains<FacingInit>() ? init.Get<FacingInit, int>() : 0;
+				var f = init.Contains<FacingInit>() ? init.GetValue<FacingInit, int>() : 0;
 				facing = () => f;
 			}
 

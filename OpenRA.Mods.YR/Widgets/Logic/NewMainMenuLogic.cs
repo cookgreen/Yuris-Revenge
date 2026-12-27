@@ -50,21 +50,21 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
 		// Increment the version number when adding new stats
 		const int SystemInformationVersion = 3;
-		Dictionary<string, Pair<string, string>> GetSystemInformation()
+		Dictionary<string, (string, string)> GetSystemInformation()
 		{
 			var lang = System.Globalization.CultureInfo.InstalledUICulture.TwoLetterISOLanguageName;
-			return new Dictionary<string, Pair<string, string>>()
+			return new Dictionary<string, (string, string)>()
 			{
-				{ "id", Pair.New("Anonymous ID", Game.Settings.Debug.UUID) },
-				{ "platform", Pair.New("OS Type", Platform.CurrentPlatform.ToString()) },
-				{ "os", Pair.New("OS Version", Environment.OSVersion.ToString()) },
-				{ "x64", Pair.New("OS is 64 bit", Environment.Is64BitOperatingSystem.ToString()) },
-				{ "x64process", Pair.New("Process is 64 bit", Environment.Is64BitProcess.ToString()) },
-				{ "runtime", Pair.New(".NET Runtime", Platform.RuntimeVersion) },
-				{ "gl", Pair.New("OpenGL Version", Game.Renderer.GLVersion) },
-				{ "windowsize", Pair.New("Window Size", "{0}x{1}".F(Game.Renderer.Resolution.Width, Game.Renderer.Resolution.Height)) },
-				{ "windowscale", Pair.New("Window Scale", Game.Renderer.WindowScale.ToString("F2", CultureInfo.InvariantCulture)) },
-				{ "lang", Pair.New("System Language", lang) }
+				{ "id", ("Anonymous ID", Game.Settings.Debug.UUID) },
+				{ "platform", ("OS Type", Platform.CurrentPlatform.ToString()) },
+				{ "os", ("OS Version", Environment.OSVersion.ToString()) },
+				{ "x64", ("OS is 64 bit", Environment.Is64BitOperatingSystem.ToString()) },
+				{ "x64process", ("Process is 64 bit", Environment.Is64BitProcess.ToString()) },
+				{ "runtime", (".NET Runtime", Platform.RuntimeVersion) },
+				{ "gl", ("OpenGL Version", Game.Renderer.GLVersion) },
+				{ "windowsize", ("Window Size", "{0}x{1}".F(Game.Renderer.Resolution.Width, Game.Renderer.Resolution.Height)) },
+				{ "windowscale", ("Window Scale", Game.Renderer.WindowScale.ToString("F2", CultureInfo.InvariantCulture)) },
+				{ "lang", ("System Language", lang) }
 			};
 		}
 
@@ -291,7 +291,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 				foreach (var info in GetSystemInformation().Values)
 				{
 					var label = template.Clone() as LabelWidget;
-					var text = info.First + ": " + info.Second;
+					var text = info.Item1 + ": " + info.Item2;
 					label.GetText = () => text;
 					sysInfoData.AddChild(label);
 				}
@@ -346,7 +346,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 						if (Game.Settings.Debug.SendSystemInformation)
 							newsURL += "&sysinfoversion={0}&".F(SystemInformationVersion)
 								+ GetSystemInformation()
-								.Select(kv => kv.Key + "=" + Uri.EscapeUriString(kv.Value.Second))
+								.Select(kv => kv.Key + "=" + Uri.EscapeUriString(kv.Value.Item2))
 								.JoinWith("&");
 
 						new Download(newsURL, cacheFile, e => { },

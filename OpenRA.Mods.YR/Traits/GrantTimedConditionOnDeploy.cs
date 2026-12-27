@@ -23,7 +23,7 @@ using Color = OpenRA.Primitives.Color;
 
 namespace OpenRA.Mods.RA2.Traits
 {
-	public class GrantTimedConditionOnDeployInfo : ITraitInfo
+	public class GrantTimedConditionOnDeployInfo : TraitInfo
 	{
 		[GrantedConditionReference]
 		[Desc("The condition granted during deploying.")]
@@ -68,7 +68,7 @@ namespace OpenRA.Mods.RA2.Traits
 		public readonly Color ChargingColor = Color.DarkRed;
 		public readonly Color DischargingColor = Color.DarkMagenta;
 
-		public object Create(ActorInitializer init) { return new GrantTimedConditionOnDeploy(init, this); }
+		public override object Create(ActorInitializer init) { return new GrantTimedConditionOnDeploy(init, this); }
 	}
 
 	public enum TimedDeployState { Charging, Ready, Active, Deploying, Undeploying }
@@ -79,10 +79,9 @@ namespace OpenRA.Mods.RA2.Traits
 		readonly GrantTimedConditionOnDeployInfo info;
 		readonly bool canTurn;
 		readonly Lazy<WithSpriteBody> body;
-		int deployedToken = ConditionManager.InvalidConditionToken;
-		int deployingToken = ConditionManager.InvalidConditionToken;
+		int deployedToken = Actor.InvalidConditionToken;
+		int deployingToken = Actor.InvalidConditionToken;
 
-		ConditionManager manager;
 		[Sync] int ticks;
 		TimedDeployState deployState;
 
@@ -96,7 +95,6 @@ namespace OpenRA.Mods.RA2.Traits
 
 		void INotifyCreated.Created(Actor self)
 		{
-			manager = self.Trait<ConditionManager>();
 
 			if (info.StartsFullyCharged)
 			{
@@ -121,7 +119,7 @@ namespace OpenRA.Mods.RA2.Traits
 				() => IsCursorBlocked() ? info.DeployBlockedCursor : info.DeployCursor); }
 		}
 
-		Order IIssueOrder.IssueOrder(Actor self, IOrderTargeter order, Target target, bool queued)
+		Order IIssueOrder.IssueOrder(Actor self, IOrderTargeter order, in Target target, bool queued)
 		{
 			if (order.OrderID == "GrantTimedConditionOnDeploy")
 				return new Order(order.OrderID, self, queued);
@@ -171,19 +169,19 @@ namespace OpenRA.Mods.RA2.Traits
 				OnDeployCompleted();
 			else
 			{
-				if (manager != null && !string.IsNullOrEmpty(info.DeployingCondition) && deployingToken == ConditionManager.InvalidConditionToken)
-					deployingToken = manager.GrantCondition(self, info.DeployingCondition);
+				if (!string.IsNullOrEmpty(info.DeployingCondition) && deployingToken == Actor.InvalidConditionToken)
+					deployingToken = self.GrantCondition(info.DeployingCondition);
 				body.Value.PlayCustomAnimation(self, info.DeployAnimation, OnDeployCompleted);
 			}
 		}
 
 		void OnDeployCompleted()
 		{
-			if (manager != null && !string.IsNullOrEmpty(info.DeployedCondition) && deployedToken == ConditionManager.InvalidConditionToken)
-				deployedToken = manager.GrantCondition(self, info.DeployedCondition);
+			if (!string.IsNullOrEmpty(info.DeployedCondition) && deployedToken == Actor.InvalidConditionToken)
+				deployedToken = self.GrantCondition(info.DeployedCondition);
 
-			if (deployingToken != ConditionManager.InvalidConditionToken)
-				deployingToken = manager.RevokeCondition(self, deployingToken);
+			if (deployingToken != Actor.InvalidConditionToken)
+				deployingToken = self.RevokeCondition(deployingToken);
 
 			deployState = TimedDeployState.Active;
 		}
@@ -199,19 +197,19 @@ namespace OpenRA.Mods.RA2.Traits
 				OnUndeployCompleted();
 			else
 			{
-				if (manager != null && !string.IsNullOrEmpty(info.DeployingCondition) && deployingToken == ConditionManager.InvalidConditionToken)
-					deployingToken = manager.GrantCondition(self, info.DeployingCondition);
+				if (!string.IsNullOrEmpty(info.DeployingCondition) && deployingToken == Actor.InvalidConditionToken)
+					deployingToken = self.GrantCondition(info.DeployingCondition);
 				body.Value.PlayCustomAnimation(self, info.UndeployAnimation, OnUndeployCompleted);
 			}
 		}
 
 		void OnUndeployCompleted()
 		{
-			if (deployedToken != ConditionManager.InvalidConditionToken)
-				deployedToken = manager.RevokeCondition(self, deployedToken);
+			if (deployedToken != Actor.InvalidConditionToken)
+				deployedToken = self.RevokeCondition(deployedToken);
 
-			if (deployingToken != ConditionManager.InvalidConditionToken)
-				deployingToken = manager.RevokeCondition(self, deployingToken);
+			if (deployingToken != Actor.InvalidConditionToken)
+				deployingToken = self.RevokeCondition(deployingToken);
 
 			deployState = TimedDeployState.Charging;
 			ticks = info.CooldownTicks;

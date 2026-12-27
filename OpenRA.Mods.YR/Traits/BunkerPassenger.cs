@@ -52,7 +52,6 @@ namespace OpenRA.Mods.YR.Traits
 	public class BunkerPassenger : ConditionalTrait<BunkerPassengerInfo>, IIssueOrder, IResolveOrder, IOrderVoice, INotifyRemovedFromWorld
 	{
 		public readonly BunkerPassengerInfo info;
-        private ConditionManager conditionManager;
         private Actor self;
         private int bunkeredCondToken;
 		public BunkerPassenger(ActorInitializer init, BunkerPassengerInfo info) : base(info)
@@ -70,27 +69,26 @@ namespace OpenRA.Mods.YR.Traits
 
         protected override void Created(Actor self)
         {
-            conditionManager = self.Trait<ConditionManager>();
 
             base.Created(self);
         }
 
         public void GrantCondition()
         {
-            bunkeredCondToken = conditionManager.GrantCondition(self, info.GrantBunkerCondition);
+            bunkeredCondToken = self.GrantCondition(info.GrantBunkerCondition);
         }
 
         public void RevokeCondition()
         {
-            if (bunkeredCondToken == ConditionManager.InvalidConditionToken)
+            if (bunkeredCondToken == Actor.InvalidConditionToken)
             {
                 return;
             }
-            if (!conditionManager.TokenValid(self, bunkeredCondToken))
+            if (!self.TokenValid(bunkeredCondToken))
             {
                 return;
             }
-            bunkeredCondToken = conditionManager.RevokeCondition(self, bunkeredCondToken);
+            bunkeredCondToken = self.RevokeCondition(bunkeredCondToken);
         }
 
         public Actor Transport;
@@ -98,7 +96,7 @@ namespace OpenRA.Mods.YR.Traits
 
 		public IEnumerable<IOrderTargeter> Orders { get; private set; }
 
-		public Order IssueOrder(Actor self, IOrderTargeter order, Target target, bool queued)
+		public Order IssueOrder(Actor self, IOrderTargeter order, in Target target, bool queued)
 		{
 			if (order.OrderID == "EnterBunker" || order.OrderID == "EnterBunkers")
 				return new Order(order.OrderID, self, target, queued);

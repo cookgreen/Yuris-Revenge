@@ -78,15 +78,14 @@ namespace OpenRA.Mods.YR.Traits
 
 	public class Tractable : ConditionalTrait<TractableInfo>, INotifyCreated, ITick
 	{
-		int airborneToken = ConditionManager.InvalidConditionToken;
-		int tractingToken = ConditionManager.InvalidConditionToken;
-		int cruisingToken = ConditionManager.InvalidConditionToken;
+		int airborneToken = Actor.InvalidConditionToken;
+		int tractingToken = Actor.InvalidConditionToken;
+		int cruisingToken = Actor.InvalidConditionToken;
 		int cruiseSpeedMultiplier = 1;
 		Actor tractor;
 		IMove tractorMove;
 		IPositionable positionable;
 		IOccupySpace ios;
-		ConditionManager conditionManager;
 
 		int timeoutTicks = 0;
 
@@ -99,7 +98,6 @@ namespace OpenRA.Mods.YR.Traits
 
 		void INotifyCreated.Created(Actor self)
 		{
-			conditionManager = self.TraitOrDefault<ConditionManager>();
 			positionable = self.TraitOrDefault<IPositionable>();
 			ios = self.TraitOrDefault<IOccupySpace>();
 		}
@@ -219,8 +217,8 @@ namespace OpenRA.Mods.YR.Traits
 
 			this.tractor = tractor;
 			tractorMove = tractor.TraitOrDefault<IMove>();
-			if (conditionManager != null && !string.IsNullOrEmpty(Info.TractingCondition) && tractingToken == ConditionManager.InvalidConditionToken)
-				tractingToken = conditionManager.GrantCondition(self, Info.TractingCondition);
+			if (!string.IsNullOrEmpty(Info.TractingCondition) && tractingToken == Actor.InvalidConditionToken)
+				tractingToken = self.GrantCondition(Info.TractingCondition);
 		}
 
 		public void EndTract(Actor self)
@@ -231,8 +229,8 @@ namespace OpenRA.Mods.YR.Traits
 		#region altitudes
 		public void RevokeTractingCondition(Actor self)
 		{
-			if (conditionManager != null && tractingToken != ConditionManager.InvalidConditionToken)
-				tractingToken = conditionManager.RevokeCondition(self, tractingToken);
+			if (tractingToken != Actor.InvalidConditionToken)
+				tractingToken = self.RevokeCondition(tractingToken);
 		}
 
 		// CnP from Aircraft.cs
@@ -242,8 +240,8 @@ namespace OpenRA.Mods.YR.Traits
 				return;
 
 			airborne = true;
-			if (conditionManager != null && !string.IsNullOrEmpty(Info.AirborneCondition) && airborneToken == ConditionManager.InvalidConditionToken)
-				airborneToken = conditionManager.GrantCondition(self, Info.AirborneCondition);
+			if (!string.IsNullOrEmpty(Info.AirborneCondition) && airborneToken == Actor.InvalidConditionToken)
+				airborneToken = self.GrantCondition(Info.AirborneCondition);
 		}
 
 		// CnP from Aircraft.cs
@@ -253,8 +251,8 @@ namespace OpenRA.Mods.YR.Traits
 				return;
 
 			airborne = false;
-			if (conditionManager != null && airborneToken != ConditionManager.InvalidConditionToken)
-				airborneToken = conditionManager.RevokeCondition(self, airborneToken);
+			if (airborneToken != Actor.InvalidConditionToken)
+				airborneToken = self.RevokeCondition(airborneToken);
 		}
 
 		// CnP from Aircraft.cs
@@ -264,8 +262,8 @@ namespace OpenRA.Mods.YR.Traits
 				return;
 
 			cruising = true;
-			if (conditionManager != null && !string.IsNullOrEmpty(Info.CruisingCondition) && cruisingToken == ConditionManager.InvalidConditionToken)
-				cruisingToken = conditionManager.GrantCondition(self, Info.CruisingCondition);
+			if (!string.IsNullOrEmpty(Info.CruisingCondition) && cruisingToken == Actor.InvalidConditionToken)
+				cruisingToken = self.GrantCondition(Info.CruisingCondition);
 		}
 
 		// CnP from Aircraft.cs
@@ -275,8 +273,8 @@ namespace OpenRA.Mods.YR.Traits
 				return;
 
 			cruising = false;
-			if (conditionManager != null && cruisingToken != ConditionManager.InvalidConditionToken)
-				cruisingToken = conditionManager.RevokeCondition(self, cruisingToken);
+			if (cruisingToken != Actor.InvalidConditionToken)
+				cruisingToken = self.RevokeCondition(cruisingToken);
 		}
 		#endregion
 	}

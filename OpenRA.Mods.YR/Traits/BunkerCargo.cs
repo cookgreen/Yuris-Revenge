@@ -34,7 +34,7 @@ namespace OpenRA.Mods.YR.Traits
     }
 
 	[Desc("This actor can transport Passenger actors.")]
-	public class BunkerCargoInfo : ITraitInfo, Requires<IOccupySpaceInfo>
+	public class BunkerCargoInfo : TraitInfo, Requires<IOccupySpaceInfo>
 	{
         [Desc("Which sequence will play when the actor is cargoed")]
         public readonly string SequenceOnCargo = null;
@@ -121,7 +121,7 @@ namespace OpenRA.Mods.YR.Traits
         [Desc("Play when not bunkered")]
         public readonly string BunkerNotSequence = null;
 
-        public object Create(ActorInitializer init) { return new BunkerCargo(init, this); }
+        public override object Create(ActorInitializer init) { return new BunkerCargo(init, this); }
 	}
 
 	public class BunkerCargo : IPips, IIssueOrder, IResolveOrder, IOrderVoice, INotifyCreated, INotifyKilled,
@@ -140,10 +140,9 @@ namespace OpenRA.Mods.YR.Traits
 		int totalWeight = 0;
 		int reservedWeight = 0;
 		Aircraft aircraft;
-		ConditionManager conditionManager;
-		int loadingToken = ConditionManager.InvalidConditionToken;
+		int loadingToken = Actor.InvalidConditionToken;
 		Stack<int> loadedTokens = new Stack<int>();
-        int bunkeredToken = ConditionManager.InvalidConditionToken;
+        int bunkeredToken = Actor.InvalidConditionToken;
 
 		CPos currentCell;
 		public IEnumerable<CPos> CurrentAdjacentCells { get; private set; }
@@ -197,19 +196,18 @@ namespace OpenRA.Mods.YR.Traits
 		void INotifyCreated.Created(Actor self)
 		{
 			aircraft = self.TraitOrDefault<Aircraft>();
-			conditionManager = self.TraitOrDefault<ConditionManager>();
 
-			if (conditionManager != null && cargo.Any())
+			if (cargo.Any())
 			{
 				foreach (var c in cargo)
 				{
 					string passengerCondition;
 					if (Info.PassengerConditions.TryGetValue(c.Info.Name, out passengerCondition))
-						passengerTokens.GetOrAdd(c.Info.Name).Push(conditionManager.GrantCondition(self, passengerCondition));
+						passengerTokens.GetOrAdd(c.Info.Name).Push(self.GrantCondition(passengerCondition));
 				}
 
 				if (!string.IsNullOrEmpty(Info.LoadedCondition))
-					loadedTokens.Push(conditionManager.GrantCondition(self, Info.LoadedCondition));
+					loadedTokens.Push(self.GrantCondition(Info.LoadedCondition));
 			}
 		}
 
@@ -221,7 +219,7 @@ namespace OpenRA.Mods.YR.Traits
 				() => CanUnload() ? Info.UnloadCursor : Info.UnloadBlockedCursor); }
 		}
 
-		public Order IssueOrder(Actor self, IOrderTargeter order, Target target, bool queued)
+		public Order IssueOrder(Actor self, IOrderTargeter order, in Target target, bool queued)
 		{
 			if (order.OrderID == "Unload")
 				return new Order(order.OrderID, self, queued);
@@ -281,8 +279,8 @@ namespace OpenRA.Mods.YR.Traits
 			if (!HasSpace(w))
 				return false;
 
-			if (conditionManager != null && loadingToken == ConditionManager.InvalidConditionToken && !string.IsNullOrEmpty(Info.LoadingCondition))
-				loadingToken = conditionManager.GrantCondition(self, Info.LoadingCondition);
+			if (loadingToken == Actor.InvalidConditionToken && !string.IsNullOrEmpty(Info.LoadingCondition))
+				loadingToken = self.GrantCondition(Info.LoadingCondition);
 
 			reserves.Add(a);
 			reservedWeight += w;
@@ -303,8 +301,8 @@ namespace OpenRA.Mods.YR.Traits
 			reservedWeight -= GetWeight(a);
 			reserves.Remove(a);
 
-			if (loadingToken != ConditionManager.InvalidConditionToken)
-				loadingToken = conditionManager.RevokeCondition(self, loadingToken);
+			if (loadingToken != Actor.InvalidConditionToken)
+				loadingToken = self.RevokeCondition(loadingToken);
 		}
 
 		public string CursorForOrder(Actor self, Order order)
@@ -379,10 +377,10 @@ namespace OpenRA.Mods.YR.Traits
 
 			Stack<int> passengerToken;
 			if (passengerTokens.TryGetValue(a.Info.Name, out passengerToken) && passengerToken.Any())
-				conditionManager.RevokeCondition(self, passengerToken.Pop());
+				self.RevokeCondition(passengerToken.Pop());
 
 			if (loadedTokens.Any())
-				conditionManager.RevokeCondition(self, loadedTokens.Pop());
+				self.RevokeCondition(loadedTokens.Pop());
 
 			return a;
 		}
@@ -434,9 +432,9 @@ namespace OpenRA.Mods.YR.Traits
 				reservedWeight -= w;
 				reserves.Remove(a);
 
-                if (loadingToken != ConditionManager.InvalidConditionToken)
+                if (loadingToken != Actor.InvalidConditionToken)
                 {
-                    loadingToken = conditionManager.RevokeCondition(self, loadingToken);
+                    loadingToken = self.RevokeCondition(loadingToken);
                 }
 			}
 
@@ -453,14 +451,14 @@ namespace OpenRA.Mods.YR.Traits
 			p.Transport = self;
 
 			string passengerCondition;
-            if (conditionManager != null && Info.PassengerConditions.TryGetValue(a.Info.Name, out passengerCondition))
+            if (Info.PassengerConditions.TryGetValue(a.Info.Name, out passengerCondition))
             {
-				passengerTokens.GetOrAdd(a.Info.Name).Push(conditionManager.GrantCondition(self, passengerCondition));
+				passengerTokens.GetOrAdd(a.Info.Name).Push(self.GrantCondition(passengerCondition));
             }
 
-            if (conditionManager != null && !string.IsNullOrEmpty(Info.LoadedCondition))
+            if (!string.IsNullOrEmpty(Info.LoadedCondition))
             {
-                loadedTokens.Push(conditionManager.GrantCondition(self, Info.LoadedCondition));
+                loadedTokens.Push(self.GrantCondition(Info.LoadedCondition));
             }
 		}
 
@@ -575,13 +573,13 @@ namespace OpenRA.Mods.YR.Traits
 
         public void GrantCondition(string grantBunkerCondition)
         {
-            bunkeredToken = conditionManager.GrantCondition(self, grantBunkerCondition);
+            bunkeredToken = self.GrantCondition(grantBunkerCondition);
         }
 
         public void RevokeCondition()
         {
-            if (bunkeredToken != ConditionManager.InvalidConditionToken)
-                bunkeredToken = conditionManager.RevokeCondition(self, bunkeredToken);
+            if (bunkeredToken != Actor.InvalidConditionToken)
+                bunkeredToken = self.RevokeCondition(bunkeredToken);
         }
 
         public void ChangeState(BunkerState bunkerState)

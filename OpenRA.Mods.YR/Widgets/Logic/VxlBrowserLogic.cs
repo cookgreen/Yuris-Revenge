@@ -64,7 +64,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
         string currentUnitname;
         Voxel currentVoxel;
-        VqaPlayerWidget player = null;
+        VideoPlayerWidget player = null;
         bool isVideoLoaded = false;
         bool isLoadError = false;
 
@@ -91,7 +91,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
                 voxelWidget.IsVisible = () => !isVideoLoaded && !isLoadError;
             }
 
-            var playerWidget = panel.GetOrNull<VqaPlayerWidget>("PLAYER");
+            var playerWidget = panel.GetOrNull<VideoPlayerWidget>("PLAYER");
             if (playerWidget != null)
                 playerWidget.IsVisible = () => isVideoLoaded && !isLoadError;
 
@@ -102,7 +102,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
                 paletteDropDown.GetText = () => currentPalette;
             }
 
-            var lightAmbientColorPreview = panel.GetOrNull<ColorPreviewManagerWidget>("LIGHT_AMBIENT_COLOR_MANAGER");
+            var lightAmbientColorPreview = new LightPreview();
             if (lightAmbientColorPreview != null)
                 lightAmbientColorPreview.Color = Color.FromArgb(
                     Convert.ToInt32(lightAmbientColor[0] * 255),
@@ -110,7 +110,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
                     Convert.ToInt32(lightAmbientColor[2] * 255)
                 );
 
-            var lightDiffuseColorPreview = panel.GetOrNull<ColorPreviewManagerWidget>("LIGHT_DIFFUSE_COLOR_MANAGER");
+            var lightDiffuseColorPreview = new LightPreview();
             if (lightDiffuseColorPreview != null)
                 lightDiffuseColorPreview.Color = Color.FromArgb(
                     Convert.ToInt32(lightDiffuseColor[0] * 255),
@@ -397,7 +397,9 @@ namespace OpenRA.Mods.YR.Widgets.Logic
             return true;
         }
 
-        void ShowLightAmbientColorDropDown(DropDownButtonWidget color, ColorPreviewManagerWidget preview, World world)
+        sealed class LightPreview { public Color Color; }
+
+        void ShowLightAmbientColorDropDown(DropDownButtonWidget color, LightPreview preview, World world)
         {
             Action onExit = () =>
             {
@@ -427,7 +429,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
             color.AttachPanel(colorChooser, onExit);
         }
 
-        void ShowLightDiffuseColorDropDown(DropDownButtonWidget color, ColorPreviewManagerWidget preview, World world)
+        void ShowLightDiffuseColorDropDown(DropDownButtonWidget color, LightPreview preview, World world)
         {
             Action onExit = () =>
             {

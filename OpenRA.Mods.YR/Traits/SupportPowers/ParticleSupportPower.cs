@@ -197,7 +197,7 @@ namespace OpenRA.Mods.YR.Traits.SupportPowers
                             }
                             foreach (var tti in ti.GetTargetTypes())
                             {
-                                if (info.ChangeTargets.Contains(tti) && aliveActor.Owner.Stances[self.Owner] == Stance.Enemy)
+                                if (info.ChangeTargets.Contains(tti) && aliveActor.Owner.RelationshipWith(self.Owner) == PlayerRelationship.Enemy)
                                 {
                                     aliveActor.ChangeOwner(self.Owner);
                                     break;
