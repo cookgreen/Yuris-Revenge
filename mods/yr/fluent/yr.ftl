@@ -1,0 +1,11 @@
+mod-title = Red Alert 2 Yuri's Revenge
+mod-windowtitle = Red Alert 2 Yuri's Revenge
+loadscreen-loading = Carving wooden nickels..., Preparing paratroopers..., Welcoming you to Texas..., Optimizing helium mix..., Receiving thoughts..., Igniting boosters...
+yr-speed-slowex = Extreme Slow
+yr-speed-slowest = Slowest
+yr-speed-slower = Slower
+yr-speed-default = Default
+yr-speed-fast = Fast
+yr-speed-faster = Faster
+yr-speed-fastest = Fastest
+yr-speed-fastex = Extreme Fast

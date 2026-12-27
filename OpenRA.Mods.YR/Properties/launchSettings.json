@@ -2,13 +2,15 @@
   "profiles": {
     "OpenRA Yuri's Revenge": {
       "commandName": "Executable",
-      "executablePath": "..\\..\\engine\\OpenRA.Game.exe",
-      "commandLineArgs": "Engine.LaunchPath=..\\..\\engine \"Engine.ModSearchPaths=..\\..\\mods,..\\..\\engine\\mods\" Game.Mod=yr"
+      "executablePath": "$(ProjectDir)..\\engine\\bin\\OpenRA.exe",
+      "commandLineArgs": "Engine.EngineDir=.. \"Engine.ModSearchPaths=../mods,./mods\" Game.Mod=yr",
+      "workingDirectory": "$(ProjectDir)..\\engine"
     },
     "OpenRA Yuri's Revenge (Chinese Version)": {
       "commandName": "Executable",
-      "executablePath": "..\\..\\engine\\OpenRA.Game.exe",
-      "commandLineArgs": "Engine.LaunchPath=..\\..\\engine \"Engine.ModSearchPaths=..\\..\\mods,..\\..\\engine\\mods\" Game.Mod=yrsc"
+      "executablePath": "$(ProjectDir)..\\engine\\bin\\OpenRA.exe",
+      "commandLineArgs": "Engine.EngineDir=.. \"Engine.ModSearchPaths=../mods,./mods\" Game.Mod=yrsc",
+      "workingDirectory": "$(ProjectDir)..\\engine"
     }
   }
 }

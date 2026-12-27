@@ -1,91 +1,95 @@
 Metadata:
-	Title: Red Alert 2 Yuri's Revenge
-	Version: release-20200503
-	Website: https://github.com/cookgreen/yr
-	WebIcon32: https://raw.githubusercontent.com/cookgreen/yr/master/mods/yr/icon.png
-    
+	Title: mod-title
+	WindowTitle: mod-windowtitle
+	Version: yr-dev-20250330
+	Website: https://github.com/cookgreen/Yuris-Revenge
+	WebIcon32: https://raw.githubusercontent.com/cookgreen/Yuris-Revenge/master/mods/yr/icon.png
+
 ModCredits:
 	ModTabTitle: Red Alert 2 Yuri's Revenge
 	ModCreditsFile: yr|CREDITS # TODO rename to AUTHORS as stated in the .cs files when OpenRA#17460 is available
 
 PackageFormats: Mix, AudioBag
 
-Packages:
-	~^Content/ra2
-	~^Content/yr
-	.
-	$yr: yr
-	./mods/common: common
-	~ra2.mix
-	~language.mix
-	~cameo.mix
-	~ra2md.mix
-	~langmd.mix
-	~cache.mix
-	~audiomd.mix
-	~cameomd.mix
-	~multi.mix
-	~conquer.mix: conquer
-	~generic.mix
-	~isogen.mix
-	~isogenmd.mix
-	~isosnow.mix
-	~isotemp.mix
-	~isourb.mix
-	~load.mix
-	~local.mix
-	~neutral.mix
-	~sidec01.mix
-	~sidec02.mix
-	~sno.mix
-	~snow.mix
-	~tem.mix
-	~temperat.mix
-	~urb.mix
-	~urban.mix
-	~cachemd.mix
-	~conqmd.mix
-	~des.mix
-	~desert.mix
-	~genermd.mix
-	~isodes.mix
-	~isodesmd.mix
-	~isolun.mix
-	~isolunmd.mix
-	~isosnomd.mix
-	~isotemmd.mix
-	~isoubn.mix
-	~isoubnmd.mix
-	~isourbmd.mix
-	~loadmd.mix
-	~localmd.mix
-	~lun.mix
-	~lunar.mix
-	~ntrlmd.mix
-	~sidec02md.mix
-	~snowmd.mix
-	~ubn.mix
-	~urbann.mix
-	~audio.bag
-	~thememd.mix
-	~movmd03.mix
-	~wdt.mix
-	yr|bits
-	yr|bits/animations
-	yr|bits/audio
-	yr|bits/cameos
-	yr|bits/misc
-	yr|bits/palettes
-	yr|bits/projectiles
-	yr|bits/structures
-	yr|bits/units
-	yr|data
-	yr|languages/
-	yr|uibits
+FileSystem: ContentInstallerFileSystem
+	SystemPackages:
+		^EngineDir
+		$yr: yr
+		^EngineDir|mods/common: common
+		~^SupportDir|Content/ra2: ra2content
+		~^SupportDir|Content/yr: yrcontent
+	ContentInstallerMod: yr-content
+	ContentPackages:
+		ra2content|ra2.mix
+		ra2content|language.mix
+		~cameo.mix
+		yrcontent|ra2md.mix
+		yrcontent|langmd.mix
+		~cache.mix
+		~audiomd.mix
+		~cameomd.mix
+		~multi.mix
+		~conquer.mix: conquer
+		~generic.mix
+		~isogen.mix
+		~isogenmd.mix
+		~isosnow.mix
+		~isotemp.mix
+		~isourb.mix
+		~load.mix
+		~local.mix
+		~neutral.mix
+		~sidec01.mix
+		~sidec02.mix
+		~sno.mix
+		~snow.mix
+		~tem.mix
+		~temperat.mix
+		~urb.mix
+		~urban.mix
+		~cachemd.mix
+		~conqmd.mix
+		~des.mix
+		~desert.mix
+		~genermd.mix
+		~isodes.mix
+		~isodesmd.mix
+		~isolun.mix
+		~isolunmd.mix
+		~isosnomd.mix
+		~isotemmd.mix
+		~isoubn.mix
+		~isoubnmd.mix
+		~isourbmd.mix
+		~loadmd.mix
+		~localmd.mix
+		~lun.mix
+		~lunar.mix
+		~ntrlmd.mix
+		~sidec02md.mix
+		~snowmd.mix
+		~ubn.mix
+		~urbann.mix
+		~audio.bag
+		~yrcontent|thememd.mix
+		~yrcontent|movmd03.mix
+		~ra2content|wdt.mix
+		yr|bits
+		yr|bits/animations
+		yr|bits/audio
+		yr|bits/cameos
+		yr|bits/misc
+		yr|bits/palettes
+		yr|bits/projectiles
+		yr|bits/structures
+		yr|bits/units
+		yr|data
+		yr|languages
+		yr|uibits
 
 MapFolders:
 	yr|maps: System
-	~^maps/yr/release-20200503: User
+	~^SupportDir|maps/yr/yr-dev-20250330: User
 
 Rules:
 	yr|rules/proxy-actors.yaml
@@ -148,10 +152,7 @@ Chrome:
 	yr|chrome.yaml
 	yr|chrome-wdt.yaml
 
-Assemblies:
-	common|OpenRA.Mods.Common.dll
-	common|OpenRA.Mods.Cnc.dll
-	yr|OpenRA.Mods.YR.dll
+Assemblies: OpenRA.Mods.Common.dll, OpenRA.Mods.Cnc.dll, OpenRA.Mods.YR.dll
 
 ChromeLayout:
 	yr|chrome/mainmenu.yaml
@@ -200,7 +201,7 @@ ChromeLayout:
 	common|chrome/editor.yaml
 	common|chrome/playerprofile.yaml
 	yr|chrome/wdtbrowser.yaml
-    
+
 Hotkeys:
 	common|hotkeys/game.yaml
 	common|hotkeys/observer.yaml
@@ -239,25 +240,29 @@ TileSets:
 MapGrid:
 	Type: RectangularIsometric
 	TileSize: 60,30
-	SubCellsOffsets: 0,0,0, -256,128,0, 0,-128,0, 256,128,0
+	SubCellOffsets: 0,0,0, -256,128,0, 0,-128,0, 256,128,0
 	DefaultSubCell: 2
 	MaximumTerrainHeight: 16
 
 Music:
 	yr|audio/music.yaml
 
-Translations:
-	yr|languages/chinese.yaml
-	yr|languages/english.yaml
+FluentMessages:
+	common|fluent/common.ftl
+	common|fluent/chrome.ftl
+	common|fluent/hotkeys.ftl
+	common|fluent/rules.ftl
+	yr|fluent/yr.ftl
 
 LoadScreen: LogoStripeLoadScreen
 	Image: yr|uibits/loadscreen.png
-	Text: Carving wooden nickels..., Preparing paratroopers..., Welcoming you to Texas..., Optimizing helium mix..., Receiving thoughts..., Igniting boosters...
 
 ServerTraits:
 	LobbyCommands
+	SkirmishLogic
 	PlayerPinger
 	MasterServerPinger
+	LobbySettingsNotification
 
 ChromeMetrics:
 	common|metrics.yaml
@@ -325,66 +330,49 @@ SpriteSequenceFormat: ExtendedTilesetSpecificSpriteSequence
 	TilesetSuffixes:
 		SNOW: a
 
-ModelSequenceFormat: VoxelModelSequence
+TerrainFormat: DefaultTerrain
+
+DefaultOrderGenerator: UnitOrderGenerator
+
+VideoFormats: Vqa
+
+AssetBrowser:
+	AudioExtensions: .aud, .wav
+	SpriteExtensions: .shp, .png
+	VideoExtensions: .vqa
 
 GameSpeeds:
-	slowex:
-		Name: Extreme Slow
-		Timestep: 120
-		OrderLatency: 2
-	slowest:
-		Name: Slowest
-		Timestep: 80
-		OrderLatency: 2
-	slower:
-		Name: Slower
-		Timestep: 50
-		OrderLatency: 3
-	default:
-		Name: Default
-		Timestep: 40
-		OrderLatency: 3
-	fast:
-		Name: Fast
-		Timestep: 35
-		OrderLatency: 4
-	faster:
-		Name: Faster
-		Timestep: 30
-		OrderLatency: 4
-	fastest:
-		Name: Fastest
-		Timestep: 20
-		OrderLatency: 6
-	fastex:
-		Name: Extreme Fast
-		Timestep: 10
-		OrderLatency: 6
-
-ModContent:
-	InstallPromptMessage: Red Alert 2 Yuri's Revenge requires artwork and audio from the original game.
-	HeaderMessage: The original game content must be copied from an original game disc.
-	Packages:
-		base: Red Alert 2 Files
-			TestFiles: ^Content/ra2/ra2.mix, ^Content/ra2/language.mix
-			Sources: ra2, origin, tfd
-			Required: true
-		base-md: Yuri's Revenge Files
-			TestFiles: ^Content/yr/ra2md.mix, ^Content/yr/langmd.mix
-			Sources: yr, origin, tfd, yr-german-disc
-			Required: true
-		music-md: Yuri's Revenge Music
-			TestFiles: ^Content/yr/thememd.mix
-			Sources: yr, origin, tfd, yr-german-disc
-		movie-md: Yuri's Revenge Briefings
-			TestFiles: ^Content/yr/movmd03.mix
-			Sources: yr, origin, tfd, yr-german-disc
-		wdt: Red Alert 2 World Domination Tour
-			TestFiles: ^Content/ra2/wdt.mix
-			Sources: ra2, origin, tfd
-	Sources:
-		yr|installer/ra2.yaml
-		yr|installer/yr.yaml
-		yr|installer/origin.yaml
-		yr|installer/firstdecade.yaml
-		yr|installer/yr-german-disc.yaml
+	DefaultSpeed: default
+	Speeds:
+		slowex:
+			Name: yr-speed-slowex
+			Timestep: 120
+			OrderLatency: 2
+		slowest:
+			Name: yr-speed-slowest
+			Timestep: 80
+			OrderLatency: 2
+		slower:
+			Name: yr-speed-slower
+			Timestep: 50
+			OrderLatency: 3
+		default:
+			Name: yr-speed-default
+			Timestep: 40
+			OrderLatency: 3
+		fast:
+			Name: yr-speed-fast
+			Timestep: 35
+			OrderLatency: 4
+		faster:
+			Name: yr-speed-faster
+			Timestep: 30
+			OrderLatency: 4
+		fastest:
+			Name: yr-speed-fastest
+			Timestep: 20
+			OrderLatency: 6
+		fastex:
+			Name: yr-speed-fastex
+			Timestep: 10
+			OrderLatency: 6

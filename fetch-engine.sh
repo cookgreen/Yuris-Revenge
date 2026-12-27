@@ -1,81 +1,31 @@
 #!/bin/sh
-# Helper script used to check and update engine dependencies
-# This should not be called manually
+# Stage a pinned SDK engine. Never discard a developer's existing checkout.
+set -eu
+cd "$(dirname "$0")"
+. ./mod.config
+if [ -f ./user.config ]; then . ./user.config; fi
 
-command -v curl >/dev/null 2>&1 || command -v wget > /dev/null 2>&1 || { echo >&2 "The OpenRA mod template requires curl or wget."; exit 1; }
-command -v python >/dev/null 2>&1 || { echo >&2 "The OpenRA mod template requires python."; exit 1; }
-
-require_variables() {
-	missing=""
-	for i in "$@"; do
-		eval check="\$$i"
-		[ -z "${check}" ] && missing="${missing}   ${i}\n"
-	done
-	if [ ! -z "${missing}" ]; then
-		echo "Required mod.config variables are missing:\n${missing}Repair your mod.config (or user.config) and try again."
-		exit 1
-	fi
-}
-
-TEMPLATE_LAUNCHER=$(python -c "import os; print(os.path.realpath('$0'))")
-TEMPLATE_ROOT=$(dirname "${TEMPLATE_LAUNCHER}")
-
-# shellcheck source=mod.config
-. "${TEMPLATE_ROOT}/mod.config"
-
-if [ -f "${TEMPLATE_ROOT}/user.config" ]; then
-	# shellcheck source=user.config
-	. "${TEMPLATE_ROOT}/user.config"
+fail() { printf '%s\n' "$*" >&2; exit 1; }
+[ "$ENGINE_DIRECTORY" = "./engine" ] || fail 'The solution requires ./engine. Link your engine tree there.'
+if [ -e engine ] || [ -L engine ]; then
+	[ -f engine/Directory.Build.props ] && [ -f engine/OpenRA.sln ] &&
+		[ "$(cat engine/VERSION 2>/dev/null)" = "$ENGINE_VERSION" ] && exit 0
+	fail "Existing engine directory preserved. Move it aside or provide $ENGINE_VERSION in ./engine."
 fi
-
-require_variables "MOD_ID" "ENGINE_VERSION" "ENGINE_DIRECTORY"
-
-CURRENT_ENGINE_VERSION=$(cat "${ENGINE_DIRECTORY}/VERSION" 2> /dev/null)
-
-if [ -f "${ENGINE_DIRECTORY}/VERSION" ] && [ "${CURRENT_ENGINE_VERSION}" = "${ENGINE_VERSION}" ]; then
-	exit 0
+[ "$AUTOMATIC_ENGINE_MANAGEMENT" = True ] || fail "Supply $ENGINE_VERSION in ./engine."
+stage=$(mktemp -d ./.engine-stage.XXXXXXXX)
+trap 'rm -rf "$stage"' EXIT
+trap 'exit 1' HUP INT TERM
+url="https://github.com/OpenRA/OpenRA/archive/$ENGINE_COMMIT.zip"
+if command -v curl >/dev/null 2>&1; then
+	curl -fsSL --retry 2 -o "$stage/src.zip" "$url"
+else
+	wget -q -O "$stage/src.zip" "$url"
 fi
-
-if [ "${AUTOMATIC_ENGINE_MANAGEMENT}" = "True" ]; then
-	require_variables "AUTOMATIC_ENGINE_SOURCE" "AUTOMATIC_ENGINE_EXTRACT_DIRECTORY" "AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME"
-
-	echo "OpenRA engine version ${ENGINE_VERSION} is required."
-
-	if [ -d "${ENGINE_DIRECTORY}" ]; then
-		if [ "${CURRENT_ENGINE_VERSION}" != "" ]; then
-			echo "Deleting engine version ${CURRENT_ENGINE_VERSION}."
-		else
-			echo "Deleting existing engine (unknown version)."
-		fi
-
-		rm -rf "${ENGINE_DIRECTORY}"
-	fi
-
-	echo "Downloading engine..."
-	if command -v curl > /dev/null 2>&1; then
-		curl -s -L -o "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}" -O "${AUTOMATIC_ENGINE_SOURCE}" || exit 3
-	else
-		wget -cq "${AUTOMATIC_ENGINE_SOURCE}" -O "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}" || exit 3
-	fi
-
-	# Github zipballs package code with a top level directory named based on the refspec
-	# Extract to a temporary directory and then move the subdir to our target location
-	REFNAME=$(unzip -qql "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}" | head -n1 | tr -s ' ' | cut -d' ' -f5-)
-
-	rm -rf "${AUTOMATIC_ENGINE_EXTRACT_DIRECTORY}"
-	mkdir "${AUTOMATIC_ENGINE_EXTRACT_DIRECTORY}"
-	unzip -qq -d "${AUTOMATIC_ENGINE_EXTRACT_DIRECTORY}" "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}"
-	mv "${AUTOMATIC_ENGINE_EXTRACT_DIRECTORY}/${REFNAME}" "${ENGINE_DIRECTORY}"
-	rmdir "${AUTOMATIC_ENGINE_EXTRACT_DIRECTORY}"
-	rm "${AUTOMATIC_ENGINE_TEMP_ARCHIVE_NAME}"
-
-	echo "Compiling engine..."
-	cd "${ENGINE_DIRECTORY}" || exit 1
-	make version VERSION="${ENGINE_VERSION}"
-	exit 0
-fi
-
-echo "Automatic engine management is disabled."
-echo "Please manually update the engine to version ${ENGINE_VERSION}."
-exit 1
-
+unzip -q "$stage/src.zip" -d "$stage"
+src="$stage/OpenRA-$ENGINE_COMMIT"
+[ -f "$src/OpenRA.sln" ] && [ -f "$src/Directory.Build.props" ] || fail 'Unexpected engine archive layout.'
+make -C "$src" version VERSION="$ENGINE_VERSION"
+[ "$(cat "$src/VERSION")" = "$ENGINE_VERSION" ] || fail 'Engine version stamping failed.'
+[ ! -e engine ] && [ ! -L engine ] || fail 'Another build created ./engine.'
+mv "$src" engine

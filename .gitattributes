@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=lf
+mod.config text eol=lf
+Makefile text eol=lf
+*.ftl text eol=lf
