@@ -120,7 +120,7 @@ namespace OpenRA.Mods.YR.Traits
 				if (palette == null)
 					return r;
 				else
-					return r.Select(a => a.IsDecoration ? a : a.WithPalette(palette));
+					return r.Select(a => !a.IsDecoration && a is IPalettedRenderable sprite ? sprite.WithPalette(palette) : a);
 			}
             else
             {
@@ -153,7 +153,7 @@ namespace OpenRA.Mods.YR.Traits
                 new CenterPositionInit(self.CenterPosition),
                 new LocationInit(self.Location),
                 new OwnerInit(self.Owner),
-                new FacingInit(128)
+                new FacingInit(WAngle.FromFacing(128))
             };
             varietiedActor = world.CreateActor(info.Actor, dic);
             if (!varietiedActor.IsInWorld)

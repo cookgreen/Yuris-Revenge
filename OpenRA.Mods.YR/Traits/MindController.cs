@@ -143,7 +143,7 @@ namespace OpenRA.Mods.RA2.Traits
 			{
 				throw new InvalidOperationException(
 					"`{0}` tried to mindcontrol `{1}`, but the latter does not have the necessary trait!"
-					.F(self.Info.Name, target.Actor.Info.Name));
+					.FormatInvariant(self.Info.Name, target.Actor.Info.Name));
 			}
 
 			if (mindControllable.IsTraitDisabled || mindControllable.IsTraitPaused)

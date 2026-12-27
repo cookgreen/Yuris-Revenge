@@ -116,8 +116,9 @@ namespace OpenRA.Mods.YR.Traits
 
 		// The rate of fire of the dummy weapon determines the launch cycle as each shot
 		// invokes Attacking()
-		void INotifyAttack.Attacking(Actor self, in Target target, Armament a, Barrel barrel)
+		void INotifyAttack.Attacking(Actor self, in Target attackTarget, Armament a, Barrel barrel)
 		{
+			var target = attackTarget;
 			if (IsTraitDisabled)
 				return;
 

@@ -94,7 +94,7 @@ namespace OpenRA.Mods.YR.Traits
             foreach (var actor in actors)
             {
                 var external = actor.TraitsImplementing<ExternalCondition>()
-                    .FirstOrDefault(t => t.Info.Condition == info.Condition && t.CanGrantCondition(actor, self));
+                    .FirstOrDefault(t => t.Info.Condition == info.Condition && t.CanGrantCondition(self));
 
                 if (external != null)
                     external.GrantCondition(actor, self, info.Duration);
@@ -120,7 +120,7 @@ namespace OpenRA.Mods.YR.Traits
 					return false;
 
 				return a.TraitsImplementing<ExternalCondition>()
-					.Any(t => t.Info.Condition == info.Condition && t.CanGrantCondition(a, Self));
+					.Any(t => t.Info.Condition == info.Condition && t.CanGrantCondition(Self));
 			});
 		}
 
@@ -142,7 +142,7 @@ namespace OpenRA.Mods.YR.Traits
 				this.order = order;
 				this.power = power;
 				range = power.info.Range;
-				tile = world.Map.Rules.Sequences.GetSequence("overlay", "target-select").GetSprite(0);
+				tile = world.Map.Sequences.GetSequence("overlay", "target-select").GetSprite(0);
 			}
 
 			public IEnumerable<Order> Order(World world, CPos cell, int2 worldPixel, MouseInput mi)
@@ -176,7 +176,7 @@ namespace OpenRA.Mods.YR.Traits
 				var pal = wr.Palette(TileSet.TerrainPaletteInternalName);
 
 				foreach (var t in world.Map.FindTilesInCircle(xy, range))
-					yield return new SpriteRenderable(tile, wr.World.Map.CenterOfCell(t), WVec.Zero, -511, pal, 1f, true);
+					yield return new SpriteRenderable(tile, wr.World.Map.CenterOfCell(t), WVec.Zero, -511, pal, 1f, 1f, float3.Ones, TintModifiers.IgnoreWorldTint, true);
 			}
 
 			public string GetCursor(World world, CPos cell, int2 worldPixel, MouseInput mi)

@@ -24,7 +24,7 @@ namespace OpenRA.Mods.YR.SpriteLoaders
 			{
 				get
 				{
-					return SpriteFrameType.BGRA;
+					return SpriteFrameType.Bgra32;
 				}
 			}
 		}

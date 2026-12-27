@@ -160,14 +160,14 @@ namespace OpenRA.Mods.YR.Traits
             wsb = self.TraitOrDefault<WithSpriteBody>();
             bunkerState = BunkerState.NonBunkered;
 
-			if (init.Contains<RuntimeCargoInit>())
+			if (init.GetOrDefault<RuntimeCargoInit>(info) != null)
 			{
-				cargo = new Stack<Actor>(init.Get<RuntimeCargoInit, Actor[]>());
+				cargo = new Stack<Actor>(init.GetOrDefault<RuntimeCargoInit>(info).Value);
 				totalWeight = cargo.Sum(c => GetWeight(c));
 			}
-			else if (init.Contains<CargoInit>())
+			else if (init.GetOrDefault<CargoInit>(info) != null)
 			{
-				foreach (var u in init.Get<CargoInit, string[]>())
+				foreach (var u in init.GetOrDefault<CargoInit>(info).Value)
 				{
 					var unit = self.World.CreateActor(false, u.ToLowerInvariant(),
 						new TypeDictionary { new OwnerInit(self.Owner) });
@@ -211,7 +211,7 @@ namespace OpenRA.Mods.YR.Traits
 			}
 		}
 
-		static int GetWeight(Actor a) { return a.Info.TraitInfo<PassengerInfo>().Weight; }
+		static int GetWeight(Actor a) { return a.Info.TraitInfo<BunkerPassengerInfo>().Weight; }
 
 		public IEnumerable<IOrderTargeter> Orders
 		{
@@ -392,10 +392,8 @@ namespace OpenRA.Mods.YR.Traits
 
 			var passengerFacing = passenger.TraitOrDefault<IFacing>();
 			if (passengerFacing != null)
-				passengerFacing.Facing = facing.Value.Facing + Info.PassengerFacing;
+				passengerFacing.Facing = facing.Value.Facing + WAngle.FromFacing(Info.PassengerFacing);
 
-			foreach (var t in passenger.TraitsImplementing<Turreted>())
-				t.TurretFacing = facing.Value.Facing + Info.PassengerFacing;
 		}
 
 		public IEnumerable<PipType> GetPips(Actor self)
@@ -412,7 +410,7 @@ namespace OpenRA.Mods.YR.Traits
 
 			foreach (var c in cargo)
 			{
-				var pi = c.Info.TraitInfo<PassengerInfo>();
+				var pi = c.Info.TraitInfo<BunkerPassengerInfo>();
 				if (n < pi.Weight)
 					return pi.PipType;
 				else

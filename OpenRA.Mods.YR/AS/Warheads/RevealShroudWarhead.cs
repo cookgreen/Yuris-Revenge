@@ -41,7 +41,8 @@ namespace OpenRA.Mods.AS.Warheads
 
 			if (!firedBy.IsDead)
 			{
-				firedBy.World.AddFrameEndTask(w => w.Add(new RevealShroudEffect(target.CenterPosition, Radius,
+				var position = target.CenterPosition;
+				firedBy.World.AddFrameEndTask(w => w.Add(new RevealShroudEffect(position, Radius,
 					RevealGeneratedShroud ? Shroud.SourceType.Visibility : Shroud.SourceType.PassiveVisibility,
 					firedBy.Owner, RevealStances, duration: Duration)));
 			}

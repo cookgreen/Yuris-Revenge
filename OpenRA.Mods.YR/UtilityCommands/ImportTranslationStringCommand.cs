@@ -29,7 +29,7 @@ namespace OpenRA.Mods.YR.UtilityCommands
 			var modData = utility.ModData;
 			string localizationFile = string.Format("languages\\{0}.yaml", localizationName);
 			var stream = modData.ModFiles.Open(localizationFile);
-			var nodes = MiniYaml.FromStream(stream);
+			var nodes = MiniYaml.FromStream(stream, localizationFile);
 			if (nodes[0].Value.Nodes[0].Key != localizationName)
 			{
 				Console.WriteLine("Invalid localization file!");
@@ -90,7 +90,7 @@ namespace OpenRA.Mods.YR.UtilityCommands
 					if (File.Exists(fontSettingFilePath))
 					{
 						var fontSettingFile = MiniYaml.FromFile(fontSettingFilePath);
-						if (fontSettingFile[0].Value.Nodes.Count == 2)
+						if (fontSettingFile[0].Value.Nodes.Length == 2)
 						{
 							normalFont = Path.Combine(Path.GetDirectoryName(fontSettingFilePath), fontSettingFile[0].Value.Nodes[0].Value.Value);
 							boldFont = Path.Combine(Path.GetDirectoryName(fontSettingFilePath), fontSettingFile[0].Value.Nodes[1].Value.Value);
@@ -117,7 +117,7 @@ namespace OpenRA.Mods.YR.UtilityCommands
 
 				//Modify mod.yaml file
 				string newModYaml = Path.Combine(newModFullPath, "mod.yaml");
-				var modYamlNodes = MiniYaml.FromFile(newModYaml);
+				var modYamlNodes = MiniYaml.FromFile(newModYaml).Select(n => new MiniYamlNodeBuilder(n)).ToList();
 				foreach (var modYamlNode in modYamlNodes)
 				{
 					if (modYamlNode.Key == "Metadata")
@@ -445,7 +445,7 @@ namespace OpenRA.Mods.YR.UtilityCommands
 						   File.Exists(Path.Combine(directory.FullName, "map.png")))
 						{
 							string mapYamlPath = Path.Combine(directory.FullName, "map.yaml");
-							var mapYamlFile = MiniYaml.FromFile(mapYamlPath);
+							var mapYamlFile = MiniYaml.FromFile(mapYamlPath).Select(n => new MiniYamlNodeBuilder(n)).ToList();
 							foreach (var node in mapYamlFile)
 							{
 								if (node.Key == "RequiresMod")
@@ -462,7 +462,7 @@ namespace OpenRA.Mods.YR.UtilityCommands
 				//Translate Rules file
 				foreach (var ruleFilePath in ruleFilePathes)
 				{
-					var ruleYamlFile = MiniYaml.FromFile(ruleFilePath);
+					var ruleYamlFile = MiniYaml.FromFile(ruleFilePath).Select(n => new MiniYamlNodeBuilder(n)).ToList();
 					foreach (var node in ruleYamlFile)
 					{
 						if (rulesLocalizationNode != null && node.Key != "^BaseWorld")
@@ -502,7 +502,7 @@ namespace OpenRA.Mods.YR.UtilityCommands
 				//Translate Chrome Layouts
 				foreach (var chromeLayoutFilePath in chromeLayoutFilePathes)
 				{
-					var chromeLayoutFile = MiniYaml.FromFile(chromeLayoutFilePath);
+					var chromeLayoutFile = MiniYaml.FromFile(chromeLayoutFilePath).Select(n => new MiniYamlNodeBuilder(n)).ToList();
 					foreach (var chromeNode in chromeLayoutFile)
 					{
 						var chromeLocalizationNode = chromeLayoutsLocalizationNode.Value.Nodes.Where(o => o.Key == chromeNode.Key).FirstOrDefault();
@@ -537,7 +537,7 @@ namespace OpenRA.Mods.YR.UtilityCommands
             return relativePath;
         }
 
-		private void translateChrome(MiniYamlNode chromeNode, MiniYamlNode chromeLocalizationNode)
+		private void translateChrome(MiniYamlNodeBuilder chromeNode, MiniYamlNode chromeLocalizationNode)
 		{
 			foreach(var subNode in chromeNode.Value.Nodes)
 			{

@@ -18,7 +18,7 @@ namespace OpenRA.Mods.YR.WDT
 		{
 			WDTData wdtData = new WDTData();
 			
-			List<MiniYamlNode> miniYaml = MiniYaml.FromStream(modData.DefaultFileSystem.Open("wdt_data.yaml"));
+			List<MiniYamlNode> miniYaml = MiniYaml.FromStream(modData.DefaultFileSystem.Open("wdt_data.yaml"), "wdt_data.yaml");
 			var rootNode = miniYaml.FirstOrDefault();
 
 			if (rootNode != null)

@@ -125,7 +125,7 @@ namespace OpenRA.Mods.YR.Activities
                     var pos = actor.Trait<IPositionable>();
 
                     //pos.SetPosition(self, exitSubCell.Value.Item1, exitSubCell.Value.Item2);
-                    //pos.SetVisualPosition(actor, spawn);
+                    //pos.SetCenterPosition(actor, spawn);
 
                     actor.CancelActivity();
                     if (cargo.Info.WillDisappear)

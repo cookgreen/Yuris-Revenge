@@ -61,7 +61,7 @@ namespace OpenRA.Mods.YR.Traits
                     shround.RemoveSource(this);
                     shround.AddSource(this, type, cells.ToArray());
                 }
-                shround.ExploreProjectedCells(self.World, cells);
+                shround.ExploreProjectedCells(cells);
 
                 if (!string.IsNullOrEmpty(info.Sequence))
                 {

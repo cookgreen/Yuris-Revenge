@@ -16,6 +16,7 @@ using System.Linq;
 using OpenRA.FileSystem;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.FileFormats;
+using OpenRA.Mods.Common.Terrain;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Primitives;
 using OpenRA.Traits;
@@ -383,7 +384,7 @@ namespace OpenRA.Mods.Cnc.UtilityCommands
 			var iniBounds = mapSection.GetValue("LocalSize", "0, 0, 0, 0").Split(',').Select(int.Parse).ToArray();
 			var size = new Size(iniSize[2], 2 * iniSize[3]);
 
-			var map = new Map(Game.ModData, utility.ModData.DefaultTileSets[tileset], size.Width, size.Height)
+			var map = new Map(Game.ModData, utility.ModData.DefaultTerrainInfo[tileset], size.Width, size.Height)
 			{
 				Title = basic.GetValue("Name", Path.GetFileNameWithoutExtension(filename)),
 				Author = "Westwood Studios",
@@ -445,7 +446,7 @@ namespace OpenRA.Mods.Cnc.UtilityCommands
 
 		static void ReadTiles(Map map, IniFile file, int2 fullSize)
 		{
-			var tileset = Game.ModData.DefaultTileSets[map.Tileset];
+			var tileset = (ITemplatedTerrainInfo)Game.ModData.DefaultTerrainInfo[map.Tileset];
 			var mapSection = file.GetSection("IsoMapPack5");
 
 			var data = Convert.FromBase64String(string.Concat(mapSection.Select(kvp => kvp.Value)));
@@ -483,6 +484,7 @@ namespace OpenRA.Mods.Cnc.UtilityCommands
 
 		static void ReadOverlay(Map map, IniFile file, int2 fullSize)
 		{
+			var nodes = new List<MiniYamlNode>();
 			var overlaySection = file.GetSection("OverlayPack");
 			var overlayCompressed = Convert.FromBase64String(string.Concat(overlaySection.Select(kvp => kvp.Value)));
 			var overlayPack = new byte[1 << 18];
@@ -569,7 +571,7 @@ namespace OpenRA.Mods.Cnc.UtilityCommands
 							ar.Add(new HealthInit(health));
 					}
 
-					map.ActorDefinitions.Add(new MiniYamlNode("Actor" + map.ActorDefinitions.Count, ar.Save()));
+					nodes.Add(new MiniYamlNode("Actor" + (map.ActorDefinitions.Count + nodes.Count), ar.Save()));
 
 					continue;
 				}
@@ -587,10 +589,13 @@ namespace OpenRA.Mods.Cnc.UtilityCommands
 
 				Console.WriteLine("{0} unknown overlay {1}", cell, overlayType);
 			}
+
+			map.ActorDefinitions = map.ActorDefinitions.Concat(nodes).ToArray();
 		}
 
 		static void ReadWaypoints(Map map, IniFile file, int2 fullSize)
 		{
+			var nodes = new List<MiniYamlNode>();
 			var waypointsSection = file.GetSection("Waypoints", true);
 			foreach (var kv in waypointsSection)
 			{
@@ -606,12 +611,15 @@ namespace OpenRA.Mods.Cnc.UtilityCommands
 				ar.Add(new LocationInit(cell));
 				ar.Add(new OwnerInit("Neutral"));
 
-				map.ActorDefinitions.Add(new MiniYamlNode("Actor" + map.ActorDefinitions.Count, ar.Save()));
+				nodes.Add(new MiniYamlNode("Actor" + (map.ActorDefinitions.Count + nodes.Count), ar.Save()));
 			}
+
+			map.ActorDefinitions = map.ActorDefinitions.Concat(nodes).ToArray();
 		}
 
 		static void ReadTerrainActors(Map map, IniFile file, int2 fullSize)
 		{
+			var nodes = new List<MiniYamlNode>();
 			var terrainSection = file.GetSection("Terrain", true);
 			foreach (var kv in terrainSection)
 			{
@@ -628,14 +636,17 @@ namespace OpenRA.Mods.Cnc.UtilityCommands
 				ar.Add(new OwnerInit("Neutral"));
 
 				if (!map.Rules.Actors.ContainsKey(name))
-					Console.WriteLine("Ignoring unknown actor type: `{0}`".F(name));
+					Console.WriteLine("Ignoring unknown actor type: `{0}`".FormatInvariant(name));
 				else
-					map.ActorDefinitions.Add(new MiniYamlNode("Actor" + map.ActorDefinitions.Count, ar.Save()));
+					nodes.Add(new MiniYamlNode("Actor" + (map.ActorDefinitions.Count + nodes.Count), ar.Save()));
 			}
+
+			map.ActorDefinitions = map.ActorDefinitions.Concat(nodes).ToArray();
 		}
 
 		static void ReadActors(Map map, IniFile file, string type, int2 fullSize)
 		{
+			var nodes = new List<MiniYamlNode>();
 			var structuresSection = file.GetSection(type, true);
 			foreach (var kv in structuresSection)
 			{
@@ -674,16 +685,18 @@ namespace OpenRA.Mods.Cnc.UtilityCommands
 					ar.Add(new HealthInit(100 * health / 256));
 
 				if (facing != 96)
-					ar.Add(new FacingInit(facing));
+					ar.Add(new FacingInit(WAngle.FromFacing(facing)));
 
 				if (isDeployed)
 					ar.Add(new DeployStateInit(DeployState.Deployed));
 
 				if (!map.Rules.Actors.ContainsKey(name))
-					Console.WriteLine("Ignoring unknown actor type: `{0}`".F(name));
+					Console.WriteLine("Ignoring unknown actor type: `{0}`".FormatInvariant(name));
 				else
-					map.ActorDefinitions.Add(new MiniYamlNode("Actor" + map.ActorDefinitions.Count, ar.Save()));
+					nodes.Add(new MiniYamlNode("Actor" + (map.ActorDefinitions.Count + nodes.Count), ar.Save()));
 			}
+
+			map.ActorDefinitions = map.ActorDefinitions.Concat(nodes).ToArray();
 		}
 
 		static void ReadLighting(Map map, IniFile file)
@@ -701,15 +714,15 @@ namespace OpenRA.Mods.Cnc.UtilityCommands
 						lightingNodes.Add(new MiniYamlNode(kv.Key, FieldSaver.FormatValue(val)));
 				}
 				else
-					Console.WriteLine("Ignoring unknown lighting type: `{0}`".F(kv.Key));
+					Console.WriteLine("Ignoring unknown lighting type: `{0}`".FormatInvariant(kv.Key));
 			}
 
 			if (lightingNodes.Any())
 			{
-				map.RuleDefinitions.Nodes.Add(new MiniYamlNode("World", new MiniYaml("", new List<MiniYamlNode>()
+				map.RuleDefinitions = map.RuleDefinitions.WithNodesAppended(new[] { new MiniYamlNode("World", new MiniYaml("", new List<MiniYamlNode>()
 				{
 					new MiniYamlNode("GlobalLightingPaletteEffect", new MiniYaml("", lightingNodes))
-				})));
+				})) });
 			}
 		}
 	}

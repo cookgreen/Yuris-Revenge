@@ -38,7 +38,6 @@ namespace OpenRA.Mods.YR.Activities
 		readonly SlaveMinerMaster harv;
 		readonly SlaveMinerMasterInfo harvInfo;
 		readonly ResourceClaimLayer claimLayer;
-		readonly IPathFinder pathFinder;
         int lastScanRange = 1;
 
 		CPos? avoidCell;
@@ -48,7 +47,6 @@ namespace OpenRA.Mods.YR.Activities
 			harv = self.Trait<SlaveMinerMaster>();
 			harvInfo = self.Info.TraitInfo<SlaveMinerMasterInfo>();
 			claimLayer = self.World.WorldActor.TraitOrDefault<ResourceClaimLayer>();
-			pathFinder = self.World.WorldActor.Trait<IPathFinder>();
             lastScanRange = harvInfo.LongScanRadius;
 			ChildHasPriority = false;
 		}
@@ -143,23 +141,14 @@ namespace OpenRA.Mods.YR.Activities
                 choosenSlave = slaves[0];
 
                 var mobile = choosenSlave.Actor.Trait<Mobile>();
-                var mobileInfo = choosenSlave.Actor.Info.TraitInfo<MobileInfo>();
                 // Find any harvestable resources:
-                // var passable = (uint)mobileInfo.GetMovementClass(self.World.Map.Rules.TileSet);
-                List<CPos> path;
-                using (var search = PathSearch.Search(self.World, mobile.Locomotor, self, BlockedByActor.All,
-                    loc => harv.CanHarvestCell(self, loc) && claimLayer.CanClaimCell(self, loc))
-                    .WithCustomCost(loc =>
-                    {
-                        if ((avoidCell.HasValue && loc == avoidCell.Value) ||
-                            (loc - self.Location).LengthSquared > searchRadiusSquared)
-                            return int.MaxValue;
-
-                        return 0;
-                    })
-                    .FromPoint(self.Location)
-                    .FromPoint(searchFromLoc))
-                    path = pathFinder.FindPath(search);
+                var path = mobile.PathFinder.FindPathToTargetCellByPredicate(
+                    choosenSlave.Actor, new[] { self.Location, searchFromLoc },
+                    loc => harv.CanHarvestCell(self, loc) && claimLayer.CanClaimCell(self, loc),
+                    BlockedByActor.All,
+                    loc => (avoidCell.HasValue && loc == avoidCell.Value) ||
+                        (loc - self.Location).LengthSquared > searchRadiusSquared
+                            ? PathGraph.PathCostForInvalidPath : 0);
 
                 if (path.Count > 0)
                     return path[0];

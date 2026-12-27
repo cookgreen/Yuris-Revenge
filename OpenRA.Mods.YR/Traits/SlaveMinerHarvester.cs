@@ -16,6 +16,7 @@
 
 using System;
 using System.Collections.Generic;
+using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Activities;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.YR.Activities;
@@ -80,7 +81,7 @@ namespace OpenRA.Mods.YR.Traits
 	{
 		readonly SlaveMinerHarvesterInfo info;
 		readonly Actor self;
-		readonly ResourceLayer resLayer;
+		readonly IResourceLayer resLayer;
 		readonly Mobile mobile;
 		private const string orderID = "SlaveMinerHarvest";
 
@@ -103,7 +104,7 @@ namespace OpenRA.Mods.YR.Traits
 			this.info = info;
 
 			mobile = self.Trait<Mobile>();
-			resLayer = self.World.WorldActor.Trait<ResourceLayer>();
+			resLayer = self.World.WorldActor.Trait<IResourceLayer>();
 
 			kickTicks = info.KickDelay;
 		}
@@ -305,7 +306,7 @@ namespace OpenRA.Mods.YR.Traits
 				return false;
 
 			// Can the harvester collect this kind of resource?
-			return info.Resources.Contains(resType.Info.Type);
+			return info.Resources.Contains(resType);
 		}
 
         void INotifyTransform.BeforeTransform(Actor self)
@@ -369,9 +370,9 @@ namespace OpenRA.Mods.YR.Traits
 			if (!self.Owner.Shroud.IsExplored(location))
 				return false;
 
-			var res = self.World.WorldActor.Trait<ResourceRenderer>().GetRenderedResourceType(location);
+			var res = self.World.WorldActor.Trait<IResourceRenderer>().GetRenderedResourceType(location);
 			var info = self.Info.TraitInfo<T>();
-			if (res == null || !info.Resources.Contains(res.Info.Type))
+			if (res == null || !info.Resources.Contains(res))
 				return false;
 
 			cursor = "harvest";

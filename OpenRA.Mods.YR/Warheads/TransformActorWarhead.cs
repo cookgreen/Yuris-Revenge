@@ -70,7 +70,7 @@ namespace OpenRA.Mods.YR.Warheads
                         new CenterPositionInit(targetPos),
                         new LocationInit(pos),
                         new OwnerInit(firedBy.Owner),
-                        new FacingInit(Facing)
+                        new FacingInit(WAngle.FromFacing(Facing))
                     };
                     w.CreateActor(Actor, typeDic);
                 }

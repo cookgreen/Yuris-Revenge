@@ -88,7 +88,7 @@ namespace OpenRA.Mods.YR.Traits.Conditions
                     foreach (var actor in actors)
                     {
                         var external = actor.TraitsImplementing<ExternalCondition>()
-                            .FirstOrDefault(t => t.Info.Condition == info.Condition && t.CanGrantCondition(actor, self));
+                            .FirstOrDefault(t => t.Info.Condition == info.Condition && t.CanGrantCondition(self));
 
                         if (external != null)
                             external.GrantCondition(actor, self, info.EffectDuration);
@@ -96,7 +96,7 @@ namespace OpenRA.Mods.YR.Traits.Conditions
                     break;
                 case WeaponType.Single:
                     var thisVictimExternal = target.Actor.TraitsImplementing<ExternalCondition>()
-                            .FirstOrDefault(t => t.Info.Condition == info.Condition && t.CanGrantCondition(target.Actor, self));
+                            .FirstOrDefault(t => t.Info.Condition == info.Condition && t.CanGrantCondition(self));
 
                     if (thisVictimExternal != null)
                         thisVictimExternal.GrantCondition(target.Actor, self, info.EffectDuration);
@@ -108,7 +108,7 @@ namespace OpenRA.Mods.YR.Traits.Conditions
                             foreach (var actor in victimActors)
                             {
                                 var victimExternal = actor.TraitsImplementing<ExternalCondition>()
-                                    .FirstOrDefault(t => t.Info.Condition == info.Condition && t.CanGrantCondition(actor, self));
+                                    .FirstOrDefault(t => t.Info.Condition == info.Condition && t.CanGrantCondition(self));
 
                                 if (victimExternal != null)
                                     victimExternal.GrantCondition(actor, self, info.EffectDuration);

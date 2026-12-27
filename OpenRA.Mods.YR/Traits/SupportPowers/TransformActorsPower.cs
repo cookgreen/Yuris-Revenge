@@ -109,7 +109,7 @@ namespace OpenRA.Mods.YR.Traits.SupportPowers
                                     new CenterPositionInit(victimPos),
                                     new LocationInit(pos),
                                     new OwnerInit(self.Owner),
-                                    new FacingInit(128)
+                                    new FacingInit(WAngle.FromFacing(128))
                                 });
                                 victimActor.Kill(self);
                             }

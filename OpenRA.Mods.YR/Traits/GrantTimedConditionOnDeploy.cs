@@ -137,7 +137,7 @@ namespace OpenRA.Mods.RA2.Traits
 
 			// Turn to the required facing.
 			if (info.Facing != -1 && canTurn)
-				self.QueueActivity(new Turn(self, info.Facing));
+				self.QueueActivity(new Turn(self, WAngle.FromFacing(info.Facing)));
 
 			self.QueueActivity(new CallFunc(Deploy));
 		}

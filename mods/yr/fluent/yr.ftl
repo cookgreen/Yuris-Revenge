@@ -9,3 +9,7 @@ yr-speed-fast = Fast
 yr-speed-faster = Faster
 yr-speed-fastest = Fastest
 yr-speed-fastex = Extreme Fast
+yr-wdt-error = Error
+yr-wdt-missing = Could not find wdt.mix.
+yr-wdt-retry = Retry
+yr-wdt-quit = Quit

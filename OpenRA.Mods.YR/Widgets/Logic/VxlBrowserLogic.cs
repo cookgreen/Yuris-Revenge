@@ -141,15 +141,15 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
             scaleInput = panel.GetOrNull<TextFieldWidget>("SCALE_TEXT");
             scaleInput.OnTextEdited = () => OnScaleEdit();
-            scaleInput.OnEscKey = scaleInput.YieldKeyboardFocus;
+            scaleInput.OnEscKey = _ => scaleInput.YieldKeyboardFocus();
 
             lightPitchInput = panel.GetOrNull<TextFieldWidget>("LIGHTPITCH_TEXT");
             lightPitchInput.OnTextEdited = () => OnLightPitchEdit();
-            lightPitchInput.OnEscKey = lightPitchInput.YieldKeyboardFocus;
+            lightPitchInput.OnEscKey = _ => lightPitchInput.YieldKeyboardFocus();
 
             lightYawInput = panel.GetOrNull<TextFieldWidget>("LIGHTYAW_TEXT");
             lightYawInput.OnTextEdited = () => OnLightYawEdit();
-            lightYawInput.OnEscKey = lightYawInput.YieldKeyboardFocus;
+            lightYawInput.OnEscKey = _ => lightYawInput.YieldKeyboardFocus();
 
 
             var lightAmbientColorDropDown = panel.GetOrNull<DropDownButtonWidget>("LIGHT_AMBIENT_COLOR");
@@ -181,7 +181,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
             unitnameInput = panel.Get<TextFieldWidget>("FILENAME_INPUT");
             unitnameInput.OnTextEdited = () => ApplyFilter();
-            unitnameInput.OnEscKey = unitnameInput.YieldKeyboardFocus;
+            unitnameInput.OnEscKey = _ => unitnameInput.YieldKeyboardFocus();
 
             if (logicArgs.ContainsKey("SupportedFormats"))
                 allowedExtensions = FieldLoader.GetValue<string[]>("SupportedFormats", logicArgs["SupportedFormats"].Value);
@@ -293,13 +293,13 @@ namespace OpenRA.Mods.YR.Widgets.Logic
             {
                 currentUnitname = unitname;
 
-                currentVoxel = (Voxel)world.ModelCache.GetModelSequence(currentUnitname, "idle");
+                currentVoxel = (Voxel)world.WorldActor.Trait<IModelCache>().GetModelSequence(currentUnitname, "idle");
             }
             catch (Exception ex)
             {
                 isLoadError = true;
                 Log.AddChannel("vxlbrowser", "vxlbrowser.log");
-                Log.Write("vxlbrowser", "Error reading {0}:{3} {1}{3}{2}", unitname, ex.Message, ex.StackTrace, Environment.NewLine);
+                Log.Write("vxlbrowser", $"Error reading {unitname}: {ex}");
 
                 return false;
             }
