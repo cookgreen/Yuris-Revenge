@@ -13,6 +13,7 @@ FileSystem: DefaultFileSystem
 
 Rules:
 	content|rules.yaml
+	yrcontent|rules.yaml
 
 Cursors:
 	content|cursors.yaml
@@ -112,3 +113,16 @@ SpriteFormats: PngSheet
 TerrainFormat: DefaultTerrain
 
 SpriteSequenceFormat: DefaultSpriteSequence
+
+# The installer shares the engine's validation and Fluent loaders.
+MapGrid:
+	Type: RectangularIsometric
+	TileSize: 60,30
+
+GameSpeeds:
+	DefaultSpeed: default
+	Speeds:
+		default:
+			Name: yr-speed-default
+			Timestep: 40
+			OrderLatency: 3

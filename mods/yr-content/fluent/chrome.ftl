@@ -6,3 +6,4 @@ modcontent-package-base-md = Yuri's Revenge Files
 modcontent-package-music-md = Yuri's Revenge Music
 modcontent-package-movie-md = Yuri's Revenge Briefings
 modcontent-package-wdt = Red Alert 2 World Domination Tour
+yr-speed-default = Default
