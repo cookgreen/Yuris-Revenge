@@ -103,7 +103,7 @@ namespace OpenRA.Mods.AS.Warheads
 				// It also crashes the game if it's actor's created without a LocationInit.
 				// See AS/Engine#84.
 				var occupied = ai.TraitInfoOrDefault<IOccupySpaceInfo>();
-				if (occupied != null && occupied.GetType().Name == "ImmobileInfo")
+				if (occupied != null && !(occupied is IPositionableInfo))
 				{
 
 					while (cell.MoveNext())

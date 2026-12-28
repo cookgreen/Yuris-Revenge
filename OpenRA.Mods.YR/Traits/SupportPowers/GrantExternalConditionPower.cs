@@ -39,9 +39,6 @@ namespace OpenRA.Mods.YR.Traits
 			"This requires the actor to have the WithSpriteBody trait or one of its derivatives.")]
 		public readonly string Sequence = "active";
 
-		[Desc("Cursor to display when there are no units to apply the condition in range.")]
-		public readonly string BlockedCursor = "move-blocked";
-
         [Desc("Will this support power will cause low power?")]
         public readonly bool LowPower = false;
 

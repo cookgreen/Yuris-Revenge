@@ -42,7 +42,6 @@ namespace OpenRA.Mods.YR.Traits.Render
         private SupportPowerManager supportPowerManager;
         private IEnumerable<SupportPowerInstance> powers;
         private string key;
-        private int conditionToken = Actor.InvalidConditionToken;
 		private Animation overlay;
 		bool buildComplete;
 		bool visible;

@@ -23,38 +23,6 @@ namespace OpenRA.Mods.AS.Traits.Render
 	public class WithIdleOverlayOnGroundInfo : WithIdleOverlayInfo
 	{
 		public override object Create(ActorInitializer init) { return new WithIdleOverlayOnGround(init.Self, this); }
-
-		public new IEnumerable<IActorPreview> RenderPreviewSprites(ActorPreviewInitializer init, RenderSpritesInfo rs, string image, int facings, PaletteReference p)
-		{
-			if (!EnabledByDefault)
-				yield break;
-
-			if (Palette != null)
-				p = init.WorldRenderer.Palette(Palette);
-
-			Func<WAngle> facing;
-			if (init.Contains<DynamicFacingInit>())
-				facing = init.GetValue<DynamicFacingInit, Func<WAngle>>();
-			else
-			{
-				var f = init.GetValue<FacingInit, WAngle>(WAngle.Zero);
-				facing = () => f;
-			}
-
-			var anim = new Animation(init.World, image, facing);
-			anim.PlayRepeating(RenderSprites.NormalizeSequence(anim, init.GetDamageState(), Sequence));
-
-			var body = init.Actor.TraitInfo<BodyOrientationInfo>();
-			Func<WRot> orientation = () => body.QuantizeOrientation(WRot.FromYaw(facing()), facings);
-			Func<WVec> offset = () => body.LocalToWorld(Offset.Rotate(orientation()));
-			Func<int> zOffset = () =>
-			{
-				var tmpOffset = offset();
-				return tmpOffset.Y + tmpOffset.Z + 1;
-			};
-
-			yield return new SpriteActorPreview(anim, offset, zOffset, p);
-		}
 	}
 
 	public class WithIdleOverlayOnGround : PausableConditionalTrait<WithIdleOverlayOnGroundInfo>, INotifyDamageStateChanged
