@@ -594,6 +594,9 @@ natbnk:
 		Type: steel
 	RevealsShroud:
 		Range: 8c0
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	BunkerCargo:
 		Types: Vehicle
 		MaxWeight: 9
@@ -767,6 +770,9 @@ yapsyt:
 		MuzzleSequence: muzzle
 		LocalOffset: 0,0,960
 	WithMuzzleOverlay:
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	MindController:
 		Capacity: 3
 		ControllingCondition: controlling

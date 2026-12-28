@@ -473,6 +473,9 @@ cawsh12:
 		TurnSpeed: 255
 	BodyOrientation:
 		QuantizedFacings: 8
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	BunkerCargo:
 		Types: Infantry
 		MaxWeight: 5

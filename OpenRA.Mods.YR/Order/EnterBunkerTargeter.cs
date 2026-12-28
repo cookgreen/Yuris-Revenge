@@ -23,7 +23,7 @@ namespace OpenRA.Mods.YR.Orders
 	{
 		public EnterBunkerTargeter(string order, int priority,
 			Func<Actor, TargetModifiers, bool> canTarget, Func<Actor, bool> useEnterCursor)
-			: base(order, priority, canTarget, useEnterCursor)
+			: base(order, priority, "enter", "enter-blocked", canTarget, useEnterCursor)
         {
 
         }

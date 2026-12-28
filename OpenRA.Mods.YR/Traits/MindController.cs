@@ -55,10 +55,9 @@ namespace OpenRA.Mods.RA2.Traits
 	{
 		readonly MindControllerInfo info;
 		readonly List<Actor> slaves = new List<Actor>();
-        int mindControlOverloadConditionToken = ConditionManager.InvalidConditionToken;
+        int mindControlOverloadConditionToken = Actor.InvalidConditionToken;
 
 		Stack<int> controllingTokens = new Stack<int>();
-		ConditionManager conditionManager;
 
 		public IEnumerable<Actor> Slaves { get { return slaves; } }
 
@@ -70,29 +69,22 @@ namespace OpenRA.Mods.RA2.Traits
 
 		protected override void Created(Actor self)
 		{
-			conditionManager = self.TraitOrDefault<ConditionManager>();
 		}
 
 		void StackControllingCondition(Actor self, string condition)
 		{
-			if (conditionManager == null)
-				return;
-
 			if (string.IsNullOrEmpty(condition))
 				return;
 
-			controllingTokens.Push(conditionManager.GrantCondition(self, condition));
+			controllingTokens.Push(self.GrantCondition(condition));
 		}
 
 		void UnstackControllingCondition(Actor self, string condition)
 		{
-			if (conditionManager == null)
-				return;
-
 			if (string.IsNullOrEmpty(condition))
 				return;
 
-			conditionManager.RevokeCondition(self, controllingTokens.Pop());
+			self.RevokeCondition(controllingTokens.Pop());
 		}
 
 		public IEnumerable<PipType> GetPips(Actor self)
@@ -129,9 +121,9 @@ namespace OpenRA.Mods.RA2.Traits
 			}
 		}
 
-		public void PreparingAttack(Actor self, Target target, Armament a, Barrel barrel) { }
+		public void PreparingAttack(Actor self, in Target target, Armament a, Barrel barrel) { }
 
-		public void Attacking(Actor self, Target target, Armament a, Barrel barrel)
+		public void Attacking(Actor self, in Target target, Armament a, Barrel barrel)
 		{
 			if (IsTraitDisabled || IsTraitPaused)
 				return;
@@ -142,7 +134,7 @@ namespace OpenRA.Mods.RA2.Traits
 			if (target.Actor == null || !target.IsValidFor(self))
 				return;
 
-			if (self.Owner.Stances[target.Actor.Owner] == Stance.Ally)
+			if (self.Owner.RelationshipWith(target.Actor.Owner) == PlayerRelationship.Ally)
 				return;
 
 			var mindControllable = target.Actor.TraitOrDefault<MindControllable>();
@@ -151,7 +143,7 @@ namespace OpenRA.Mods.RA2.Traits
 			{
 				throw new InvalidOperationException(
 					"`{0}` tried to mindcontrol `{1}`, but the latter does not have the necessary trait!"
-					.F(self.Info.Name, target.Actor.Info.Name));
+					.FormatInvariant(self.Info.Name, target.Actor.Info.Name));
 			}
 
 			if (mindControllable.IsTraitDisabled || mindControllable.IsTraitPaused)
@@ -171,8 +163,8 @@ namespace OpenRA.Mods.RA2.Traits
 				slaves[0].Trait<MindControllable>().RevokeMindControl(slaves[0]);
 
 
-            if (info.Capacity > 0 && info.Overload && slaves.Count() > info.Capacity && mindControlOverloadConditionToken == ConditionManager.InvalidConditionToken)
-                mindControlOverloadConditionToken = conditionManager.GrantCondition(self, info.OverloadCondition); //Overload!
+            if (info.Capacity > 0 && info.Overload && slaves.Count() > info.Capacity && mindControlOverloadConditionToken == Actor.InvalidConditionToken)
+                mindControlOverloadConditionToken = self.GrantCondition(info.OverloadCondition); //Overload!
         }
 
 		void ReleaseSlaves(Actor self)
@@ -207,13 +199,13 @@ namespace OpenRA.Mods.RA2.Traits
 
         public void Tick(Actor self)
         {
-            if (info.Capacity > 0 && info.Overload && slaves.Count() > info.Capacity && mindControlOverloadConditionToken == ConditionManager.InvalidConditionToken)
+            if (info.Capacity > 0 && info.Overload && slaves.Count() > info.Capacity && mindControlOverloadConditionToken == Actor.InvalidConditionToken)
             {
-                mindControlOverloadConditionToken = conditionManager.GrantCondition(self, info.OverloadCondition); //Overload!
+                mindControlOverloadConditionToken = self.GrantCondition(info.OverloadCondition); //Overload!
             }
-            else if (info.Capacity > 0 && info.Overload && slaves.Count() <= info.Capacity && mindControlOverloadConditionToken != ConditionManager.InvalidConditionToken)
+            else if (info.Capacity > 0 && info.Overload && slaves.Count() <= info.Capacity && mindControlOverloadConditionToken != Actor.InvalidConditionToken)
             {
-                mindControlOverloadConditionToken = conditionManager.RevokeCondition(self, mindControlOverloadConditionToken);//Safe
+                mindControlOverloadConditionToken = self.RevokeCondition(mindControlOverloadConditionToken);//Safe
             }
         }
     }

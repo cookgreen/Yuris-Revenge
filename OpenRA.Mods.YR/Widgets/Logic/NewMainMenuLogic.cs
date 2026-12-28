@@ -11,7 +11,10 @@
 
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
+using System.Threading.Tasks;
+using OpenRA.Network;
+using OpenRA.Support;
+using OpenRA.Mods.Common.FileSystem;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
@@ -50,21 +53,21 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
 		// Increment the version number when adding new stats
 		const int SystemInformationVersion = 3;
-		Dictionary<string, Pair<string, string>> GetSystemInformation()
+		Dictionary<string, (string, string)> GetSystemInformation()
 		{
 			var lang = System.Globalization.CultureInfo.InstalledUICulture.TwoLetterISOLanguageName;
-			return new Dictionary<string, Pair<string, string>>()
+			return new Dictionary<string, (string, string)>()
 			{
-				{ "id", Pair.New("Anonymous ID", Game.Settings.Debug.UUID) },
-				{ "platform", Pair.New("OS Type", Platform.CurrentPlatform.ToString()) },
-				{ "os", Pair.New("OS Version", Environment.OSVersion.ToString()) },
-				{ "x64", Pair.New("OS is 64 bit", Environment.Is64BitOperatingSystem.ToString()) },
-				{ "x64process", Pair.New("Process is 64 bit", Environment.Is64BitProcess.ToString()) },
-				{ "runtime", Pair.New(".NET Runtime", Platform.RuntimeVersion) },
-				{ "gl", Pair.New("OpenGL Version", Game.Renderer.GLVersion) },
-				{ "windowsize", Pair.New("Window Size", "{0}x{1}".F(Game.Renderer.Resolution.Width, Game.Renderer.Resolution.Height)) },
-				{ "windowscale", Pair.New("Window Scale", Game.Renderer.WindowScale.ToString("F2", CultureInfo.InvariantCulture)) },
-				{ "lang", Pair.New("System Language", lang) }
+				{ "id", ("Anonymous ID", Game.Settings.Debug.UUID) },
+				{ "platform", ("OS Type", Platform.CurrentPlatform.ToString()) },
+				{ "os", ("OS Version", Environment.OSVersion.ToString()) },
+				{ "x64", ("OS is 64 bit", Environment.Is64BitOperatingSystem.ToString()) },
+				{ "x64process", ("Process is 64 bit", Environment.Is64BitProcess.ToString()) },
+				{ "runtime", (".NET Runtime", Platform.RuntimeVersion) },
+				{ "gl", ("OpenGL Version", Game.Renderer.GLVersion) },
+				{ "windowsize", ("Window Size", "{0}x{1}".FormatInvariant(Game.Renderer.Resolution.Width, Game.Renderer.Resolution.Height)) },
+				{ "windowscale", ("Window Scale", Game.Renderer.WindowScale.ToString("F2", CultureInfo.InvariantCulture)) },
+				{ "lang", ("System Language", lang) }
 			};
 		}
 
@@ -96,8 +99,8 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 				// so we can't do this inside the input handler.
 				Game.RunAfterTick(() =>
 				{
-					var content = modData.Manifest.Get<ModContent>();
-					Game.InitializeMod(content.ContentInstallerMod, new Arguments(new[] { "Content.Mod=" + modData.Manifest.Id }));
+					if (modData.FileSystemLoader is ContentInstallerFileSystemLoader content)
+						Game.InitializeMod(content.ContentInstallerMod, new Arguments());
 				});
 			};
 
@@ -291,7 +294,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 				foreach (var info in GetSystemInformation().Values)
 				{
 					var label = template.Clone() as LabelWidget;
-					var text = info.First + ": " + info.Second;
+					var text = info.Item1 + ": " + info.Item2;
 					label.GetText = () => text;
 					sysInfoData.AddChild(label);
 				}
@@ -326,7 +329,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 		{
 			if (newsBG != null && Game.Settings.Game.FetchNews)
 			{
-				var cacheFile = Platform.ResolvePath(Platform.SupportDirPrefix, "news.yaml");
+				var cacheFile = Path.Combine(Platform.SupportDir, "news.yaml");
 				var currentNews = ParseNews(cacheFile);
 				if (currentNews != null)
 					DisplayNews(currentNews);
@@ -337,21 +340,32 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 					if (!fetchedNews)
 					{
 						// Send the mod and engine version to support version-filtered news (update prompts)
-						newsURL += "?version={0}&mod={1}&modversion={2}".F(
-							Uri.EscapeUriString(Game.EngineVersion),
-							Uri.EscapeUriString(Game.ModData.Manifest.Id),
-							Uri.EscapeUriString(Game.ModData.Manifest.Metadata.Version));
+						newsURL += "?version={0}&mod={1}&modversion={2}".FormatInvariant(
+							Uri.EscapeDataString(Game.EngineVersion),
+							Uri.EscapeDataString(Game.ModData.Manifest.Id),
+							Uri.EscapeDataString(Game.ModData.Manifest.Metadata.Version));
 
 						// Append system profile data if the player has opted in
 						if (Game.Settings.Debug.SendSystemInformation)
-							newsURL += "&sysinfoversion={0}&".F(SystemInformationVersion)
+							newsURL += "&sysinfoversion={0}&".FormatInvariant(SystemInformationVersion)
 								+ GetSystemInformation()
-								.Select(kv => kv.Key + "=" + Uri.EscapeUriString(kv.Value.Second))
+								.Select(kv => kv.Key + "=" + Uri.EscapeDataString(kv.Value.Item2))
 								.JoinWith("&");
 
-						new Download(newsURL, cacheFile, e => { },
-							e => NewsDownloadComplete(e, cacheFile, currentNews,
-								() => OpenNewsPanel(newsButton)));
+						Task.Run(async () =>
+						{
+							try
+							{
+								using var client = HttpClientFactory.Create();
+								var data = await client.GetByteArrayAsync(newsURL);
+								await File.WriteAllBytesAsync(cacheFile, data);
+								NewsDownloadComplete(cacheFile, currentNews, () => OpenNewsPanel(newsButton));
+							}
+							catch (Exception ex)
+							{
+								Game.RunAfterTick(() => SetNewsStatus("Failed to retrieve news: " + ex.Message));
+							}
+						});
 					}
 
 					newsButton.OnClick = () => OpenNewsPanel(newsButton);
@@ -365,22 +379,20 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			button.AttachPanel(newsPanel, () => newsOpen = false);
 		}
 
-		void OnRemoteDirectConnect(string host, int port)
+		void OnRemoteDirectConnect(ConnectionTarget endpoint)
 		{
 			SwitchMenu(MenuType.None);
 			Ui.OpenWindow("MULTIPLAYER_PANEL", new WidgetArgs
 			{
 				{ "onStart", RemoveShellmapUI },
 				{ "onExit", () => SwitchMenu(MenuType.Main) },
-				{ "directConnectHost", host },
-				{ "directConnectPort", port },
+				{ "directConnectEndPoint", endpoint },
 			});
 		}
 
 		void LoadMapIntoEditor(string uid)
 		{
-			ConnectionLogic.Connect(IPAddress.Loopback.ToString(),
-				Game.CreateLocalServer(uid),
+			ConnectionLogic.Connect(Game.CreateLocalServer(uid),
 				"",
 				() => { Game.LoadEditor(uid); },
 				() => { Game.CloseServer(); SwitchMenu(MenuType.MapEditor); });
@@ -423,22 +435,16 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			}
 			catch (Exception ex)
 			{
-				SetNewsStatus("Failed to parse news: {0}".F(ex.Message));
+				SetNewsStatus("Failed to parse news: {0}".FormatInvariant(ex.Message));
 			}
 
 			return null;
 		}
 
-		void NewsDownloadComplete(AsyncCompletedEventArgs e, string cacheFile, NewsItem[] oldNews, Action onNewsDownloaded)
+		void NewsDownloadComplete(string cacheFile, NewsItem[] oldNews, Action onNewsDownloaded)
 		{
 			Game.RunAfterTick(() => // run on the main thread
 			{
-				if (e.Error != null)
-				{
-					SetNewsStatus("Failed to retrieve news: {0}".F(Download.FormatErrorMessage(e.Error)));
-					return;
-				}
-
 				fetchedNews = true;
 				var newNews = ParseNews(cacheFile);
 				if (newNews == null)
@@ -466,7 +472,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 				titleLabel.GetText = () => item.Title;
 
 				var authorDateTimeLabel = newsItem.Get<LabelWidget>("AUTHOR_DATETIME");
-				var authorDateTime = authorDateTimeLabel.Text.F(item.Author, item.DateTime.ToLocalTime());
+				var authorDateTime = authorDateTimeLabel.Text.FormatInvariant(item.Author, item.DateTime.ToLocalTime());
 				authorDateTimeLabel.GetText = () => authorDateTime;
 
 				var contentLabel = newsItem.Get<LabelWidget>("CONTENT");
@@ -492,8 +498,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			Game.Settings.Server.Map = map;
 			Game.Settings.Save();
 
-			ConnectionLogic.Connect(IPAddress.Loopback.ToString(),
-				Game.CreateLocalServer(map),
+			ConnectionLogic.Connect(Game.CreateLocalServer(map, isSkirmish: true),
 				"",
 				OpenSkirmishLobbyPanel,
 				() => { Game.CloseServer(); SwitchMenu(MenuType.Main); });
@@ -527,22 +532,21 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			{
 				{ "onStart", () => { RemoveShellmapUI(); lastGameState = MenuPanel.Multiplayer; } },
 				{ "onExit", () => SwitchMenu(MenuType.Multiplayer) },
-				{ "directConnectHost", null },
-				{ "directConnectPort", 0 },
+				{ "directConnectEndPoint", null },
 			});
 		}
 
 		private void OpenWorldDominationPanel()
 		{
-			bool founded = File.Exists(Path.GetFullPath(Platform.ResolvePath("^Content/ra2/wdt.mix")));
+			bool founded = File.Exists(Path.GetFullPath(Platform.ResolvePath("^SupportDir|Content/ra2/wdt.mix")));
 
 			if (!founded)
 			{
-				ConfirmationDialogs.ButtonPrompt(
-					title: "Error",
-					text: "Can't find wdt.mix!",
-					confirmText: "Retry",
-					cancelText: "Quit",
+				ConfirmationDialogs.ButtonPrompt(Game.ModData,
+					title: "yr-wdt-error",
+					text: "yr-wdt-missing",
+					confirmText: "yr-wdt-retry",
+					cancelText: "yr-wdt-quit",
 					onCancel: close,
 					onConfirm: OpenWorldDominationPanel);
 			}
@@ -553,8 +557,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 				{
 					{ "onStart", () => { RemoveShellmapUI(); lastGameState = MenuPanel.Multiplayer; } },
 					{ "onExit", () => SwitchMenu(MenuType.Multiplayer) },
-					{ "directConnectHost", null },
-					{ "directConnectPort", 0 },
+					{ "directConnectEndPoint", null },
 				});
 			}
 		}

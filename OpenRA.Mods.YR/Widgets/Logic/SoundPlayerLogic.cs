@@ -170,7 +170,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 				//var totalMinutes = currentSound.Length / 60;
 				//var totalSeconds = currentSound.Length % 60;
                 //
-				//return "{0:D2}:{1:D2} / {2:D2}:{3:D2}".F(minutes, seconds, totalMinutes, totalSeconds);
+				//return "{0:D2}:{1:D2} / {2:D2}:{3:D2}".FormatInvariant(minutes, seconds, totalMinutes, totalSeconds);
 			};
 
 			var musicTitle = panel.GetOrNull<LabelWidget>("TITLE_LABEL");
@@ -277,7 +277,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
 		static string SongLengthLabel(MusicInfo song)
 		{
-			return "{0:D1}:{1:D2}".F(song.Length / 60, song.Length % 60);
+			return "{0:D1}:{1:D2}".FormatInvariant(song.Length / 60, song.Length % 60);
 		}
 	}
 }

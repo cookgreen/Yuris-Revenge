@@ -69,12 +69,11 @@ namespace OpenRA.Mods.YR.Traits
 		public new CarrierMasterInfo Info { get; private set; }
 
 		CarrierSlaveEntry[] slaveEntries;
-		ConditionManager conditionManager;
 
 		Stack<int> loadedTokens = new Stack<int>();
 
 		int respawnTicks = 0;
-		int loadedConditionToken = ConditionManager.InvalidConditionToken;
+		int loadedConditionToken = Actor.InvalidConditionToken;
 
 		public CarrierMaster(ActorInitializer init, CarrierMasterInfo info) : base(init, info)
 		{
@@ -84,12 +83,11 @@ namespace OpenRA.Mods.YR.Traits
 		protected override void Created(Actor self)
 		{
 			base.Created(self);
-			conditionManager = self.Trait<ConditionManager>();
 
 			if (!string.IsNullOrEmpty(Info.LoadedCondition) &&
-				loadedConditionToken == ConditionManager.InvalidConditionToken)
+				loadedConditionToken == Actor.InvalidConditionToken)
 			{
-				loadedConditionToken = conditionManager.GrantCondition(self,
+				loadedConditionToken = self.GrantCondition(
 					Info.LoadedCondition);
 			}
 		}
@@ -114,12 +112,13 @@ namespace OpenRA.Mods.YR.Traits
 			carrierSlaveEntry.SpawnerSlave = slave.Trait<CarrierSlave>();
 		}
 
-		void INotifyAttack.PreparingAttack(Actor self, Target target, Armament a, Barrel barrel) { }
+		void INotifyAttack.PreparingAttack(Actor self, in Target target, Armament a, Barrel barrel) { }
 
 		// The rate of fire of the dummy weapon determines the launch cycle as each shot
 		// invokes Attacking()
-		void INotifyAttack.Attacking(Actor self, Target target, Armament a, Barrel barrel)
+		void INotifyAttack.Attacking(Actor self, in Target attackTarget, Armament a, Barrel barrel)
 		{
+			var target = attackTarget;
 			if (IsTraitDisabled)
 				return;
 
@@ -145,7 +144,7 @@ namespace OpenRA.Mods.YR.Traits
 
             // Launching condition is timed, so not saving the token.
             if (Info.LaunchingCondition != null)
-				conditionManager.GrantCondition(self, Info.LaunchingCondition); // TODO removed Info.LaunchingTicks
+				self.GrantCondition(Info.LaunchingCondition); // TODO removed Info.LaunchingTicks
 
 			SpawnIntoWorld(self, carrierSlaveEntry.Actor, self.CenterPosition);
 
@@ -227,11 +226,11 @@ namespace OpenRA.Mods.YR.Traits
 			slaveEntry.RearmTicks = Info.RearmTicks;
 
 			string spawnContainCondition;
-			if (conditionManager != null && Info.SpawnContainConditions.TryGetValue(a.Info.Name, out spawnContainCondition))
-				spawnContainTokens.GetOrAdd(a.Info.Name).Push(conditionManager.GrantCondition(self, spawnContainCondition));
+			if (Info.SpawnContainConditions.TryGetValue(a.Info.Name, out spawnContainCondition))
+				spawnContainTokens.GetOrAdd(a.Info.Name).Push(self.GrantCondition(spawnContainCondition));
 
-			if (conditionManager != null && !string.IsNullOrEmpty(Info.LoadedCondition))
-				loadedTokens.Push(conditionManager.GrantCondition(self, Info.LoadedCondition));
+			if (!string.IsNullOrEmpty(Info.LoadedCondition))
+				loadedTokens.Push(self.GrantCondition(Info.LoadedCondition));
 		}
 
 		public void Tick(Actor self)
@@ -246,9 +245,9 @@ namespace OpenRA.Mods.YR.Traits
 					Replenish(self, slaveEntries);
 
 					if (!string.IsNullOrEmpty(Info.LoadedCondition) &&
-						loadedConditionToken == ConditionManager.InvalidConditionToken)
+						loadedConditionToken == Actor.InvalidConditionToken)
 					{
-						loadedConditionToken = conditionManager.GrantCondition(self, Info.LoadedCondition);
+						loadedConditionToken = self.GrantCondition(Info.LoadedCondition);
 					}
 
 					// If there's something left to spawn, restart the timer.
@@ -257,9 +256,9 @@ namespace OpenRA.Mods.YR.Traits
 				}
 				else
 				{
-					if (loadedConditionToken != ConditionManager.InvalidConditionToken)
+					if (loadedConditionToken != Actor.InvalidConditionToken)
 					{
-						loadedConditionToken = conditionManager.RevokeCondition(self, loadedConditionToken);
+						loadedConditionToken = self.RevokeCondition(loadedConditionToken);
 					}
 				}
 			}

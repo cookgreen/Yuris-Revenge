@@ -55,7 +55,7 @@ namespace OpenRA.Mods.RA2.Traits
 			overlay.PlayRepeating(info.Sequence);
 
 			var anim = new AnimationWithOffset(overlay,
-				() => body.LocalToWorld(info.Offset.Rotate(body.QuantizeOrientation(self, self.Orientation))),
+				() => body.LocalToWorld(info.Offset.Rotate(body.QuantizeOrientation(self.Orientation))),
 				() => !buildComplete || !enable);
 
 			rs.Add(anim, info.Palette, info.IsPlayerPalette);

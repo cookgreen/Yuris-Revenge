@@ -16,7 +16,7 @@ using OpenRA.Primitives;
 
 namespace OpenRA.Mods.YR.Traits
 {
-	public class GrantConditionOnAttackTypeInfo : ITraitInfo
+	public class GrantConditionOnAttackTypeInfo : TraitInfo
 	{
 		[FieldLoader.Require]
 		[GrantedConditionReference]
@@ -50,17 +50,16 @@ namespace OpenRA.Mods.YR.Traits
 		[Desc("Should all instances be revoked instead of only one?")]
 		public readonly bool RevokeAll = false;
 
-		public object Create(ActorInitializer init) { return new GrantConditionOnAttackType(init, this); }
+		public override object Create(ActorInitializer init) { return new GrantConditionOnAttackType(init, this); }
 	}
 
-	public class GrantConditionOnAttackType : INotifyCreated, ITick, INotifyAttack
+	public class GrantConditionOnAttackType : ITick, INotifyAttack
 	{
 		readonly GrantConditionOnAttackTypeInfo info;
 		readonly Stack<int> tokens = new Stack<int>();
 
 		int cooldown = 0;
 		int shotsFired = 0;
-		ConditionManager manager;
 
 		// Only tracked when RevokeOnNewTarget is true.
 		Target lastTarget = Target.Invalid;
@@ -70,31 +69,26 @@ namespace OpenRA.Mods.YR.Traits
 			this.info = info;
 		}
 
-		void INotifyCreated.Created(Actor self)
-		{
-			manager = self.TraitOrDefault<ConditionManager>();
-		}
-
 		void GrantInstance(Actor self, string cond)
 		{
-			if (manager == null || string.IsNullOrEmpty(cond))
+			if (string.IsNullOrEmpty(cond))
 				return;
 
-			tokens.Push(manager.GrantCondition(self, cond));
+			tokens.Push(self.GrantCondition(cond));
 		}
 
 		void RevokeInstance(Actor self, bool revokeAll)
 		{
 			shotsFired = 0;
 
-			if (manager == null || tokens.Count == 0)
+			if (tokens.Count == 0)
 				return;
 
 			if (!revokeAll)
-				manager.RevokeCondition(self, tokens.Pop());
+				self.RevokeCondition(tokens.Pop());
 			else
 				while (tokens.Count > 0)
-					manager.RevokeCondition(self, tokens.Pop());
+					self.RevokeCondition(tokens.Pop());
 		}
 
 		void ITick.Tick(Actor self)
@@ -136,7 +130,7 @@ namespace OpenRA.Mods.YR.Traits
 			return false;
 		}
 
-		void INotifyAttack.Attacking(Actor self, Target target, Armament a, Barrel barrel)
+		void INotifyAttack.Attacking(Actor self, in Target target, Armament a, Barrel barrel)
 		{
 			if (!info.ArmamentNames.Contains(a.Info.Name))
 				return;
@@ -196,6 +190,6 @@ namespace OpenRA.Mods.YR.Traits
 			}
 		}
 
-		void INotifyAttack.PreparingAttack(Actor self, Target target, Armament a, Barrel barrel) { }
+		void INotifyAttack.PreparingAttack(Actor self, in Target target, Armament a, Barrel barrel) { }
 	}
 }

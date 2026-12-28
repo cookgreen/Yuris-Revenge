@@ -12,6 +12,7 @@
  */
 #endregion
 using OpenRA;
+using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Activities;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.YR.Activities;
@@ -57,7 +58,7 @@ namespace OpenRA.Mods.YR.Traits
         public MiningState MiningState = MiningState.Mining;
         public CPos? LastOrderLocation = null;
         private SlaveMinerMasterInfo info;
-        private readonly ResourceLayer resLayer;
+        private readonly IResourceLayer resLayer;
         private int respawnTicks = 0;
         private int kickTicks;
         private bool allowKicks = true; // allow kicks?
@@ -74,7 +75,7 @@ namespace OpenRA.Mods.YR.Traits
         public SlaveMinerMaster(ActorInitializer init, SlaveMinerMasterInfo info) : base(init, info)
         {
             this.info = info;
-            resLayer = init.Self.World.WorldActor.Trait<ResourceLayer>();
+            resLayer = init.Self.World.WorldActor.Trait<IResourceLayer>();
             transforms = init.Self.Trait<Transforms>();
         }
 
@@ -124,7 +125,7 @@ namespace OpenRA.Mods.YR.Traits
                 return false;
 
             // Can the harvester collect this kind of resource?
-            return info.Resources.Contains(resType.Info.Type);
+            return info.Resources.Contains(resType);
         }
 
         private void Launch(Actor master, BaseSpawnerSlaveEntry slaveEntry, CPos targetLocation)
@@ -145,15 +146,18 @@ namespace OpenRA.Mods.YR.Traits
                     return;
 
                 var spawnOffset = exit == null ? WVec.Zero : exit.SpawnOffset;
-                slave.Trait<IPositionable>().SetVisualPosition(slave, centerPosition + spawnOffset);
-
-                var location = centerPosition + spawnOffset;
+                slave.Trait<IPositionable>().SetCenterPosition(slave, centerPosition + spawnOffset);
 
                 w.Add(slave);
 
                 slave.CancelActivity();
 
-                slave.CurrentActivity.QueueChild(new FindAndDeliverResources(slave, self));
+                var docks = slave.Trait<DockClientManager>();
+                var host = self.TraitsImplementing<IDockHost>().FirstOrDefault(h => docks.CanDockAt(self, h));
+                if (host != null)
+                    docks.ReserveHost(self, host);
+
+                slave.QueueActivity(new FindAndDeliverResources(slave));
             });
         }
 
@@ -203,7 +207,7 @@ namespace OpenRA.Mods.YR.Traits
             }
         }
 
-        public Order IssueOrder(Actor self, IOrderTargeter order, Target target, bool queued)
+        public Order IssueOrder(Actor self, IOrderTargeter order, in Target target, bool queued)
         {
             if (order.OrderID == orderID)
                 return new Order(order.OrderID, self, target, queued);

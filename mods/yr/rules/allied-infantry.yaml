@@ -569,6 +569,9 @@ ptroop:
 	Demolition:
 		Voice: Attack
 	WithMuzzleOverlay:
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	MindController:
 		ControllingCondition: controlling
 		Sounds: iyurat1a.wav

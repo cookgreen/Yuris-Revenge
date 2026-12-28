@@ -1,1 +1,3 @@
-@powershell -NoProfile -ExecutionPolicy Bypass -File make.ps1 %*
+@echo off
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0make.ps1" %*
+exit /b %errorlevel%

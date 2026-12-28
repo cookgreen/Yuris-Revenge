@@ -487,6 +487,9 @@ v3:
 	HitShape:
 	SelfHealing@MACHSHOP:
 		RequiresCondition: machshop
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	MissileSpawnerMaster:
 		Actors: v3rocket
 		RespawnTicks: 400

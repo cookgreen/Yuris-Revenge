@@ -105,6 +105,14 @@ namespace OpenRA.Mods.YR.Traits
 			return () => armaments;
 		}
 
+		INotifyAttack[] notifyAttacks;
+
+		protected override void Created(Actor self)
+		{
+			notifyAttacks = self.TraitsImplementing<INotifyAttack>().ToArray();
+			base.Created(self);
+		}
+
 		void INotifyPassengerEntered.OnPassengerEntered(Actor self, Actor passenger)
 		{
             BunkerPassenger bunkerPassenger = passenger.Trait<BunkerPassenger>();
@@ -112,9 +120,14 @@ namespace OpenRA.Mods.YR.Traits
 			paxFacing.Add(passenger, passenger.Trait<IFacing>());
 			paxPos.Add(passenger, passenger.Trait<IPositionable>());
 			paxRender.Add(passenger, passenger.Trait<RenderSprites>());
-			armaments.AddRange(
-				passenger.TraitsImplementing<Armament>()
-				.Where(a => bunkerPassenger.Info.Armaments.Contains(a.Info.Name)));
+			foreach (var armament in passenger.TraitsImplementing<Armament>())
+			{
+				if (!bunkerPassenger.Info.Armaments.Contains(armament.Info.Name))
+					continue;
+
+				armament.AddNotifyAttacks(self, notifyAttacks);
+				armaments.Add(armament);
+			}
 		}
 
 		void INotifyPassengerExited.OnPassengerExited(Actor self, Actor passenger)
@@ -122,13 +135,16 @@ namespace OpenRA.Mods.YR.Traits
 			paxFacing.Remove(passenger);
 			paxPos.Remove(passenger);
 			paxRender.Remove(passenger);
+			foreach (var armament in armaments.Where(a => a.Actor == passenger))
+				armament.RemoveNotifyAttacks(notifyAttacks);
+
 			armaments.RemoveAll(a => a.Actor == passenger);
 		}
 
 		FirePort SelectFirePort(Actor self, WAngle targetYaw)
 		{
 			// Pick a random port that faces the target
-			var bodyYaw = facing != null ? WAngle.FromFacing(facing.Facing) : WAngle.Zero;
+			var bodyYaw = facing != null ? facing.Facing : WAngle.Zero;
 			var indices = Enumerable.Range(0, Info.Ports.Length).Shuffle(self.World.SharedRandom);
 			foreach (var i in indices)
 			{
@@ -144,11 +160,11 @@ namespace OpenRA.Mods.YR.Traits
 
 		WVec PortOffset(Actor self, FirePort p)
 		{
-			var bodyOrientation = coords.Value.QuantizeOrientation(self, self.Orientation);
+			var bodyOrientation = coords.Value.QuantizeOrientation(self.Orientation);
 			return coords.Value.LocalToWorld(p.Offset.Rotate(bodyOrientation));
 		}
 
-        public override void DoAttack(Actor self, Target target)
+        public override void DoAttack(Actor self, in Target target)
         {
             if (!CanAttack(self, target))
                 return;
@@ -166,12 +182,11 @@ namespace OpenRA.Mods.YR.Traits
                 if (port == null)
                     return;
 
-                var muzzleFacing = targetYaw.Angle / 4;
+                var muzzleFacing = targetYaw;
                 paxFacing[a.Actor].Facing = muzzleFacing;
-                paxPos[a.Actor].SetVisualPosition(a.Actor, pos + PortOffset(self, port));
+                paxPos[a.Actor].SetCenterPosition(a.Actor, pos + PortOffset(self, port));
 
-                var barrel = a.CheckFire(a.Actor, facing, target);
-                if (barrel == null)
+                if (!a.CheckFire(a.Actor, facing, target))
                     continue;
 
                 if (a.Info.MuzzleSequence != null)
@@ -179,9 +194,6 @@ namespace OpenRA.Mods.YR.Traits
                     // Muzzle facing is fixed once the firing starts
                     var muzzleAnim = new Animation(self.World, paxRender[a.Actor].GetImage(a.Actor), () => muzzleFacing);
                     var sequence = a.Info.MuzzleSequence;
-
-                    if (a.Info.MuzzleSplitFacings > 0)
-                        sequence += Common.Util.QuantizeFacing(muzzleFacing, a.Info.MuzzleSplitFacings).ToString();
 
                     var muzzleFlash = new AnimationWithOffset(muzzleAnim,
                         () => PortOffset(self, port),
@@ -191,9 +203,6 @@ namespace OpenRA.Mods.YR.Traits
                     muzzles.Add(muzzleFlash);
                     muzzleAnim.PlayThen(sequence, () => muzzles.Remove(muzzleFlash));
                 }
-
-                foreach (var npa in self.TraitsImplementing<INotifyAttack>())
-                    npa.Attacking(self, target, a, barrel);
             }
         }
 
@@ -203,7 +212,7 @@ namespace OpenRA.Mods.YR.Traits
 
 			// Display muzzle flashes
 			foreach (var m in muzzles)
-				foreach (var r in m.Render(self, wr, pal, 1f))
+				foreach (var r in m.Render(self, pal))
 					yield return r;
 		}
 

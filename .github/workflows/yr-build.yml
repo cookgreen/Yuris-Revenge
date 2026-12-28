@@ -1,0 +1,51 @@
+name: YR build
+on:
+  push:
+    branches: [openra-20250330, master]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.428'
+      - name: Build engine (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          make check-sdk-scripts check-packaging-scripts
+          make engine
+      - name: Build engine (Windows)
+        if: runner.os == 'Windows'
+        run: .\make.cmd engine
+      - name: Validate content installer
+        if: runner.os == 'Linux'
+        run: Mod=yr-content ./utility.sh --resolved-rules World
+      - name: Validate content installer (Windows)
+        if: runner.os == 'Windows'
+        run: .\utility.cmd yr-content --resolved-rules World
+      - name: Validate content sources with OpenRA ModContent
+        run: dotnet run --project tests/Installer -c Release
+      - name: Compile all YR sources
+        run: dotnet build OpenRA.Mods.YR.sln -c Release --nologo -warnaserror
+      - name: Load the YR assembly in OpenRA.Utility (Linux)
+        if: runner.os == 'Linux'
+        run: ./utility.sh --display-content-path
+      - name: Load the YR assembly in OpenRA.Utility (Windows)
+        if: runner.os == 'Windows'
+        run: .\utility.cmd yr --display-content-path
+      - name: Verify incremental SDK build (Linux)
+        if: runner.os == 'Linux'
+        run: make all
+      - name: Verify incremental SDK build (Windows)
+        if: runner.os == 'Windows'
+        run: .\make.cmd all

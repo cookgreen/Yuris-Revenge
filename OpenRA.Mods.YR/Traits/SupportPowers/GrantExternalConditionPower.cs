@@ -16,7 +16,7 @@ using OpenRA.Mods.Common.Graphics;
 using OpenRA.Mods.Common.Traits.Render;
 using OpenRA.Traits;
 using OpenRA.Mods.Common.Traits;
-using OpenRA;
+using OpenRA.Orders;
 
 namespace OpenRA.Mods.YR.Traits
 {
@@ -38,9 +38,6 @@ namespace OpenRA.Mods.YR.Traits
 		[SequenceReference, Desc("Sequence to play for granting actor when activated.",
 			"This requires the actor to have the WithSpriteBody trait or one of its derivatives.")]
 		public readonly string Sequence = "active";
-
-		[Desc("Cursor to display when there are no units to apply the condition in range.")]
-		public readonly string BlockedCursor = "move-blocked";
 
         [Desc("Will this support power will cause low power?")]
         public readonly bool LowPower = false;
@@ -94,7 +91,7 @@ namespace OpenRA.Mods.YR.Traits
             foreach (var actor in actors)
             {
                 var external = actor.TraitsImplementing<ExternalCondition>()
-                    .FirstOrDefault(t => t.Info.Condition == info.Condition && t.CanGrantCondition(actor, self));
+                    .FirstOrDefault(t => t.Info.Condition == info.Condition && t.CanGrantCondition(self));
 
                 if (external != null)
                     external.GrantCondition(actor, self, info.Duration);
@@ -120,7 +117,7 @@ namespace OpenRA.Mods.YR.Traits
 					return false;
 
 				return a.TraitsImplementing<ExternalCondition>()
-					.Any(t => t.Info.Condition == info.Condition && t.CanGrantCondition(a, Self));
+					.Any(t => t.Info.Condition == info.Condition && t.CanGrantCondition(Self));
 			});
 		}
 
@@ -142,7 +139,7 @@ namespace OpenRA.Mods.YR.Traits
 				this.order = order;
 				this.power = power;
 				range = power.info.Range;
-				tile = world.Map.Rules.Sequences.GetSequence("overlay", "target-select").GetSprite(0);
+				tile = world.Map.Sequences.GetSequence("overlay", "target-select").GetSprite(0);
 			}
 
 			public IEnumerable<Order> Order(World world, CPos cell, int2 worldPixel, MouseInput mi)
@@ -176,13 +173,15 @@ namespace OpenRA.Mods.YR.Traits
 				var pal = wr.Palette(TileSet.TerrainPaletteInternalName);
 
 				foreach (var t in world.Map.FindTilesInCircle(xy, range))
-					yield return new SpriteRenderable(tile, wr.World.Map.CenterOfCell(t), WVec.Zero, -511, pal, 1f, true);
+					yield return new SpriteRenderable(tile, wr.World.Map.CenterOfCell(t), WVec.Zero, -511, pal, 1f, 1f, float3.Ones, TintModifiers.IgnoreWorldTint, true);
 			}
 
 			public string GetCursor(World world, CPos cell, int2 worldPixel, MouseInput mi)
 			{
 				return power.UnitsInRange(cell).Any() ? power.info.Cursor : power.info.BlockedCursor;
 			}
+
+            public void SelectionChanged(World world, IEnumerable<Actor> selected) { }
 
             public void Deactivate()
             {
@@ -195,7 +194,14 @@ namespace OpenRA.Mods.YR.Traits
 
 			public IEnumerable<IRenderable> RenderAnnotations(WorldRenderer wr, World world)
 			{
-				throw new System.NotImplementedException();
+				var xy = wr.Viewport.ViewToWorld(Viewport.LastMousePos);
+				foreach (var unit in power.UnitsInRange(xy))
+				{
+					var decorations = unit.TraitsImplementing<ISelectionDecorations>().FirstEnabledTraitOrDefault();
+					if (decorations != null)
+						foreach (var d in decorations.RenderSelectionAnnotations(unit, wr, Primitives.Color.Red))
+							yield return d;
+				}
 			}
 		}
 	}

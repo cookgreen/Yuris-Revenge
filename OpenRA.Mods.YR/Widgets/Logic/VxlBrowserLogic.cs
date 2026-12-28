@@ -64,7 +64,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
         string currentUnitname;
         Voxel currentVoxel;
-        VqaPlayerWidget player = null;
+        VideoPlayerWidget player = null;
         bool isVideoLoaded = false;
         bool isLoadError = false;
 
@@ -91,7 +91,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
                 voxelWidget.IsVisible = () => !isVideoLoaded && !isLoadError;
             }
 
-            var playerWidget = panel.GetOrNull<VqaPlayerWidget>("PLAYER");
+            var playerWidget = panel.GetOrNull<VideoPlayerWidget>("PLAYER");
             if (playerWidget != null)
                 playerWidget.IsVisible = () => isVideoLoaded && !isLoadError;
 
@@ -102,7 +102,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
                 paletteDropDown.GetText = () => currentPalette;
             }
 
-            var lightAmbientColorPreview = panel.GetOrNull<ColorPreviewManagerWidget>("LIGHT_AMBIENT_COLOR_MANAGER");
+            var lightAmbientColorPreview = new LightPreview();
             if (lightAmbientColorPreview != null)
                 lightAmbientColorPreview.Color = Color.FromArgb(
                     Convert.ToInt32(lightAmbientColor[0] * 255),
@@ -110,7 +110,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
                     Convert.ToInt32(lightAmbientColor[2] * 255)
                 );
 
-            var lightDiffuseColorPreview = panel.GetOrNull<ColorPreviewManagerWidget>("LIGHT_DIFFUSE_COLOR_MANAGER");
+            var lightDiffuseColorPreview = new LightPreview();
             if (lightDiffuseColorPreview != null)
                 lightDiffuseColorPreview.Color = Color.FromArgb(
                     Convert.ToInt32(lightDiffuseColor[0] * 255),
@@ -141,15 +141,15 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
             scaleInput = panel.GetOrNull<TextFieldWidget>("SCALE_TEXT");
             scaleInput.OnTextEdited = () => OnScaleEdit();
-            scaleInput.OnEscKey = scaleInput.YieldKeyboardFocus;
+            scaleInput.OnEscKey = _ => scaleInput.YieldKeyboardFocus();
 
             lightPitchInput = panel.GetOrNull<TextFieldWidget>("LIGHTPITCH_TEXT");
             lightPitchInput.OnTextEdited = () => OnLightPitchEdit();
-            lightPitchInput.OnEscKey = lightPitchInput.YieldKeyboardFocus;
+            lightPitchInput.OnEscKey = _ => lightPitchInput.YieldKeyboardFocus();
 
             lightYawInput = panel.GetOrNull<TextFieldWidget>("LIGHTYAW_TEXT");
             lightYawInput.OnTextEdited = () => OnLightYawEdit();
-            lightYawInput.OnEscKey = lightYawInput.YieldKeyboardFocus;
+            lightYawInput.OnEscKey = _ => lightYawInput.YieldKeyboardFocus();
 
 
             var lightAmbientColorDropDown = panel.GetOrNull<DropDownButtonWidget>("LIGHT_AMBIENT_COLOR");
@@ -181,7 +181,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
             unitnameInput = panel.Get<TextFieldWidget>("FILENAME_INPUT");
             unitnameInput.OnTextEdited = () => ApplyFilter();
-            unitnameInput.OnEscKey = unitnameInput.YieldKeyboardFocus;
+            unitnameInput.OnEscKey = _ => unitnameInput.YieldKeyboardFocus();
 
             if (logicArgs.ContainsKey("SupportedFormats"))
                 allowedExtensions = FieldLoader.GetValue<string[]>("SupportedFormats", logicArgs["SupportedFormats"].Value);
@@ -293,13 +293,13 @@ namespace OpenRA.Mods.YR.Widgets.Logic
             {
                 currentUnitname = unitname;
 
-                currentVoxel = (Voxel)world.ModelCache.GetModelSequence(currentUnitname, "idle");
+                currentVoxel = (Voxel)world.WorldActor.Trait<IModelCache>().GetModelSequence(currentUnitname, "idle");
             }
             catch (Exception ex)
             {
                 isLoadError = true;
                 Log.AddChannel("vxlbrowser", "vxlbrowser.log");
-                Log.Write("vxlbrowser", "Error reading {0}:{3} {1}{3}{2}", unitname, ex.Message, ex.StackTrace, Environment.NewLine);
+                Log.Write("vxlbrowser", $"Error reading {unitname}: {ex}");
 
                 return false;
             }
@@ -397,7 +397,9 @@ namespace OpenRA.Mods.YR.Widgets.Logic
             return true;
         }
 
-        void ShowLightAmbientColorDropDown(DropDownButtonWidget color, ColorPreviewManagerWidget preview, World world)
+        sealed class LightPreview { public Color Color; }
+
+        void ShowLightAmbientColorDropDown(DropDownButtonWidget color, LightPreview preview, World world)
         {
             Action onExit = () =>
             {
@@ -427,7 +429,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
             color.AttachPanel(colorChooser, onExit);
         }
 
-        void ShowLightDiffuseColorDropDown(DropDownButtonWidget color, ColorPreviewManagerWidget preview, World world)
+        void ShowLightDiffuseColorDropDown(DropDownButtonWidget color, LightPreview preview, World world)
         {
             Action onExit = () =>
             {

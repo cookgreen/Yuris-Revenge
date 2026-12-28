@@ -46,7 +46,7 @@ namespace OpenRA.Mods.RA2.Traits
 
 			var weaponToLower = Weapon.ToLowerInvariant();
 			if (!rules.Weapons.TryGetValue(weaponToLower, out weaponInfo))
-				throw new YamlException("Weapons Ruleset does not contain an entry '{0}'".F(weaponToLower));
+				throw new YamlException("Weapons Ruleset does not contain an entry '{0}'".FormatInvariant(weaponToLower));
 
 			WeaponInfo = weaponInfo;
 		}
@@ -62,7 +62,7 @@ namespace OpenRA.Mods.RA2.Traits
 		int burst;
 		AmmoPool ammoPool;
 
-		List<Pair<int, Action>> delayedActions = new List<Pair<int, Action>>();
+		List<(int, Action)> delayedActions = new List<(int, Action)>();
 
 		public PeriodicExplosion(Actor self, PeriodicExplosionInfo info)
 			: base(info)
@@ -84,12 +84,12 @@ namespace OpenRA.Mods.RA2.Traits
 			for (var i = 0; i < delayedActions.Count; i++)
 			{
 				var x = delayedActions[i];
-				if (--x.First <= 0)
-					x.Second();
+				if (--x.Item1 <= 0)
+					x.Item2();
 				delayedActions[i] = x;
 			}
 
-			delayedActions.RemoveAll(a => a.First <= 0);
+			delayedActions.RemoveAll(a => a.Item1 <= 0);
 
 			if (IsTraitDisabled)
 				return;
@@ -100,7 +100,7 @@ namespace OpenRA.Mods.RA2.Traits
 					return;
 
 				var localoffset = body != null
-					? body.LocalToWorld(info.LocalOffset.Rotate(body.QuantizeOrientation(self, self.Orientation)))
+					? body.LocalToWorld(info.LocalOffset.Rotate(body.QuantizeOrientation(self.Orientation)))
 					: info.LocalOffset;
 
 				var args = new WarheadArgs()
@@ -153,7 +153,7 @@ namespace OpenRA.Mods.RA2.Traits
 		protected void ScheduleDelayedAction(int t, Action a)
 		{
 			if (t > 0)
-				delayedActions.Add(Pair.New(t, a));
+				delayedActions.Add((t, a));
 			else
 				a();
 		}

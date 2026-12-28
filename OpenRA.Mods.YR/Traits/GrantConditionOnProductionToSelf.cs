@@ -43,49 +43,37 @@ namespace OpenRA.Mods.YR.Traits
     public class GrantConditionOnProductionToSelf : ConditionalTrait<GrantConditionOnProductionToSelfInfo>, INotifyProduction, ITick
     {
         private int delay = -1;
-        private ConditionManager conditionManager;
         private GrantConditionOnProductionToSelfInfo info;
-        private int conditionToken = ConditionManager.InvalidConditionToken;
+        private int conditionToken = Actor.InvalidConditionToken;
         public GrantConditionOnProductionToSelf(ActorInitializer init, GrantConditionOnProductionToSelfInfo info) : base(info)
         {
             this.info = info;
         }
 
-        protected override void Created(Actor self)
-        {
-            conditionManager = self.Trait<ConditionManager>();
-        }
-
         void ITick.Tick(Actor self)
         {
-            if (delay >= 0)
-            {
-                if (delay == 0)
-                {
-                    if (conditionToken != ConditionManager.InvalidConditionToken)
-                    {
-                        self.World.AddFrameEndTask(w =>
-                        {
-                            conditionToken = conditionManager.RevokeCondition(self, conditionToken);
-                        });
-                    }
+            if (delay < 0 || delay-- > 0 || conditionToken == Actor.InvalidConditionToken)
+                return;
 
-                    delay = -1;
-                }
-                else
-                {
-                    delay--;
-                }
-            }
+            var expired = conditionToken;
+            conditionToken = Actor.InvalidConditionToken;
+            self.World.AddFrameEndTask(w =>
+            {
+                if (!self.Disposed && self.TokenValid(expired))
+                    self.RevokeCondition(expired);
+            });
         }
 
         void INotifyProduction.UnitProduced(Actor self, Actor other, CPos exit)
         {
-            if (info.UnitNames.Contains(other.Info.Name))
-            {
-                conditionToken = conditionManager.GrantCondition(self, info.Condition);
-                delay = info.ConditionDelay;
-            }
+            if (IsTraitDisabled || !info.UnitNames.Contains(other.Info.Name))
+                return;
+
+            // Refresh the timer on consecutive production without leaking the old grant.
+            if (conditionToken == Actor.InvalidConditionToken)
+                conditionToken = self.GrantCondition(info.Condition);
+
+            delay = info.ConditionDelay;
         }
     }
 }

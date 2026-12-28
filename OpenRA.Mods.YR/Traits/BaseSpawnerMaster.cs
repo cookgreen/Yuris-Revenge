@@ -76,13 +76,13 @@ namespace OpenRA.Mods.YR.Traits
 			base.RulesetLoaded(rules, ai);
 
 			if (Actors == null || Actors.Length == 0)
-				throw new YamlException("Actors is null or empty for a spawner trait in actor type {0}!".F(ai.Name));
+				throw new YamlException("Actors is null or empty for a spawner trait in actor type {0}!".FormatInvariant(ai.Name));
 
 			if (InitialActorCount > Actors.Length)
-				throw new YamlException("InitialActorCount can't be larger than the actors defined! (Actor type = {0})".F(ai.Name));
+				throw new YamlException("InitialActorCount can't be larger than the actors defined! (Actor type = {0})".FormatInvariant(ai.Name));
 
 			if (InitialActorCount < -1)
-				throw new YamlException("InitialActorCount must be -1 or non-negative. Actor type = {0}".F(ai.Name));
+				throw new YamlException("InitialActorCount must be -1 or non-negative. Actor type = {0}".FormatInvariant(ai.Name));
 		}
 
 		public override object Create(ActorInitializer init) { return new BaseSpawnerMaster(init, this); }
@@ -243,7 +243,7 @@ namespace OpenRA.Mods.YR.Traits
 					return;
 
 				var spawnOffset = exit == null ? WVec.Zero : exit.SpawnOffset;
-				slave.Trait<IPositionable>().SetVisualPosition(slave, centerPosition + spawnOffset);
+				slave.Trait<IPositionable>().SetCenterPosition(slave, centerPosition + spawnOffset);
 
 				var location = centerPosition + spawnOffset;
 
@@ -266,16 +266,15 @@ namespace OpenRA.Mods.YR.Traits
 
 		protected void SetSpawnedFacing(Actor spawned, Actor spawner, ExitInfo exit)
 		{
-			int facingOffset = facing == null ? 0 : facing.Facing;
+			var facingOffset = facing?.Facing ?? WAngle.Zero;
 
-			var exitFacing = exit != null ? exit.Facing : 0;
+			var exitFacing = exit?.Facing ?? WAngle.Zero;
 
 			var spawnFacing = spawned.TraitOrDefault<IFacing>();
 			if (spawnFacing != null)
-				spawnFacing.Facing = (facingOffset + exitFacing) % 256;
+				spawnFacing.Facing = facingOffset + exitFacing;
 
-			foreach (var t in spawned.TraitsImplementing<Turreted>())
-				t.TurretFacing = (facingOffset + exitFacing) % 256;
+			// Turreted derives its world orientation from the body facing.
 		}
 
 		public void StopSlaves()

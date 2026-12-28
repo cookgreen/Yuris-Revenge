@@ -35,8 +35,7 @@ namespace OpenRA.Mods.YR.Traits.Render
         private SupportPowerManager supportPowerManager;
         private IEnumerable<SupportPowerInstance> powers;
         private string key;
-        private ConditionManager conditionManager;
-        private int conditionToken = ConditionManager.InvalidConditionToken;
+        private int conditionToken = Actor.InvalidConditionToken;
         public WithSupportPowerAnimation(ActorInitializer init, WithSupportPowerAnimationInfo info) : base(info)
         {
             this.info = info;
@@ -48,13 +47,13 @@ namespace OpenRA.Mods.YR.Traits.Render
         protected override void Created(Actor self)
         {
             base.Created(self);
-            conditionManager = self.Trait<ConditionManager>();
             wsb = self.TraitsImplementing<WithSpriteBody>().Single(w => w.Info.Name == info.Body);
         }
 
         public void Charged(Actor self, string key)
         {
-            conditionToken = conditionManager.GrantCondition(self, info.Condition);
+            if (conditionToken == Actor.InvalidConditionToken)
+                conditionToken = self.GrantCondition(info.Condition);
             this.key = key;
             if (key == info.OrderName)
             {
@@ -71,7 +70,8 @@ namespace OpenRA.Mods.YR.Traits.Render
             {
                 self.World.AddFrameEndTask(w =>
                 {
-                    conditionToken = conditionManager.RevokeCondition(self, conditionToken);
+                    if (!self.Disposed && self.TokenValid(conditionToken))
+                        conditionToken = self.RevokeCondition(conditionToken);
                 });
             });
         }

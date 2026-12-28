@@ -25,7 +25,7 @@ namespace OpenRA.Mods.YR.Activities
     {
         readonly Actor self;
         readonly BunkerCargo cargo;
-        readonly INotifyUnload[] notifiers;
+        readonly INotifyUnloadCargo[] notifiers;
         readonly bool unloadAll;
         readonly Aircraft aircraft;
         readonly Mobile mobile;
@@ -45,7 +45,7 @@ namespace OpenRA.Mods.YR.Activities
         {
             this.self = self;
             cargo = self.Trait<BunkerCargo>();
-            notifiers = self.TraitsImplementing<INotifyUnload>().ToArray();
+            notifiers = self.TraitsImplementing<INotifyUnloadCargo>().ToArray();
             this.unloadAll = unloadAll;
             aircraft = self.TraitOrDefault<Aircraft>();
             mobile = self.TraitOrDefault<Mobile>();
@@ -74,15 +74,15 @@ namespace OpenRA.Mods.YR.Activities
             QueueChild(new Wait(cargo.Info.BeforeUnloadDelay));
         }
 
-        public Pair<CPos, SubCell>? ChooseExitSubCell(Actor passenger)
+        public (CPos, SubCell)? ChooseExitSubCell(Actor passenger)
 		{
 			var pos = passenger.Trait<IPositionable>();
 
 			return cargo.CurrentAdjacentCells
 				.Shuffle(self.World.SharedRandom)
-				.Select(c => Pair.New(c, pos.GetAvailableSubCell(c)))
-				.Cast<Pair<CPos, SubCell>?>()
-				.FirstOrDefault(s => s.Value.Second != SubCell.Invalid);
+				.Select(c => (c, pos.GetAvailableSubCell(c)))
+				.Cast<(CPos, SubCell)?>()
+				.FirstOrDefault(s => s.Value.Item2 != SubCell.Invalid);
 		}
 
 		IEnumerable<CPos> BlockedExitCells(Actor passenger)
@@ -124,8 +124,8 @@ namespace OpenRA.Mods.YR.Activities
                     var move = actor.Trait<IMove>();
                     var pos = actor.Trait<IPositionable>();
 
-                    //pos.SetPosition(self, exitSubCell.Value.First, exitSubCell.Value.Second);
-                    //pos.SetVisualPosition(actor, spawn);
+                    //pos.SetPosition(self, exitSubCell.Value.Item1, exitSubCell.Value.Item2);
+                    //pos.SetCenterPosition(actor, spawn);
 
                     actor.CancelActivity();
                     if (cargo.Info.WillDisappear)

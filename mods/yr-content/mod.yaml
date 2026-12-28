@@ -1,0 +1,128 @@
+Metadata:
+	Title: mod-title
+	Version: yr-dev-20250330
+	Hidden: true
+
+FileSystem: DefaultFileSystem
+	Packages:
+		^EngineDir
+		^EngineDir|mods/common-content: content
+		^EngineDir|mods/common: common
+		$yr-content: yrcontent
+		$yr: yr
+
+Rules:
+	content|rules.yaml
+	yrcontent|rules.yaml
+
+Cursors:
+	content|cursors.yaml
+
+Chrome:
+	content|chrome.yaml
+
+Assemblies: OpenRA.Mods.Common.dll, OpenRA.Mods.Cnc.dll
+
+ChromeLayout:
+	content|content.yaml
+
+Notifications:
+	content|notifications.yaml
+
+LoadScreen: ModContentLoadScreen
+	Image: ^EngineDir|mods/common-content/chrome.png
+	Image2x: ^EngineDir|mods/common-content/chrome-2x.png
+	Image3x: ^EngineDir|mods/common-content/chrome-3x.png
+
+ChromeMetrics:
+	common|metrics.yaml
+	content|metrics.yaml
+
+FluentMessages:
+	common|fluent/common.ftl
+	content|fluent/content.ftl
+	content|fluent/chrome.ftl
+	yrcontent|fluent/chrome.ftl
+
+Fonts:
+	Tiny:
+		Font: common|FreeSans.ttf
+		Size: 10
+		Ascender: 8
+	TinyBold:
+		Font: common|FreeSansBold.ttf
+		Size: 10
+		Ascender: 8
+	Regular:
+		Font: common|FreeSans.ttf
+		Size: 14
+		Ascender: 11
+	Bold:
+		Font: common|FreeSansBold.ttf
+		Size: 14
+		Ascender: 11
+	MediumBold:
+		Font: common|FreeSansBold.ttf
+		Size: 18
+		Ascender: 14
+	BigBold:
+		Font: common|FreeSansBold.ttf
+		Size: 24
+		Ascender: 18
+
+ModContent:
+	Mod: yr
+	Packages:
+		ContentPackage@base:
+			Title: modcontent-package-base
+			Identifier: base
+			TestFiles: ^SupportDir|Content/ra2/ra2.mix, ^SupportDir|Content/ra2/language.mix
+			Sources: ra2, origin, tfd
+			Required: true
+		ContentPackage@base-md:
+			Title: modcontent-package-base-md
+			Identifier: base-md
+			TestFiles: ^SupportDir|Content/yr/ra2md.mix, ^SupportDir|Content/yr/langmd.mix
+			Sources: yr, origin, tfd, yr-german-disc
+			Required: true
+		ContentPackage@music-md:
+			Title: modcontent-package-music-md
+			Identifier: music-md
+			TestFiles: ^SupportDir|Content/yr/thememd.mix
+			Sources: yr, origin, tfd, yr-german-disc
+		ContentPackage@movie-md:
+			Title: modcontent-package-movie-md
+			Identifier: movie-md
+			TestFiles: ^SupportDir|Content/yr/movmd03.mix
+			Sources: yr, origin, tfd, yr-german-disc
+		ContentPackage@wdt:
+			Title: modcontent-package-wdt
+			Identifier: wdt
+			TestFiles: ^SupportDir|Content/ra2/wdt.mix
+	Sources:
+		yr|installer/ra2.yaml
+		yr|installer/yr.yaml
+		yr|installer/origin.yaml
+		yr|installer/firstdecade.yaml
+		yr|installer/yr-german-disc.yaml
+
+SoundFormats:
+
+SpriteFormats: PngSheet
+
+TerrainFormat: DefaultTerrain
+
+SpriteSequenceFormat: DefaultSpriteSequence
+
+# The installer shares the engine's validation and Fluent loaders.
+MapGrid:
+	Type: RectangularIsometric
+	TileSize: 60,30
+
+GameSpeeds:
+	DefaultSpeed: default
+	Speeds:
+		default:
+			Name: yr-speed-default
+			Timestep: 40
+			OrderLatency: 3

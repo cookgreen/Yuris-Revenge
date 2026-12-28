@@ -65,13 +65,12 @@ namespace OpenRA.Mods.YR.Traits
         }
     }
     public class Variety : ConditionalTrait<VarietyInfo>, IRenderModifier, INotifyAttack, ITick, INotifyDamage, 
-        IVisibilityModifier, INotifyCreated, INotifyHarvesterAction, INotifyVisualPositionChanged
+        IVisibilityModifier, INotifyCreated, INotifyHarvestAction, INotifyDockClient, INotifyCenterPositionChanged
     {
         [Sync]
         private int remainingTime;
         private VarietyInfo info;
-        private ConditionManager conditionManager;
-        private int variedToken = ConditionManager.InvalidConditionToken;
+        private int variedToken = Actor.InvalidConditionToken;
         private Actor varietiedActor;
         private Actor self;
         private CPos? lastPos;//Last position
@@ -91,15 +90,14 @@ namespace OpenRA.Mods.YR.Traits
 
         protected override void Created(Actor self)
         {
-            conditionManager = self.TraitOrDefault<ConditionManager>();
             otherVaried = self.TraitsImplementing<Variety>()
                 .Where(c => c != this)
                 .ToArray();
             if (Varied)
             {
                 wasVaried = true;
-                if (conditionManager != null && variedToken == ConditionManager.InvalidConditionToken && !string.IsNullOrEmpty(Info.VarietyCondition))
-                    variedToken = conditionManager.GrantCondition(self, Info.VarietyCondition);
+                if (variedToken == Actor.InvalidConditionToken && !string.IsNullOrEmpty(Info.VarietyCondition))
+                    variedToken = self.GrantCondition(Info.VarietyCondition);
             }
 
             base.Created(self);
@@ -122,7 +120,7 @@ namespace OpenRA.Mods.YR.Traits
 				if (palette == null)
 					return r;
 				else
-					return r.Select(a => a.IsDecoration ? a : a.WithPalette(palette));
+					return r.Select(a => !a.IsDecoration && a is IPalettedRenderable sprite ? sprite.WithPalette(palette) : a);
 			}
             else
             {
@@ -155,7 +153,7 @@ namespace OpenRA.Mods.YR.Traits
                 new CenterPositionInit(self.CenterPosition),
                 new LocationInit(self.Location),
                 new OwnerInit(self.Owner),
-                new FacingInit(128)
+                new FacingInit(WAngle.FromFacing(128))
             };
             varietiedActor = world.CreateActor(info.Actor, dic);
             if (!varietiedActor.IsInWorld)
@@ -173,12 +171,12 @@ namespace OpenRA.Mods.YR.Traits
             return bounds;
         }
 
-        public void Attacking(Actor self, Target target, Armament a, Barrel barrel)
+        public void Attacking(Actor self, in Target target, Armament a, Barrel barrel)
         {
             Unvariety();
         }
 
-        public void PreparingAttack(Actor self, Target target, Armament a, Barrel barrel) { }
+        public void PreparingAttack(Actor self, in Target target, Armament a, Barrel barrel) { }
 
         public void Tick(Actor self)
         {
@@ -197,8 +195,8 @@ namespace OpenRA.Mods.YR.Traits
             var isVaried = Varied;
             if (isVaried && !wasVaried)
             {
-                if (conditionManager != null && variedToken == ConditionManager.InvalidConditionToken && !string.IsNullOrEmpty(Info.VarietyCondition))
-                    variedToken = conditionManager.GrantCondition(self, Info.VarietyCondition);
+                if (variedToken == Actor.InvalidConditionToken && !string.IsNullOrEmpty(Info.VarietyCondition))
+                    variedToken = self.GrantCondition(Info.VarietyCondition);
 
                 // Sounds shouldn't play if the actor starts cloaked
                 if (!(firstTick && Info.InitialDelay == 0) && !otherVaried.Any(a => a.Varied))
@@ -206,8 +204,8 @@ namespace OpenRA.Mods.YR.Traits
             }
             else if (!isVaried && wasVaried)
             {
-                if (variedToken != ConditionManager.InvalidConditionToken)
-                    variedToken = conditionManager.RevokeCondition(self, variedToken);
+                if (variedToken != Actor.InvalidConditionToken)
+                    variedToken = self.RevokeCondition(variedToken);
 
                 if (!(firstTick && Info.InitialDelay == 0) && !otherVaried.Any(a => a.Varied))
                     Game.Sound.Play(SoundType.World, Info.UnvarietySound, self.CenterPosition);
@@ -249,9 +247,9 @@ namespace OpenRA.Mods.YR.Traits
 
         public void MovementCancelled(Actor self) { }
 
-        public void Harvested(Actor self, ResourceType resource) { }
+        public void Harvested(Actor self, string resource) { }
 
-        public void Docked()
+        public void Docked(Actor self, Actor host)
         {
             if (Info.UnvarietyOn.HasFlag(UnvarietyType.Dock))
             {
@@ -260,12 +258,12 @@ namespace OpenRA.Mods.YR.Traits
             }
         }
 
-        public void Undocked()
+        public void Undocked(Actor self, Actor host)
         {
             isDocking = false;
         }
 
-        public void VisualPositionChanged(Actor self, byte oldLayer, byte newLayer)
+        public void CenterPositionChanged(Actor self, byte oldLayer, byte newLayer)
         {
         }
     }

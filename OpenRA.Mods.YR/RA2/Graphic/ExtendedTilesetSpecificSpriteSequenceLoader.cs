@@ -42,64 +42,48 @@ namespace OpenRA.Mods.RA2.Graphics
 				TilesetSuffixes = yaml.ToDictionary(kv => kv.Value);
 		}
 
-		public override ISpriteSequence CreateSequence(ModData modData, TileSet tileSet, SpriteCache cache, string sequence, string animation, MiniYaml info)
+		public override ISpriteSequence CreateSequence(ModData modData, string tileset, SpriteCache cache,
+			string image, string sequence, MiniYaml data, MiniYaml defaults)
 		{
-			return new ExtendedTilesetSpecificSpriteSequence(modData, tileSet, cache, this, sequence, animation, info);
+			return new ExtendedTilesetSpecificSpriteSequence(cache, this, image, sequence, data, defaults);
 		}
 	}
 
 	public class ExtendedTilesetSpecificSpriteSequence : DefaultSpriteSequence
 	{
-		public ExtendedTilesetSpecificSpriteSequence(ModData modData, TileSet tileSet, SpriteCache cache, ISpriteSequenceLoader loader, string sequence, string animation, MiniYaml info)
-			: base(modData, tileSet, cache, loader, sequence, animation, info) { }
+		public ExtendedTilesetSpecificSpriteSequence(SpriteCache cache, ISpriteSequenceLoader loader,
+			string image, string sequence, MiniYaml data, MiniYaml defaults)
+			: base(cache, loader, image, sequence, data, defaults) { }
 
-		string ResolveTilesetId(TileSet tileSet, Dictionary<string, MiniYaml> d)
+		protected override IEnumerable<ReservationInfo> ParseFilenames(ModData modData, string tileset, int[] frames, MiniYaml data, MiniYaml defaults)
 		{
-			var tsId = tileSet.Id;
-
-			MiniYaml yaml;
-			if (d.TryGetValue("TilesetOverrides", out yaml))
-			{
-				var tsNode = yaml.Nodes.FirstOrDefault(n => n.Key == tsId);
-				if (tsNode != null)
-					tsId = tsNode.Value.Value;
-			}
-
-			return tsId;
+			foreach (var item in base.ParseFilenames(modData, tileset, frames, data, defaults))
+				yield return Resolve(item, tileset, data, defaults);
 		}
 
-		protected override string GetSpriteSrc(ModData modData, TileSet tileSet, string sequence, string animation, string sprite, Dictionary<string, MiniYaml> d)
+		protected override IEnumerable<ReservationInfo> ParseCombineFilenames(ModData modData, string tileset, int[] frames, MiniYaml data)
+		{
+			foreach (var item in base.ParseCombineFilenames(modData, tileset, frames, data))
+				yield return Resolve(item, tileset, data, null);
+		}
+
+		ReservationInfo Resolve(ReservationInfo item, string tileset, MiniYaml data, MiniYaml defaults)
 		{
 			var loader = (ExtendedTilesetSpecificSpriteSequenceLoader)Loader;
+			var overrides = data.NodeWithKeyOrDefault("TilesetOverrides") ?? defaults?.NodeWithKeyOrDefault("TilesetOverrides");
+			var id = overrides?.Value.NodeWithKeyOrDefault(tileset)?.Value.Value ?? tileset;
+			var name = item.Filename ?? data.Value ?? defaults?.Value ?? image;
+			if (LoadField("UseTilesetCode", false, data, defaults) && loader.TilesetCodes.TryGetValue(id, out var code))
+				name = name.Substring(0, 1) + code + name.Substring(2);
 
-			var spriteName = sprite ?? sequence;
+			if (LoadField("UseTilesetSuffix", false, data, defaults) && loader.TilesetSuffixes.TryGetValue(id, out var suffix))
+				name += suffix;
 
-			if (LoadField(d, "UseTilesetCode", false))
-			{
-				string code;
-				if (loader.TilesetCodes.TryGetValue(ResolveTilesetId(tileSet, d), out code))
-					spriteName = spriteName.Substring(0, 1) + code + spriteName.Substring(2, spriteName.Length - 2);
-			}
+			if (LoadField("AddExtension", item.Filename == null, data, defaults))
+				name += LoadField("UseTilesetExtension", false, data, defaults) && loader.TilesetExtensions.TryGetValue(id, out var ext)
+					? ext : loader.DefaultSpriteExtension;
 
-			if (LoadField(d, "UseTilesetSuffix", false))
-			{
-				string tilesetSuffix;
-				if (loader.TilesetSuffixes.TryGetValue(ResolveTilesetId(tileSet, d), out tilesetSuffix))
-					spriteName = spriteName + tilesetSuffix;
-			}
-
-			if (LoadField(d, "AddExtension", true))
-			{
-				var useTilesetExtension = LoadField(d, "UseTilesetExtension", false);
-
-				string tilesetExtension;
-				if (useTilesetExtension && loader.TilesetExtensions.TryGetValue(ResolveTilesetId(tileSet, d), out tilesetExtension))
-					return spriteName + tilesetExtension;
-
-				return spriteName + loader.DefaultSpriteExtension;
-			}
-
-			return spriteName;
+			return new ReservationInfo(name, item.LoadFrames, item.Frames, item.Location);
 		}
 	}
 }

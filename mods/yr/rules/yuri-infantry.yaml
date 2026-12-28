@@ -304,6 +304,9 @@ yuri:
 		LocalOffset: 0,0,960
 		PauseOnCondition: deployed
 	WithMuzzleOverlay:
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	MindController:
 		ControllingCondition: controlling
 		Sounds: iyurat1a.wav
@@ -388,6 +391,9 @@ yuripr:
 		LocalOffset: 0,0,960
 		PauseOnCondition: deployed
 	WithMuzzleOverlay:
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	MindController:
 		ControllingCondition: controlling
 		Sounds: iyurat1a.wav

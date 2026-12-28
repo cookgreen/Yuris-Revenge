@@ -98,6 +98,9 @@ dest:
 	Voiced:
 		VoiceSet: AlliedNavalVoice
 	HitShape:
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	CarrierMaster:
 		Actors: asw
 		RespawnTicks: 300
@@ -269,6 +272,9 @@ carrier:
 	Voiced:
 		VoiceSet: AircraftCarrierVoice
 	HitShape:
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	CarrierMaster:
 		Actors: hornet, hornet, hornet
 		RespawnTicks: 300

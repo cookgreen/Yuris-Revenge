@@ -38,10 +38,7 @@ namespace OpenRA.Mods.YR.Activities
 		private readonly SlaveMinerHarvester harv;
 		private readonly SlaveMinerHarvesterInfo harvInfo;
 		private readonly Mobile mobile;
-		private readonly MobileInfo mobileInfo;
 		private readonly ResourceClaimLayer claimLayer;
-		private readonly IPathFinder pathFinder;
-		private readonly DomainIndex domainIndex;
 		private readonly GrantConditionOnDeploy deploy;
 		private readonly Transforms tranforms;
 		private CPos deployDestPosition;
@@ -53,11 +50,8 @@ namespace OpenRA.Mods.YR.Activities
 			harv = self.Trait<SlaveMinerHarvester>();
 			harvInfo = self.Info.TraitInfo<SlaveMinerHarvesterInfo>();
 			mobile = self.Trait<Mobile>();
-			mobileInfo = self.Info.TraitInfo<MobileInfo>();
 			deploy = self.Trait<GrantConditionOnDeploy>();
 			claimLayer = self.World.WorldActor.TraitOrDefault<ResourceClaimLayer>();
-			pathFinder = self.World.WorldActor.Trait<IPathFinder>();
-			domainIndex = self.World.WorldActor.Trait<DomainIndex>();
             tranforms = self.Trait<Transforms>();
 			ChildHasPriority = false;
         }
@@ -100,7 +94,7 @@ namespace OpenRA.Mods.YR.Activities
 			}
 
 			// TODO: The harvest-deliver-return sequence is a horrible mess of duplicated code and edge-cases
-			var notify = self.TraitsImplementing<INotifyHarvesterAction>();
+			var notify = self.TraitsImplementing<INotifyHarvestAction>();
 			foreach (var n in notify)
 				n.MovingToResources(self, deployPosition.Value);
 
@@ -138,7 +132,7 @@ namespace OpenRA.Mods.YR.Activities
 			{
 				IsInterruptible = false;
             
-				Activity transformsActivity = tranforms.GetTransformActivity(self);
+				Activity transformsActivity = tranforms.GetTransformActivity();
 				QueueChild(transformsActivity);
 
 				state = MiningState.Deploying;
@@ -255,22 +249,13 @@ namespace OpenRA.Mods.YR.Activities
 			var searchRadiusSquared = searchRadius * searchRadius;
 
 			// Find any harvestable resources:
-			// var passable = (uint)mobileInfo.GetMovementClass(self.World.Map.Rules.TileSet);
-			List<CPos> path;
-			using (var search = PathSearch.Search(self.World, mobile.Locomotor, self, BlockedByActor.All,
-				loc => domainIndex.IsPassable(self.Location, loc, mobileInfo.LocomotorInfo)
-					&& harv.CanHarvestCell(self, loc) && claimLayer.CanClaimCell(self, loc))
-				.WithCustomCost(loc =>
-				{
-					if ((avoidCell.HasValue && loc == avoidCell.Value) ||
-						(loc - self.Location).LengthSquared > searchRadiusSquared)
-						return int.MaxValue;
-
-					return 0;
-				})
-				.FromPoint(self.Location)
-				.FromPoint(searchFromLoc))
-				path = pathFinder.FindPath(search);
+			var path = mobile.PathFinder.FindPathToTargetCellByPredicate(
+				self, new[] { self.Location, searchFromLoc },
+				loc => harv.CanHarvestCell(self, loc) && claimLayer.CanClaimCell(self, loc),
+				BlockedByActor.All,
+				loc => (avoidCell.HasValue && loc == avoidCell.Value) ||
+					(loc - self.Location).LengthSquared > searchRadiusSquared
+						? PathGraph.PathCostForInvalidPath : 0);
 
 			if (path.Count > 0)
 				return path[0];

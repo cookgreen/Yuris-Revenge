@@ -276,6 +276,9 @@ dred:
 	Voiced:
 		VoiceSet: SovietNavalVoice
 	HitShape:
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	MissileSpawnerMaster:
 		Actors: dmisl, dmisl
 	Exit@0:

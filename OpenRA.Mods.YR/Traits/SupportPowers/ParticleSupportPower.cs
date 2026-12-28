@@ -108,7 +108,7 @@ namespace OpenRA.Mods.YR.Traits.SupportPowers
                 WeaponInfo weapon;
                 var weaponToLower = (Weapon ?? string.Empty).ToLowerInvariant();
                 if (!rules.Weapons.TryGetValue(weaponToLower, out weapon))
-                    throw new YamlException("Weapons Ruleset does not contain an entry '{0}'".F(weaponToLower));
+                    throw new YamlException("Weapons Ruleset does not contain an entry '{0}'".FormatInvariant(weaponToLower));
 
                 WeaponInfos.Add(new WeaponBrust(weapon, Weapons.ElementAt(i).Value));
             }
@@ -197,7 +197,7 @@ namespace OpenRA.Mods.YR.Traits.SupportPowers
                             }
                             foreach (var tti in ti.GetTargetTypes())
                             {
-                                if (info.ChangeTargets.Contains(tti) && aliveActor.Owner.Stances[self.Owner] == Stance.Enemy)
+                                if (info.ChangeTargets.Contains(tti) && aliveActor.Owner.RelationshipWith(self.Owner) == PlayerRelationship.Enemy)
                                 {
                                     aliveActor.ChangeOwner(self.Owner);
                                     break;

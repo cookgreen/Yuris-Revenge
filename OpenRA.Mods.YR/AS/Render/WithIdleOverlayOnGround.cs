@@ -23,38 +23,6 @@ namespace OpenRA.Mods.AS.Traits.Render
 	public class WithIdleOverlayOnGroundInfo : WithIdleOverlayInfo
 	{
 		public override object Create(ActorInitializer init) { return new WithIdleOverlayOnGround(init.Self, this); }
-
-		public new IEnumerable<IActorPreview> RenderPreviewSprites(ActorPreviewInitializer init, RenderSpritesInfo rs, string image, int facings, PaletteReference p)
-		{
-			if (!EnabledByDefault)
-				yield break;
-
-			if (Palette != null)
-				p = init.WorldRenderer.Palette(Palette);
-
-			Func<int> facing;
-			if (init.Contains<DynamicFacingInit>())
-				facing = init.Get<DynamicFacingInit, Func<int>>();
-			else
-			{
-				var f = init.Contains<FacingInit>() ? init.Get<FacingInit, int>() : 0;
-				facing = () => f;
-			}
-
-			var anim = new Animation(init.World, image, facing);
-			anim.PlayRepeating(RenderSprites.NormalizeSequence(anim, init.GetDamageState(), Sequence));
-
-			var body = init.Actor.TraitInfo<BodyOrientationInfo>();
-			Func<WRot> orientation = () => body.QuantizeOrientation(WRot.FromFacing(facing()), facings);
-			Func<WVec> offset = () => body.LocalToWorld(Offset.Rotate(orientation()));
-			Func<int> zOffset = () =>
-			{
-				var tmpOffset = offset();
-				return tmpOffset.Y + tmpOffset.Z + 1;
-			};
-
-			yield return new SpriteActorPreview(anim, offset, zOffset, p, rs.Scale);
-		}
 	}
 
 	public class WithIdleOverlayOnGround : PausableConditionalTrait<WithIdleOverlayOnGroundInfo>, INotifyDamageStateChanged
@@ -75,7 +43,7 @@ namespace OpenRA.Mods.AS.Traits.Render
 				overlay.PlayRepeating(RenderSprites.NormalizeSequence(overlay, self.GetDamageState(), info.Sequence));
 
 			var anim = new AnimationWithOffset(overlay,
-				() => body.LocalToWorld(info.Offset.Rotate(body.QuantizeOrientation(self, self.Orientation)))
+				() => body.LocalToWorld(info.Offset.Rotate(body.QuantizeOrientation(self.Orientation)))
 					- new WVec(WDist.Zero, WDist.Zero, self.World.Map.DistanceAboveTerrain(self.CenterPosition)),
 				() => IsTraitDisabled,
 				p => RenderUtils.ZOffsetFromCenter(self, p, 1));

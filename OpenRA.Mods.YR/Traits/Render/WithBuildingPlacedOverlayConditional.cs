@@ -40,8 +40,7 @@ namespace OpenRA.Mods.YR
         readonly Animation overlay;
         bool buildComplete;
         bool visible;
-        ConditionManager conditionManager;
-        int wbpoToken = ConditionManager.InvalidConditionToken;
+        int wbpoToken = Actor.InvalidConditionToken;
 
         public WithBuildingPlacedOverlayConditional(Actor self, WithBuildingPlacedOverlayConditionalInfo info) : base(info)
         {
@@ -53,7 +52,7 @@ namespace OpenRA.Mods.YR
             overlay = new Animation(self.World, rs.GetImage(self));
 
             var anim = new AnimationWithOffset(overlay,
-                () => body.LocalToWorld(info.Offset.Rotate(body.QuantizeOrientation(self, self.Orientation))),
+                () => body.LocalToWorld(info.Offset.Rotate(body.QuantizeOrientation(self.Orientation))),
                 () => !visible || !buildComplete);
 
             overlay.PlayThen(info.Sequence, () => visible = false);
@@ -62,7 +61,6 @@ namespace OpenRA.Mods.YR
 
         protected override void Created(Actor self)
         {
-            conditionManager = self.Trait<ConditionManager>();
 
             base.Created(self);
         }
@@ -90,15 +88,15 @@ namespace OpenRA.Mods.YR
         {
             visible = true;
 
-            if (wbpoToken == ConditionManager.InvalidConditionToken)
-                wbpoToken = conditionManager.GrantCondition(self, Info.PlacingCondition);
+            if (wbpoToken == Actor.InvalidConditionToken)
+                wbpoToken = self.GrantCondition(Info.PlacingCondition);
 
             overlay.PlayThen(overlay.CurrentSequence.Name, () => 
             {
                 visible = false;
 
-                if (wbpoToken != ConditionManager.InvalidConditionToken)
-                    wbpoToken = conditionManager.RevokeCondition(self, wbpoToken);
+                if (wbpoToken != Actor.InvalidConditionToken)
+                    wbpoToken = self.RevokeCondition(wbpoToken);
             });
         }
     }

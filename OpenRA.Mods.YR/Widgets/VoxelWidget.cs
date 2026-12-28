@@ -13,6 +13,7 @@
 #endregion
 using OpenRA.Graphics;
 using OpenRA.Mods.Cnc.Graphics;
+using OpenRA.Mods.Cnc.Traits;
 using OpenRA.Mods.Common.Graphics;
 using OpenRA.Widgets;
 using System;
@@ -210,18 +211,13 @@ namespace OpenRA.Mods.YR.Widgets
             ModelAnimation animation = new ModelAnimation(
                 cachedVoxel, 
                 () => WVec.Zero, 
-                () => new List<WRot>() {
-                    new WRot(
-                        new WAngle(-45),
-                        new WAngle(-30),
-                        new WAngle(360)
-                    )
-                }, 
+                () => new WRot(new WAngle(-45), new WAngle(-30), new WAngle(360)),
                 () => false,
                 () => 0,
                 true);
             
             ModelPreview preview = new ModelPreview(
+                WorldRenderer.World.WorldActor.Trait<ModelRenderer>(),
                 new ModelAnimation[] { animation }, WVec.Zero, 0,
                 cachedScale,
                 new WAngle(cachedLightPitch), 
@@ -256,7 +252,7 @@ namespace OpenRA.Mods.YR.Widgets
 
             renderables = previews
                 .SelectMany(p => ((IActorPreview)p).Render(WorldRenderer, WPos.Zero))
-                .OrderBy(WorldRenderer.RenderableScreenZPositionComparisonKey)
+                .OrderBy(WorldRenderer.RenderableZPositionComparisonKey)
                 .Select(r => r.PrepareRender(WorldRenderer))
                 .ToArray();
         }

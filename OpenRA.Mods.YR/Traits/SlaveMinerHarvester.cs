@@ -16,6 +16,7 @@
 
 using System;
 using System.Collections.Generic;
+using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Activities;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.YR.Activities;
@@ -80,7 +81,7 @@ namespace OpenRA.Mods.YR.Traits
 	{
 		readonly SlaveMinerHarvesterInfo info;
 		readonly Actor self;
-		readonly ResourceLayer resLayer;
+		readonly IResourceLayer resLayer;
 		readonly Mobile mobile;
 		private const string orderID = "SlaveMinerHarvest";
 
@@ -103,7 +104,7 @@ namespace OpenRA.Mods.YR.Traits
 			this.info = info;
 
 			mobile = self.Trait<Mobile>();
-			resLayer = self.World.WorldActor.Trait<ResourceLayer>();
+			resLayer = self.World.WorldActor.Trait<IResourceLayer>();
 
 			kickTicks = info.KickDelay;
 		}
@@ -177,7 +178,7 @@ namespace OpenRA.Mods.YR.Traits
 			}
 		}
 
-		public Order IssueOrder(Actor self, IOrderTargeter order, Target target, bool queued)
+		public Order IssueOrder(Actor self, IOrderTargeter order, in Target target, bool queued)
 		{
 			if (order.OrderID == orderID)
 				return new Order(order.OrderID, self,target, queued);
@@ -305,7 +306,7 @@ namespace OpenRA.Mods.YR.Traits
 				return false;
 
 			// Can the harvester collect this kind of resource?
-			return info.Resources.Contains(resType.Info.Type);
+			return info.Resources.Contains(resType);
 		}
 
         void INotifyTransform.BeforeTransform(Actor self)
@@ -355,7 +356,7 @@ namespace OpenRA.Mods.YR.Traits
 		public bool IsQueued { get; protected set; }
 		public bool TargetOverridesSelection(TargetModifiers modifiers) { return true; }
 
-		public bool CanTarget(Actor self, Target target, List<Actor> othersAtTarget, ref TargetModifiers modifiers, ref string cursor)
+		public bool CanTarget(Actor self, in Target target, ref TargetModifiers modifiers, ref string cursor)
 		{
 			if (target.Type != TargetType.Terrain)
 				return false;
@@ -369,9 +370,9 @@ namespace OpenRA.Mods.YR.Traits
 			if (!self.Owner.Shroud.IsExplored(location))
 				return false;
 
-			var res = self.World.WorldActor.Trait<ResourceRenderer>().GetRenderedResourceType(location);
+			var res = self.World.WorldActor.Trait<IResourceRenderer>().GetRenderedResourceType(location);
 			var info = self.Info.TraitInfo<T>();
-			if (res == null || !info.Resources.Contains(res.Info.Type))
+			if (res == null || !info.Resources.Contains(res))
 				return false;
 
 			cursor = "harvest";
@@ -380,7 +381,7 @@ namespace OpenRA.Mods.YR.Traits
 			return true;
 		}
 
-		public bool TargetOverridesSelection(Actor self, Target target, List<Actor> actorsAt, CPos xy, TargetModifiers modifiers)
+		public bool TargetOverridesSelection(Actor self, in Target target, List<Actor> actorsAt, CPos xy, TargetModifiers modifiers)
 		{
 			return true;
 		}

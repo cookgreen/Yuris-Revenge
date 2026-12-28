@@ -38,47 +38,18 @@ namespace OpenRA.Mods.YR.Traits
     /// </summary>
     public class SelfRotationCraft : ConditionalTrait<SelfRotationCraftInfo>, ITick
     {
-        private SelfRotationCraftInfo info;
-        private Actor actor;
-        private int cycleFacing;
-        private int rotFacing;
-        private int originalFacing;
-        private Aircraft plane;
+        readonly Aircraft plane;
+
         public SelfRotationCraft(ActorInitializer init, SelfRotationCraftInfo info) : base(info)
         {
-            this.info = info;
-            this.actor = init.Self;
-
-            GetCycleFacing(actor);
-        }
-
-        private void GetCycleFacing(Actor actor)
-        {
-            int finalAngle = info.RotateAngle * 360 / 1024;
-            WAngle angle = WAngle.FromDegrees(finalAngle);
-            int cycle = 360 / finalAngle;
-            plane = actor.Trait<Aircraft>();
-            originalFacing = plane.Facing;
-            rotFacing = angle.Facing;
-            cycleFacing = plane.Facing + cycle * rotFacing;
+            plane = init.Self.Trait<Aircraft>();
         }
 
         public void Tick(Actor self)
         {
-            /*
-             * TODO: rotate when is moving
-             * 
-             * OpenRA don't have moving event to catch
-             * and the flying activity seems to force aircraft not to rotate
-             * maybe need a new trait?
-             * maybe need engine update?
-             * 
-             */
-            plane.Facing += rotFacing;
-            if (plane.Facing >= cycleFacing)
-            {
-                plane.Facing = originalFacing;
-            }
+            // WAngle wraps at 1024, including for negative rotation and steps smaller than one degree.
+            if (!IsTraitDisabled)
+                plane.Facing += new WAngle(Info.RotateAngle);
         }
     }
 }

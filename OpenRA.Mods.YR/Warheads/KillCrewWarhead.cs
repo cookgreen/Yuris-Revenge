@@ -15,6 +15,7 @@ using OpenRA.Mods.Common.Warheads;
 using OpenRA.Mods.YR.Traits;
 using System;
 using System.Collections.Generic;
+using OpenRA.GameRules;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,9 +24,9 @@ namespace OpenRA.Mods.YR.Warheads
 {
     public class KillCrewWarhead : SpreadDamageWarhead
     {
-        public override void DoImpact(WPos pos, Actor firedBy, IEnumerable<int> damageModifiers)
+        protected override void DoImpact(WPos pos, Actor firedBy, WarheadArgs args)
         {
-            base.DoImpact(pos, firedBy, damageModifiers);
+            base.DoImpact(pos, firedBy, args);
 
             World w = firedBy.World;
 

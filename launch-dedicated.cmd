@@ -1,42 +1,15 @@
-:: example launch script, see https://github.com/OpenRA/OpenRA/wiki/Dedicated for details
-
-@echo on
-
-set Name="Dedicated Server"
-set ListenPort=1234
-set AdvertiseOnline=True
-set EnableSingleplayer=False
-set Password=""
-
 @echo off
-setlocal EnableDelayedExpansion
-
-title %Name%
-FOR /F "tokens=1,2 delims==" %%A IN (mod.config) DO (set %%A=%%B)
-if exist user.config (FOR /F "tokens=1,2 delims==" %%A IN (user.config) DO (set %%A=%%B))
-set MOD_SEARCH_PATHS=%~dp0mods,./mods
-
-if "!MOD_ID!" == "" goto badconfig
-if "!ENGINE_VERSION!" == "" goto badconfig
-if "!ENGINE_DIRECTORY!" == "" goto badconfig
-
-if not exist %ENGINE_DIRECTORY%\OpenRA.Game.exe goto noengine
->nul find %ENGINE_VERSION% %ENGINE_DIRECTORY%\VERSION || goto noengine
-cd %ENGINE_DIRECTORY%
-
+setlocal
+pushd "%~dp0" || exit /b 1
+call sdk-env.cmd OpenRA.Server
+if errorlevel 1 (popd & exit /b 1)
+if not defined Name set "Name=Dedicated Server"
+if not defined ListenPort set "ListenPort=1234"
+if not defined AdvertiseOnline set "AdvertiseOnline=True"
+if not defined EnableSingleplayer set "EnableSingleplayer=False"
 :loop
-OpenRA.Server.exe Game.Mod=%MOD_ID% Server.Name=%Name% Server.ListenPort=%ListenPort% Server.AdvertiseOnline=%AdvertiseOnline% Server.EnableSingleplayer=%EnableSingleplayer% Server.Password=%Password%
-goto loop
-
-:noengine
-echo Required engine files not found.
-echo Run `make all` in the mod directory to fetch and build the required files, then try again.
-pause
-exit /b
-
-:badconfig
-echo Required mod.config variables are missing.
-echo Ensure that MOD_ID ENGINE_VERSION and ENGINE_DIRECTORY are
-echo defined in your mod.config (or user.config) and try again.
-pause
-exit /b
+dotnet bin\OpenRA.Server.dll Game.Mod=%MOD_ID% Engine.EngineDir=.. "Server.Name=%Name%" Server.ListenPort=%ListenPort% Server.AdvertiseOnline=%AdvertiseOnline% Server.EnableSingleplayer=%EnableSingleplayer% "Server.Password=%Password%" %*
+if not errorlevel 1 goto loop
+set "result=%errorlevel%"
+popd
+exit /b %result%

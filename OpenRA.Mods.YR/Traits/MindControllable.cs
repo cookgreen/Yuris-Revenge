@@ -37,8 +37,7 @@ namespace OpenRA.Mods.RA2.Traits
 		Player creatorOwner;
 		bool controlChanging;
 
-		ConditionManager conditionManager;
-		int token = ConditionManager.InvalidConditionToken;
+		int token = Actor.InvalidConditionToken;
 
 		public Actor Master { get { return master; } }
 
@@ -50,7 +49,6 @@ namespace OpenRA.Mods.RA2.Traits
 
 		protected override void Created(Actor self)
 		{
-			conditionManager = self.TraitOrDefault<ConditionManager>();
 		}
 
 		public void LinkMaster(Actor self, Actor master)
@@ -66,8 +64,8 @@ namespace OpenRA.Mods.RA2.Traits
 			UnlinkMaster(self, this.master);
 			this.master = master;
 
-			if (conditionManager != null && token == ConditionManager.InvalidConditionToken && !string.IsNullOrEmpty(Info.Condition))
-				token = conditionManager.GrantCondition(self, Info.Condition);
+			if (token == Actor.InvalidConditionToken && !string.IsNullOrEmpty(Info.Condition))
+				token = self.GrantCondition(Info.Condition);
 
 			if (master.Owner == creatorOwner)
 				UnlinkMaster(self, master);
@@ -90,8 +88,8 @@ namespace OpenRA.Mods.RA2.Traits
 
 			this.master = null;
 
-			if (conditionManager != null && token != ConditionManager.InvalidConditionToken)
-				token = conditionManager.RevokeCondition(self, token);
+			if (token != Actor.InvalidConditionToken)
+				token = self.RevokeCondition(token);
 		}
 
 		public void RevokeMindControl(Actor self)

@@ -42,8 +42,6 @@ namespace OpenRA.Mods.YR.Traits.Render
         private SupportPowerManager supportPowerManager;
         private IEnumerable<SupportPowerInstance> powers;
         private string key;
-        private ConditionManager conditionManager;
-        private int conditionToken = ConditionManager.InvalidConditionToken;
 		private Animation overlay;
 		bool buildComplete;
 		bool visible;
@@ -61,7 +59,7 @@ namespace OpenRA.Mods.YR.Traits.Render
 			overlay = new Animation(self.World, rs.GetImage(self));
 
 			var anim = new AnimationWithOffset(overlay,
-				() => body.LocalToWorld(WVec.Zero.Rotate(body.QuantizeOrientation(self, self.Orientation))),
+				() => body.LocalToWorld(WVec.Zero.Rotate(body.QuantizeOrientation(self.Orientation))),
 				() => !visible || !buildComplete);
 
 			rs.Add(anim, info.Palette, info.IsPlayerPalette);
@@ -69,7 +67,6 @@ namespace OpenRA.Mods.YR.Traits.Render
 
         protected override void Created(Actor self)
 		{
-			conditionManager = self.Trait<ConditionManager>();
 
 			base.Created(self);
         }

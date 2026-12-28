@@ -58,7 +58,7 @@ namespace OpenRA.Mods.YR.Traits.Render
 
 			// Contrails shouldn't cast shadows
 			var height = self.World.Map.DistanceAboveTerrain(self.CenterPosition).Length;
-			var shadowSprites = r.Where(s => !s.IsDecoration)
+			var shadowSprites = r.OfType<IPalettedRenderable>().Where(s => !s.IsDecoration)
 				.Select(a => a.WithPalette(wr.Palette(info.Palette))
 					.OffsetBy(info.Offset - new WVec(0, 0, height))
 					.WithZOffset(a.ZOffset + (height + info.ZOffset))

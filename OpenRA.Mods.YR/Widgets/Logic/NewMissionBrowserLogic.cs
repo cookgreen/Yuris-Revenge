@@ -121,19 +121,18 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			if (allPreviews.Any())
 				SelectMap(allPreviews.First());
 
-			// Preload map preview and rules to reduce jank
+			// Preload map previews to reduce jank
 			new Thread(() =>
 			{
 				foreach (var p in allPreviews)
 				{
 					p.GetMinimap();
-					p.PreloadRules();
 				}
 			}).Start();
 
 			var startButton = widget.Get<ButtonWidget>("STARTGAME_BUTTON");
 			startButton.OnClick = StartMissionClicked;
-			startButton.IsDisabled = () => selectedMap == null || selectedMap.InvalidCustomRules;
+			startButton.IsDisabled = () => selectedMap?.WorldActorInfo == null;
 
 			widget.Get<ButtonWidget>("BACK_BUTTON").OnClick = () =>
 			{
@@ -185,55 +184,53 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 		{
 			selectedMap = preview;
 
-			// Cache the rules on a background thread to avoid jank
+			difficulty = null;
+			if (preview?.WorldActorInfo == null)
+				return;
 			var difficultyDisabled = true;
 			var difficulties = new Dictionary<string, string>();
 
 			var infoVideo = "";
 			var infoVideoVisible = false;
 
-			new Thread(() =>
+			var mapDifficulty = preview.WorldActorInfo.TraitInfos<ScriptLobbyDropdownInfo>()
+				.FirstOrDefault(sld => sld.ID == "difficulty");
+
+			if (mapDifficulty != null)
 			{
-				var mapDifficulty = preview.Rules.Actors["world"].TraitInfos<ScriptLobbyDropdownInfo>()
-					.FirstOrDefault(sld => sld.ID == "difficulty");
+				difficulty = mapDifficulty.Default;
+				difficulties = mapDifficulty.Values;
+				difficultyDisabled = mapDifficulty.Locked;
+			}
 
-				if (mapDifficulty != null)
+			var missionData = preview.WorldActorInfo.TraitInfoOrDefault<MissionDataInfo>();
+			if (missionData != null)
+			{
+				//briefingVideo = missionData.BriefingVideo;
+				//briefingVideoVisible = briefingVideo != null;
+
+				infoVideo = missionData.BackgroundVideo;
+				infoVideoVisible = infoVideo != null;
+
+				var briefing = WidgetUtils.WrapText((missionData.Briefing ?? "").Replace("\\n", "\n"), description.Bounds.Width, descriptionFont);
+				var height = descriptionFont.Measure(briefing).Y;
+				Game.RunAfterTick(() =>
 				{
-					difficulty = mapDifficulty.Default;
-					difficulties = mapDifficulty.Values;
-					difficultyDisabled = mapDifficulty.Locked;
-				}
-
-				var missionData = preview.Rules.Actors["world"].TraitInfoOrDefault<MissionDataInfo>();
-				if (missionData != null)
-				{
-					//briefingVideo = missionData.BriefingVideo;
-					//briefingVideoVisible = briefingVideo != null;
-
-					infoVideo = missionData.BackgroundVideo;
-					infoVideoVisible = infoVideo != null;
-
-					var briefing = WidgetUtils.WrapText(missionData.Briefing.Replace("\\n", "\n"), description.Bounds.Width, descriptionFont);
-					var height = descriptionFont.Measure(briefing).Y;
-					Game.RunAfterTick(() =>
+					if (preview == selectedMap)
 					{
-						if (preview == selectedMap)
-						{
-							description.Text = briefing;
-							description.Bounds.Height = height;
-							descriptionPanel.Layout.AdjustChildren();
-						}
-					});
-				}
-			}).Start();
+						description.Text = briefing;
+						description.Bounds.Height = height;
+						descriptionPanel.Layout.AdjustChildren();
+					}
+				});
+			}
 
 			descriptionPanel.ScrollToTop();
 
 			if (difficultyButton != null)
 			{
-				var difficultyName = new CachedTransform<string, string>(id => id == null || !difficulties.ContainsKey(id) ? "Normal" : difficulties[id]);
 				difficultyButton.IsDisabled = () => difficultyDisabled;
-				difficultyButton.GetText = () => difficultyName.Update(difficulty);
+				difficultyButton.GetText = () => difficulty != null && difficulties.TryGetValue(difficulty, out var text) ? text : "Normal";
 				difficultyButton.OnMouseDown = _ =>
 				{
 					var options = difficulties.Select(kv => new DropDownOption
@@ -301,17 +298,15 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
 		void StartMissionClicked()
 		{
-			if (selectedMap.InvalidCustomRules)
+			if (selectedMap?.WorldActorInfo == null)
 				return;
 
 			var orders = new List<Order>();
 			if (difficulty != null)
-				orders.Add(Order.Command("option difficulty {0}".F(difficulty)));
+				orders.Add(Order.Command("option difficulty {0}".FormatInvariant(difficulty)));
 
-			orders.Add(Order.Command("option gamespeed {0}".F(gameSpeed)));
-			orders.Add(Order.Command("state {0}".F(Session.ClientState.Ready)));
-
-			var missionData = selectedMap.Rules.Actors["world"].TraitInfoOrDefault<MissionDataInfo>();
+			orders.Add(Order.Command("option gamespeed {0}".FormatInvariant(gameSpeed)));
+			orders.Add(Order.Command("state {0}".FormatInvariant(Session.ClientState.Ready)));
 
 			Game.CreateAndStartLocalServer(selectedMap.Uid, orders);
 		}
