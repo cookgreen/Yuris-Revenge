@@ -11,14 +11,11 @@
  * information, see COPYING.
  */
 #endregion
+using System.Collections.Generic;
+using System.Linq;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Traits;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRA.Mods.YR.Traits
 {
@@ -33,86 +30,65 @@ namespace OpenRA.Mods.YR.Traits
             return new GrantConditionOnCapture(init, this);
         }
     }
-    public class GrantConditionOnCapture : ConditionalTrait<GrantConditionOnCaptureInfo>, INotifyOwnerChanged, ITick
+    public class GrantConditionOnCapture : ConditionalTrait<GrantConditionOnCaptureInfo>,
+        INotifyAddedToWorld, INotifyRemovedFromWorld
     {
-        private int conditionToken;
-        private GrantConditionOnCaptureInfo info;
-        private Player thisPlayer;
-        private Player oldPlayer;
-        private string thisFactionName;
+        // Tokens are local to their recipient. Two captured buildings may also
+        // grant the same condition independently to the same actor.
+        readonly Dictionary<Actor, int> grants = new();
+        Player owner;
 
-        public GrantConditionOnCapture(ActorInitializer init, GrantConditionOnCaptureInfo info) : base(info)
+        public GrantConditionOnCapture(ActorInitializer init, GrantConditionOnCaptureInfo info)
+            : base(info) { }
+
+        // OpenRA removes and re-adds actors around a change of owner.
+        void INotifyAddedToWorld.AddedToWorld(Actor self) => Start(self);
+        void INotifyRemovedFromWorld.RemovedFromWorld(Actor self) => Stop(self);
+        protected override void TraitEnabled(Actor self) => Start(self);
+        protected override void TraitDisabled(Actor self) => Stop(self);
+
+        void Start(Actor self)
         {
-            this.info = info;
-            thisFactionName = init.Contains<FactionInit>() ? init.GetValue<FactionInit, string>() : init.Self.Owner.Faction.InternalName;
-        }
-
-
-        protected override void Created(Actor self)
-        {
-
-            base.Created(self);
-        }
-
-        public void OnOwnerChanged(Actor self, Player oldOwner, Player newOwner)
-        {
-            if(newOwner.InternalName == "Netural")
-            {
-                return;
-            }
-            if (thisPlayer != newOwner)
-            {
-                thisPlayer = newOwner;
-                oldPlayer = oldOwner;
-
-                TraitDisabled(self);
-                TraitEnabled(self);
-                
-            }
-        }
-        protected override void TraitEnabled(Actor self)
-        {
-            if (conditionToken == Actor.InvalidConditionToken)
-            {
-                //Grant condition to all actors belong to this faction
-                World w = self.World;
-                var actorsBelongToThisFaction = w.Actors.Where(o => o.Owner == thisPlayer);
-                foreach (var actor in actorsBelongToThisFaction)
-                {
-                    conditionToken = actor.GrantCondition(info.GrantCaptureCondition);
-                }
-            }
-        }
-
-        protected override void TraitDisabled(Actor self)
-        {
-            if (conditionToken == Actor.InvalidConditionToken)
+            if (owner != null || !self.IsInWorld || self.IsDead || IsTraitDisabled || self.Owner.NonCombatant)
                 return;
 
-            //Disable condition to all actors belong to old faction
-            World w = self.World;
-            var actorsBelongToOldFaction = w.Actors.Where(o => o.Owner == oldPlayer);
-            foreach (var actor in actorsBelongToOldFaction)
-            {
-                conditionToken = actor.RevokeCondition(conditionToken);
-            }
+            owner = self.Owner;
+            self.World.ActorAdded += Grant;
+            self.World.ActorRemoved += Revoke;
+            foreach (var actor in self.World.Actors.ToArray())
+                Grant(actor);
         }
 
-        public void Tick(Actor self)
+        void Grant(Actor actor)
         {
-            if(self.IsDead)
-            {
-                if (conditionToken == Actor.InvalidConditionToken)
-                    return;
+            if (owner == null || actor.Owner != owner || !actor.IsInWorld || grants.ContainsKey(actor))
+                return;
 
-                //Disable condition to all actors belong to this faction when the actor is dead
-                World w = self.World;
-                var actors = w.Actors.Where(o => o.Owner == thisPlayer);
-                foreach (var actor in actors)
-                {
-                    conditionToken = actor.RevokeCondition(conditionToken);
-                }
-            }
+            var token = actor.GrantCondition(Info.GrantCaptureCondition);
+            if (token != Actor.InvalidConditionToken)
+                grants.Add(actor, token);
+        }
+
+        void Revoke(Actor actor)
+        {
+            if (!grants.TryGetValue(actor, out var token))
+                return;
+
+            grants.Remove(actor);
+            if (!actor.Disposed && actor.TokenValid(token))
+                actor.RevokeCondition(token);
+        }
+
+        void Stop(Actor self)
+        {
+            if (owner == null)
+                return;
+
+            self.World.ActorAdded -= Grant;
+            self.World.ActorRemoved -= Revoke;
+            owner = null;
+            foreach (var actor in grants.Keys.ToArray())
+                Revoke(actor);
         }
     }
 }

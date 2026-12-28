@@ -397,6 +397,9 @@ boris:
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	MarkerMaster:
 		Actors: bpln, bpln
 		RespawnTicks: 300

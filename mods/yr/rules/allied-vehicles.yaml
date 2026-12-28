@@ -595,6 +595,9 @@ bfrt:
 		EmptyWeapon: UnitExplodeSmall
 	RenderSprites:
 	RenderVoxels:
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	BunkerCargo:
 		Types: Infantry
 		MaxWeight: 5

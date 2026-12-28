@@ -53,7 +53,7 @@ namespace OpenRA.Mods.YR.Traits
 		public override object Create(ActorInitializer init) { return new GrantConditionOnAttackType(init, this); }
 	}
 
-	public class GrantConditionOnAttackType : INotifyCreated, ITick, INotifyAttack
+	public class GrantConditionOnAttackType : ITick, INotifyAttack
 	{
 		readonly GrantConditionOnAttackTypeInfo info;
 		readonly Stack<int> tokens = new Stack<int>();
@@ -67,10 +67,6 @@ namespace OpenRA.Mods.YR.Traits
 		public GrantConditionOnAttackType(ActorInitializer init, GrantConditionOnAttackTypeInfo info)
 		{
 			this.info = info;
-		}
-
-		void INotifyCreated.Created(Actor self)
-		{
 		}
 
 		void GrantInstance(Actor self, string cond)

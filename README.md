@@ -11,9 +11,12 @@ A Red Alert 2 Yuri's Revenge mod for OpenRA Engine
 
 ## OpenRA migration / 引擎迁移
 
-**M02 · build infrastructure only.** The gameplay sources still need API migration.
-This development branch is expected to fail during C# compilation until those changes land.
-当前为构建系统迁移阶段，玩法代码和规则尚待适配，暂时无法作为可玩版本发布。
+**M02 and M03 · SDK build and C# migration.** This branch targets a single engine release.
+CI compiles the engine and all YR sources, checks the content sources, and loads the
+mod assembly in OpenRA.Utility without requiring any installed game data.
+Gameplay YAML, maps and in-game testing are separate milestones. This is a development build.
+
+当前进度为新版 SDK 构建及 C# 接口迁移。游戏规则、地图及实机测试尚待完成，暂不作为可玩版发布。
 
 - Engine [release-20250330](https://github.com/OpenRA/OpenRA/tree/b4f3d8ae02b6bd6f4a3a5441e6d0daf7c5073787)
 - Build and packaging scripts adapted from [OpenRAModSDK](https://github.com/OpenRA/OpenRAModSDK/tree/df103939c7e472e715b9fce7cbaf7e35b54dc037)
@@ -25,10 +28,17 @@ This development branch is expected to fail during C# compilation until those ch
 | Task | Windows x64 | Linux / macOS |
 | --- | --- | --- |
 | Build engine only | `make.cmd engine` | `make engine` |
-| Check installer after engine build | `utility.cmd yr-content --check-yaml` | `Mod=yr-content ./utility.sh --check-yaml` |
+| Load installer manifest | `utility.cmd yr-content --resolved-rules World` | `Mod=yr-content ./utility.sh --resolved-rules World` |
 | Build engine and mod | `make.cmd all` | `make` |
-| Build and lint YR | `make.cmd test` | `make test` |
+| Load the YR assembly | `utility.cmd yr --display-content-path` | `./utility.sh --display-content-path` |
+| Full game rules lint (M04) | `make.cmd test` | `make test` |
 | Launch after migration | `launch-game.cmd` | `./launch-game.sh` |
+
+To verify installer package and source mappings after building the engine, run
+`dotnet run --project tests/Installer -c Release` from the repository root.
+It uses the engine's MiniYaml parser and ModContent classes. The engine's full
+`--check-yaml` lint expects gameplay resources and reports an untested
+`ResourceTypeInfo.Name` field on the installer-only manifest.
 
 The SDK places OpenRA.Mods.YR.dll alongside the game, utility and server in engine/bin.
 The separate yr-content manifest uses only engine assemblies. No original game data is

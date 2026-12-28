@@ -36,7 +36,6 @@ jobs:
       - name: Validate content sources with OpenRA ModContent
         run: dotnet run --project tests/Installer -c Release
       - name: Compile all YR sources
-        if: always() && !cancelled() && hashFiles('engine/bin/OpenRA.Utility.dll') != ''
         run: dotnet build OpenRA.Mods.YR.sln -c Release --nologo -warnaserror
       - name: Load the YR assembly in OpenRA.Utility (Linux)
         if: runner.os == 'Linux'
@@ -44,3 +43,9 @@ jobs:
       - name: Load the YR assembly in OpenRA.Utility (Windows)
         if: runner.os == 'Windows'
         run: .\utility.cmd yr --display-content-path
+      - name: Verify incremental SDK build (Linux)
+        if: runner.os == 'Linux'
+        run: make all
+      - name: Verify incremental SDK build (Windows)
+        if: runner.os == 'Windows'
+        run: .\make.cmd all

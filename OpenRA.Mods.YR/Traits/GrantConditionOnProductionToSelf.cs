@@ -50,40 +50,30 @@ namespace OpenRA.Mods.YR.Traits
             this.info = info;
         }
 
-        protected override void Created(Actor self)
-        {
-        }
-
         void ITick.Tick(Actor self)
         {
-            if (delay >= 0)
-            {
-                if (delay == 0)
-                {
-                    if (conditionToken != Actor.InvalidConditionToken)
-                    {
-                        self.World.AddFrameEndTask(w =>
-                        {
-                            conditionToken = self.RevokeCondition(conditionToken);
-                        });
-                    }
+            if (delay < 0 || delay-- > 0 || conditionToken == Actor.InvalidConditionToken)
+                return;
 
-                    delay = -1;
-                }
-                else
-                {
-                    delay--;
-                }
-            }
+            var expired = conditionToken;
+            conditionToken = Actor.InvalidConditionToken;
+            self.World.AddFrameEndTask(w =>
+            {
+                if (!self.Disposed && self.TokenValid(expired))
+                    self.RevokeCondition(expired);
+            });
         }
 
         void INotifyProduction.UnitProduced(Actor self, Actor other, CPos exit)
         {
-            if (info.UnitNames.Contains(other.Info.Name))
-            {
+            if (IsTraitDisabled || !info.UnitNames.Contains(other.Info.Name))
+                return;
+
+            // Refresh the timer on consecutive production without leaking the old grant.
+            if (conditionToken == Actor.InvalidConditionToken)
                 conditionToken = self.GrantCondition(info.Condition);
-                delay = info.ConditionDelay;
-            }
+
+            delay = info.ConditionDelay;
         }
     }
 }

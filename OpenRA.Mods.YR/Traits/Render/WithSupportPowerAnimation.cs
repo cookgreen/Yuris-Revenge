@@ -52,7 +52,8 @@ namespace OpenRA.Mods.YR.Traits.Render
 
         public void Charged(Actor self, string key)
         {
-            conditionToken = self.GrantCondition(info.Condition);
+            if (conditionToken == Actor.InvalidConditionToken)
+                conditionToken = self.GrantCondition(info.Condition);
             this.key = key;
             if (key == info.OrderName)
             {
@@ -69,7 +70,8 @@ namespace OpenRA.Mods.YR.Traits.Render
             {
                 self.World.AddFrameEndTask(w =>
                 {
-                    conditionToken = self.RevokeCondition(conditionToken);
+                    if (!self.Disposed && self.TokenValid(conditionToken))
+                        conditionToken = self.RevokeCondition(conditionToken);
                 });
             });
         }

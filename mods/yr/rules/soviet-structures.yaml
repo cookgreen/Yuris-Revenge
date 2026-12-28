@@ -969,6 +969,9 @@ nabnkr:
 		HP: 810
 	Armor:
 		Type: steel
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	BunkerCargo:
 		Types: Infantry
 		MaxWeight: 6

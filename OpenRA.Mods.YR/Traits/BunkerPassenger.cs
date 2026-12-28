@@ -53,7 +53,7 @@ namespace OpenRA.Mods.YR.Traits
 	{
 		public readonly BunkerPassengerInfo info;
         private Actor self;
-        private int bunkeredCondToken;
+        private int bunkeredCondToken = Actor.InvalidConditionToken;
 		public BunkerPassenger(ActorInitializer init, BunkerPassengerInfo info) : base(info)
 		{
 			this.info = info;
@@ -75,7 +75,8 @@ namespace OpenRA.Mods.YR.Traits
 
         public void GrantCondition()
         {
-            bunkeredCondToken = self.GrantCondition(info.GrantBunkerCondition);
+            if (bunkeredCondToken == Actor.InvalidConditionToken)
+                bunkeredCondToken = self.GrantCondition(info.GrantBunkerCondition);
         }
 
         public void RevokeCondition()

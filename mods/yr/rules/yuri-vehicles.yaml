@@ -439,6 +439,9 @@ mind:
 		MuzzleSequence: muzzle
 		LocalOffset: 0,0,960
 	WithMuzzleOverlay:
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	MindController:
 		Capacity: 3
 		ControllingCondition: controlling

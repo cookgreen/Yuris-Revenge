@@ -529,6 +529,9 @@
 ^GarrisonableBuilding:
 	Inherits: ^CivBuilding
 	Inherits@AUTOTARGET: ^AutoTargetGround
+	WithYRPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
 	BunkerCargo:
 		Types: Infantry
 		MaxWeight: 10
