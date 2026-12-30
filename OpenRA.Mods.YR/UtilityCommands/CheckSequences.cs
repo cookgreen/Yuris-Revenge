@@ -13,9 +13,6 @@ namespace OpenRA.Mods.YR.UtilityCommands
 		void IUtilityCommand.Run(Utility utility, string[] args)
 		{
 			var data = Game.ModData = utility.ModData;
-			foreach (var package in data.ModFiles.MountedPackages)
-				foreach (var file in package.Contents)
-					Console.WriteLine($"FILE {file}");
 			if (args.Length == 2 && !data.DefaultTerrainInfo.ContainsKey(args[1]))
 			{
 				Console.Error.WriteLine($"Unknown tileset {args[1]}.");
