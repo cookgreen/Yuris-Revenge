@@ -8,27 +8,28 @@ init:
 		Queue: Infantry
 		Prerequisites: ~yabrck
 		BuildPaletteOrder: 20
-		Description: Basic Yuri Infantry.\n Strong vs Infantry and Vehicle\n Weak vs aircraft
+		Description: yr-init-buildable-description
 	Valued:
 		Cost: 200
 	Tooltip:
-		Name: Initiate
+		Name: yr-init-tooltip-name
 	DeliversCash:
 		Payload: 100
 		PlayerExperience: 5
 		Voice: Move
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 100
 	Mobile:
 		Speed: 60
 	Passenger:
-		PipType: Green
+		CustomPipType: Green
 	RevealsShroud:
 		Range: 5c0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament@primary:
 		Weapon: PsychicJab
 		RequiresCondition: !rank-elite
@@ -45,7 +46,7 @@ init:
 		CargoType: Infantry
 		GrantBunkerCondition: bunkered
 		Accepter: nabnkr, bfrt, garrisonable-building
-		
+
 yengineer:
 	Inherits: ^Infantry
 	Inherits@MC: ^MindControllable
@@ -55,13 +56,13 @@ yengineer:
 		Queue: Infantry
 		Prerequisites: ~yabrck
 		BuildPaletteOrder: 20
-		Description: Capture enemy structures.\n Unarmed
+		Description: yr-yengineer-buildable-description
 	Valued:
 		Cost: 500
 	Tooltip:
-		Name: Engineer
+		Name: yr-yengineer-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 75
 	Mobile:
@@ -71,12 +72,11 @@ yengineer:
 		PlayerExperience: 25
 		Voice: Move
 	Passenger:
-		PipType: Blue
-	EngineerRepair:
+		CustomPipType: Blue
+	InstantlyRepairs:
 	RepairsBridges:
 		RepairNotification: BridgeRepaired
 	Captures:
-		Sabotage: false
 		CaptureTypes: building, husk
 	RevealsShroud:
 		Range: 4c0
@@ -90,7 +90,7 @@ yengineer:
 		Sequence: stand
 	WithInfantryBody:
 		DefaultAttackSequence: stand
-		
+
 	CaptureManager:
 brute:
 	Inherits: ^Infantry
@@ -102,27 +102,28 @@ brute:
 		Queue: Infantry
 		Prerequisites: ~yabrck
 		BuildPaletteOrder: 20
-		Description: Powerful soldiers.\n Strong vs Infantry and Vehicle\n Weak vs aircraft
+		Description: yr-brute-buildable-description
 	Valued:
 		Cost: 500
 	Tooltip:
-		Name: Brute
+		Name: yr-brute-tooltip-name
 	DeliversCash:
 		Payload: 250
 		PlayerExperience: 10
 		Voice: Move
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 200
 	Mobile:
 		Speed: 90
 	Passenger:
-		PipType: Green
+		CustomPipType: Green
 	RevealsShroud:
 		Range: 5c0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament@primary:
 		Weapon: Punch
 		RequiresCondition: !rank-elite
@@ -152,27 +153,28 @@ virus:
 		Queue: Infantry
 		Prerequisites: napsis, ~yabrck
 		BuildPaletteOrder: 20
-		Description: Virus sniper.\n Strong vs Infantry\n Weak vs Vehicle and Aircraft
+		Description: yr-virus-buildable-description
 	Valued:
 		Cost: 700
 	Tooltip:
-		Name: Virus
+		Name: yr-virus-tooltip-name
 	DeliversCash:
 		Payload: 350
 		PlayerExperience: 20
 		Voice: Move
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 100
 	Mobile:
 		Speed: 60
 	Passenger:
-		PipType: Green
+		CustomPipType: Green
 	RevealsShroud:
 		Range: 5c0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament@primary:
 		Weapon: Virusgun
 		RequiresCondition: !rank-elite
@@ -188,34 +190,32 @@ virus:
 		CargoType: Infantry
 		GrantBunkerCondition: bunkered
 		Accepter: bfrt
-		
+
 slav:
 	Inherits: ^Infantry
 	Valued:
 		Cost: 700
 	Tooltip:
-		Name: Slave
+		Name: yr-slav-tooltip-name
 	Buildable:
 		Queue: Infantry
 		Prerequisites: yarefn, ~yabrck
 		BuildPaletteOrder: 20
-		Description: Slave Worker
+		Description: yr-slav-buildable-description
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Harvester:
-		Capacity: 10
 		Resources: Ore,Gems
 		BaleUnloadDelay: 1
 		SearchFromProcRadius: 30
 		SearchFromHarvesterRadius: 11
 		HarvestVoice: Move
-		DeliverVoice: Move
 	Health:
 		HP: 100
 	Mobile:
 		Speed: 45
 	Passenger:
-		PipType: Green
+		CustomPipType: Green
 	RevealsShroud:
 		Range: 5c0
 	WithSpriteBody:
@@ -231,11 +231,25 @@ slav:
 		VoiceSet: SlaveWorkerVoice
 	AttackFrontal:
 		Voice: Attack
-	#SlaveMinerSlave:
-	#	OnMasterKilled: Free
-	#	OnMasterChangeOwner: Free
-	#	FreeCondition: freed
+		FacingTolerance: 0
+	SlaveMinerSlave:
+		OnMasterKilled: Free
+		OnMasterOwnerChanged: Free
+		MasterDeadCondition: freed
 	-BunkerPassenger:
+	StoresResources:
+		Capacity: 10
+		Resources: Ore,Gems
+	WithStoresResourcesPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 5
+		ResourceSequences:
+			Ore: pip-yellow
+			Gems: pip-red
+	DockClientManager:
+		Voice: Move
 
 yuri:
 	Inherits: ^Infantry
@@ -248,7 +262,7 @@ yuri:
 		BuildAtProductionType: Infantry
 		BuildPaletteOrder: 160
 		Prerequisites: yatech, ~yabrck
-		Description: Psychic infantry. Can mind control enemy units.\nCan be deployed to unleash a powerful psychic wave.\n  Strong vs Infantry, Vehicles\n  Weak vs Terror Drones, Aircraft, Buildings
+		Description: yr-yuri-buildable-description
 	Valued:
 		Cost: 1200
 	DeliversCash:
@@ -256,9 +270,9 @@ yuri:
 		PlayerExperience: 60
 		Voice: Move
 	Tooltip:
-		Name: Yuri Clone
+		Name: yr-yuri-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Voiced:
 		VoiceSet: YuriVoice
 	Health:
@@ -271,7 +285,7 @@ yuri:
 	Armor:
 		Type: None
 	Passenger:
-		PipType: Red
+		CustomPipType: Red
 	PeriodicExplosion:
 		Weapon: PsiWave
 		LocalOffset: 0,0,128
@@ -298,6 +312,7 @@ yuri:
 		Sequence: stand
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament:
 		Weapon: MindControl
 		MuzzleSequence: muzzle
@@ -315,14 +330,14 @@ yuri:
 		Offset: 0,0,960
 	AutoTarget:
 	AutoTargetPriority@DEFAULT:
-		Types: MindControl
+		ValidTargets: MindControl
 		RequiresCondition: !controlling
 	BunkerPassenger:
 		Voice: Move
 		CargoType: Infantry
 		GrantBunkerCondition: bunkered
 		Accepter: bfrt
-		
+
 yuripr:
 	Inherits: ^Infantry
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
@@ -331,7 +346,7 @@ yuripr:
 		BuildAtProductionType: Infantry
 		BuildPaletteOrder: 160
 		Prerequisites: yatech, ~yabrck
-		Description: Yuri Prime himself. Can mind control enemy units and structures.\nCan be deployed to unleash a powerful psychic wave.\n  Strong vs Infantry, Vehicles, Structures\n  Weak vs Terror Drones, Aircraft, Buildings
+		Description: yr-yuripr-buildable-description
 		BuildLimit: 1
 	Valued:
 		Cost: 1500
@@ -342,9 +357,9 @@ yuripr:
 		PlayerExperience: 60
 		Voice: Move
 	Tooltip:
-		Name: Yuri Prime
+		Name: yr-yuripr-tooltip-name
 	Selectable:
-		Bounds: 26, 52, 0, -30
+		Bounds: 627, 2509, 0, -1448
 	Voiced:
 		VoiceSet: YuriPrimeVoice
 	Health:
@@ -358,7 +373,7 @@ yuripr:
 	Armor:
 		Type: None
 	Passenger:
-		PipType: Red
+		CustomPipType: Red
 	PeriodicExplosion:
 		Weapon: PsiWave
 		LocalOffset: 0,0,128
@@ -385,6 +400,7 @@ yuripr:
 		Sequence: stand
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament:
 		Weapon: SuperMindControl
 		MuzzleSequence: muzzle
@@ -404,7 +420,7 @@ yuripr:
 	VoiceAnnouncement:
 		Voice: Build
 	AutoTargetPriority@DEFAULT:
-		Types: MindControl
+		ValidTargets: MindControl
 		RequiresCondition: !controlling
 	-Crushable:
 	BunkerPassenger:
@@ -421,19 +437,16 @@ lunr:
 	Valued:
 		Cost: 600
 	Tooltip:
-		Name: Lunar Infantry
-	Buildable:
-		Queue: Infantry
-		BuildAtProductionType: Infantry
-		BuildPaletteOrder: 160
-		Prerequisites: ~missiononly
+		Name: yr-lunr-tooltip-name
+	# The lunar mission supplies its own Buildable rule.
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 125
 	-TimedConditionBar@ChronoDisable:
 	-ExternalCondition@CHRONODISABLE:
 	-Mobile:
+	-ChronoshiftableWithSpriteEffect:
 	RevealsShroud:
 		Range: 8c0
 		Type: CenterPosition
@@ -447,10 +460,11 @@ lunr:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Aircraft:
 		CruiseAltitude: 3072
-		InitialFacing: 20
-		TurnSpeed: 255
+		InitialFacing: 80
+		TurnSpeed: 1020
 		Speed: 140
 		AltitudeVelocity: 83
 		Voice: Move
@@ -479,6 +493,9 @@ lunr:
 	Voiced:
 		VoiceSet: CosmonautVoice
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand

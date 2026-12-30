@@ -39,14 +39,14 @@ Background@SOUND_PANEL:
 				Label@TITLE:
 					Width: 100
 					Height: 25
-					Text: Sound
+					Text: yr-soundplayer-label-title-text-sound
 					Align: Center
 					Font: Bold
 				Label@TYPE:
 					X: PARENT_RIGHT - 85
 					Height: 25
 					Width: 50
-					Text: Length
+					Text: yr-soundplayer-label-type-text
 					Align: Right
 					Font: Bold
 		Container@BUTTONS:
@@ -137,13 +137,13 @@ Background@SOUND_PANEL:
 			Y: 335
 			Width: 85
 			Height: 20
-			Text: Shuffle
+			Text: yr-soundplayer-checkbox-shuffle-text
 		Checkbox@REPEAT:
 			X: PARENT_RIGHT - 15 - WIDTH
 			Y: 335
 			Width: 70
 			Height: 20
-			Text: Loop
+			Text: yr-soundplayer-checkbox-repeat-text
 		Container@NO_MUSIC_LABEL:
 			X: 15
 			Y: 136
@@ -156,13 +156,13 @@ Background@SOUND_PANEL:
 					Height: 25
 					Font: Bold
 					Align: Center
-					Text: No Sound Found
+					Text: yr-soundplayer-label-title-text
 		Button@BACK_BUTTON:
 			X: PARENT_RIGHT - 140
 			Y: PARENT_BOTTOM - 45
 			Width: 120
 			Height: 25
-			Text: Close
+			Text: yr-soundplayer-button-back-button-text
 			Font: Bold
 			Key: escape
 		Label@MUTE_LABEL:

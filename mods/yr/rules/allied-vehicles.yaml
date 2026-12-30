@@ -1,26 +1,27 @@
 amcv:
 	Inherits: ^Vehicle
+	Inherits@REPAIR: ^MachineShopRepair
 	Inherits@MC: ^MindControllable
 	Inherits@SMC: ^SuperMindControllable
 	Buildable:
 		Queue: Vehicle
 		BuildPaletteOrder: 80
 		Prerequisites: ~gaweap, gadept
-		Description: Deploys into a Construction Yard.
+		Description: yr-amcv-buildable-description
 	Valued:
 		Cost: 3000
 	Tooltip:
-		Name: Mobile Construction Vehicle
+		Name: yr-amcv-tooltip-name
 	Selectable:
 		Priority: 4
-		Bounds: 68, 56, 0, -7
+		Bounds: 1641, 2702, 0, -337
 	Health:
 		HP: 1000
 	Armor:
 		Type: Heavy
 	Mobile:
 		Speed: 80
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Locomotor: heavytracked
 	RevealsShroud:
 		Range: 4c0
@@ -31,7 +32,7 @@ amcv:
 		Voice: Move
 		IntoActor: gacnst
 		Offset: -1,-1
-		Facing: 96
+		Facing: 384
 		TransformSounds: uplace.wav
 		NoTransformNotification: BuildingCannotPlaceAudio
 	RenderSprites:
@@ -40,32 +41,30 @@ amcv:
 	Voiced:
 		VoiceSet: AlliedMCVVoice
 	HitShape:
-	SelfHealing@MACHSHOP:
-		RequiresCondition: machshop
 
 cmin:
 	Inherits: ^Vehicle
+	Inherits@REPAIR: ^MachineShopRepair
 	Buildable:
 		Queue: Vehicle
 		BuildPaletteOrder: 10
 		Prerequisites: ~gaweap, refinery
-		Description: Gathers Ore.\n  Unarmed\nSpecial ability: Can teleport to own refineries
+		Description: yr-cmin-buildable-description
 	Valued:
 		Cost: 1400
 	Tooltip:
-		Name: Chrono Miner
+		Name: yr-cmin-tooltip-name
 	Selectable:
 		Priority: 7
-		Bounds: 64, 52, 0, -6
+		Bounds: 1544, 2509, 0, -289
 	Harvester:
-		Capacity: 20
 		Resources: Ore, Gems
 		BaleUnloadDelay: 1
 		SearchFromProcRadius: 24
 		SearchFromHarvesterRadius: 12
 		HarvestVoice: Move
-		DeliverVoice: Move
 	ChronoResourceDelivery:
+		Image: chrono
 		WarpInSequence: warpout
 		WarpInSound: vchrtele.wav
 		WarpOutSound: vchrtele.wav
@@ -75,8 +74,7 @@ cmin:
 		Type: Medium
 	Mobile:
 		Speed: 85
-		TurnSpeed: 8
-		WaitAverage: 0
+		TurnSpeed: 32
 		Locomotor: tracked
 	RevealsShroud:
 		Range: 4c0
@@ -91,13 +89,25 @@ cmin:
 	Voiced:
 		VoiceSet: ChronoMinerVoice
 	HitShape:
-	SelfHealing@MACHSHOP:
-		RequiresCondition: machshop
 	Targetable@RadiationImmunity:
 		TargetTypes: ImmuneToRadiation
+	StoresResources:
+		Capacity: 20
+		Resources: Ore, Gems
+	WithStoresResourcesPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 5
+		ResourceSequences:
+			Ore: pip-yellow
+			Gems: pip-red
+	DockClientManager:
+		Voice: Move
 
 mtnk:
 	Inherits: ^Vehicle
+	Inherits@REPAIR: ^MachineShopRepair
 	Inherits@MC: ^MindControllable
 	Inherits@SMC: ^SuperMindControllable
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
@@ -105,15 +115,15 @@ mtnk:
 	Valued:
 		Cost: 700
 	Tooltip:
-		Name: Grizzly Battle Tank
+		Name: yr-mtnk-tooltip-name
 	Buildable:
 		Queue: Vehicle
 		BuildPaletteOrder: 20
 		Prerequisites: ~gaweap
-		Description: Allied Main Battle Tank.\n  Strong vs Vehicles, Ships\n  Weak vs Infantry, Aircraft
+		Description: yr-mtnk-buildable-description
 	Mobile:
 		Speed: 90
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Locomotor: heavytracked
 	Health:
 		HP: 300
@@ -122,7 +132,7 @@ mtnk:
 	RevealsShroud:
 		Range: 8c0
 	Turreted:
-		TurnSpeed: 5
+		TurnSpeed: 20
 	Armament@primary:
 		Weapon: 105mm
 		LocalOffset: 832,0,512
@@ -138,7 +148,7 @@ mtnk:
 	AutoTarget:
 	RenderSprites:
 	Selectable:
-		Bounds: 64, 52, 0, -6
+		Bounds: 1544, 2509, 0, -289
 	RenderVoxels:
 		LightAmbientColor: -0.7,-0.7,-0.7
 	WithVoxelBody:
@@ -148,14 +158,16 @@ mtnk:
 		VoiceSet: GrizzlyTankVoice
 	ProducibleWithLevel:
 		Prerequisites: warfactory.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
+		Prerequisites: warfactory.infiltrated
 	HitShape:
-	SelfHealing@MACHSHOP:
-		RequiresCondition: machshop
 	Bunkerable:
 	WithMuzzleOverlay:
 
 tnkd:
 	Inherits: ^Vehicle
+	Inherits@REPAIR: ^MachineShopRepair
 	Inherits@MC: ^MindControllable
 	Inherits@SMC: ^SuperMindControllable
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
@@ -163,15 +175,15 @@ tnkd:
 	Valued:
 		Cost: 900
 	Tooltip:
-		Name: Tank Destroyer
+		Name: yr-tnkd-tooltip-name
 	Buildable:
 		Queue: Vehicle
 		BuildPaletteOrder: 40
 		Prerequisites: ~vehicles.germany
-		Description: Special anti-armor unit.\n  Strong vs Vehicles, Ships\n  Weak vs Infantry, Aircraft
+		Description: yr-tnkd-buildable-description
 	Mobile:
 		Speed: 70
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Locomotor: heavytracked
 	Health:
 		HP: 400
@@ -191,10 +203,11 @@ tnkd:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AutoTarget:
 	RenderSprites:
 	Selectable:
-		Bounds: 64, 52, 0, -6
+		Bounds: 1544, 2509, 0, -289
 	RenderVoxels:
 		NormalsPalette: ts-normals
 	WithVoxelBody:
@@ -202,14 +215,16 @@ tnkd:
 		VoiceSet: TankDestroyerVoice
 	ProducibleWithLevel:
 		Prerequisites: warfactory.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
+		Prerequisites: warfactory.infiltrated
 	HitShape:
-	SelfHealing@MACHSHOP:
-		RequiresCondition: machshop
 	Bunkerable:
 	WithMuzzleOverlay:
 
 fv:
 	Inherits: ^Vehicle
+	Inherits@REPAIR: ^MachineShopRepair
 	Inherits@MC: ^MindControllable
 	Inherits@SMC: ^SuperMindControllable
 	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
@@ -217,16 +232,16 @@ fv:
 	Valued:
 		Cost: 600
 	Tooltip:
-		Name: Infantry Fighting Vehicle
+		Name: yr-fv-tooltip-name
 	Buildable:
 		Queue: Vehicle
 		BuildPaletteOrder: 30
 		Prerequisites: ~gaweap
-		Description: Multi-Purpose Vehicle.\nWithout passenger:\n  Strong vs Infantry, Aircraft\n  Weak vs Vehicles, Ships\nSpecial Ability: Armament depends on passenger.
+		Description: yr-fv-buildable-description
 	Mobile:
 		Speed: 128
-		TurnSpeed: 5
-		PauseOnCondition: !(!notmobile && !chronodisable)
+		TurnSpeed: 20
+		PauseOnCondition: notmobile || bunkered || chronodisable
 	Health:
 		HP: 200
 	Armor:
@@ -234,11 +249,10 @@ fv:
 	RevealsShroud:
 		Range: 8c0
 	Turreted:
-		TurnSpeed: 5
+		TurnSpeed: 20
 	Cargo:
 		Types: Infantry
 		MaxWeight: 1
-		PipCount: 1
 		UnloadVoice: Move
 		LoadingCondition: notmobile
 		PassengerConditions:
@@ -255,6 +269,16 @@ fv:
 			snipe: ifv-sniper
 			spy: ifv-mg
 			cleg: ifv-chrono
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 1
+		CustomPipSequences:
+			Green: pip-green
+			Yellow: pip-yellow
+			Blue: pip-blue
+			Red: pip-red
 	Armament@primary:
 		Weapon: HoverMissile
 		LocalOffset: 640, 0, 384
@@ -267,16 +291,15 @@ fv:
 		Weapon: CRM60
 		LocalOffset: 188,32,600
 		RequiresCondition: ifv-mg
-		MuzzleSequence: mgun_muz
-		MuzzleSplitFacings: 8
+		MuzzleSequence: muzzle
 	Armament@repair:
 		Weapon: RepairBullet
 		LocalOffset: 164,0,864
 		RequiresCondition: ifv-repair
 		Cursor: goldwrench
 		OutsideRangeCursor: goldwrench
-		TargetStances: Ally
-		ForceTargetStances: None
+		TargetRelationships: Ally
+		ForceTargetRelationships: None
 	Armament@sniper:
 		Weapon: AWPE
 		LocalOffset: 188,0,600
@@ -324,11 +347,11 @@ fv:
 		ValidTargets: Infantry, Vehicle
 		InvalidTargets: NoAutoTarget
 	Selectable:
-		Bounds: 64, 52, 0, -6
+		Bounds: 1544, 2509, 0, -289
 	RenderSprites:
 	RenderVoxels:
 	WithVoxelBody:
-	Explodes:
+	FireWarheadsOnDeath:
 		RequiresCondition: !ifv-demo
 	#Explodes@demo:
 	#	Weapon: CRNuke
@@ -350,13 +373,15 @@ fv:
 		VoiceSet: IFVVoice
 	ProducibleWithLevel:
 		Prerequisites: warfactory.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
+		Prerequisites: warfactory.infiltrated
 	HitShape:
-	SelfHealing@MACHSHOP:
-		RequiresCondition: machshop
 	Bunkerable:
 
 sref:
 	Inherits: ^Vehicle
+	Inherits@REPAIR: ^MachineShopRepair
 	Inherits@MC: ^MindControllable
 	Inherits@SMC: ^SuperMindControllable
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
@@ -365,25 +390,25 @@ sref:
 		Queue: Vehicle
 		BuildPaletteOrder: 50
 		Prerequisites: gatech, ~gaweap
-		Description: Fires deadly beams of light.\n  Strong vs Infantry, Vehicles\n  Weak vs Aircraft
+		Description: yr-sref-buildable-description
 	Valued:
 		Cost: 1200
 	Tooltip:
-		Name: Prism Tank
+		Name: yr-sref-tooltip-name
 	Selectable:
-		Bounds: 64, 52, 0, -10
+		Bounds: 1544, 2509, 0, -482
 	Health:
 		HP: 150
 	Armor:
 		Type: Heavy
 	Mobile:
-		TurnSpeed: 6
+		TurnSpeed: 24
 		Speed: 60
 		Locomotor: heavytracked
 	RevealsShroud:
 		Range: 8c0
 	Turreted:
-		TurnSpeed: 10
+		TurnSpeed: 40
 		Offset: -30,0,85
 	Armament@primary:
 		Weapon: Comet
@@ -396,7 +421,7 @@ sref:
 	AttackTurreted:
 		Voice: Attack
 	AutoTarget:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplodeSmall
 		EmptyWeapon: UnitExplodeSmall
 	RenderSprites:
@@ -426,12 +451,14 @@ sref:
 		VoiceSet: PrismTankVoice
 	ProducibleWithLevel:
 		Prerequisites: warfactory.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
+		Prerequisites: warfactory.infiltrated
 	HitShape:
-	SelfHealing@MACHSHOP:
-		RequiresCondition: machshop
 
 mgtk:
 	Inherits: ^Vehicle
+	Inherits@REPAIR: ^MachineShopRepair
 	Inherits@MC: ^MindControllable
 	Inherits@SMC: ^SuperMindControllable
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
@@ -440,19 +467,19 @@ mgtk:
 		Queue: Vehicle
 		BuildPaletteOrder: 70
 		Prerequisites: gatech, ~gaweap
-		Description: As tree disguised tank.\n  Strong vs Infantry, Vehicles\n  Weak vs Aircraft
+		Description: yr-mgtk-buildable-description
 	Valued:
 		Cost: 1000
 	Tooltip:
-		Name: Mirage Tank
+		Name: yr-mgtk-tooltip-name
 	Selectable:
-		Bounds: 64, 52, 0, -6
+		Bounds: 1544, 2509, 0, -289
 	Health:
 		HP: 200
 	Armor:
 		Type: Light
 	Mobile:
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 105
 		Locomotor: heavytracked
 	RevealsShroud:
@@ -469,9 +496,10 @@ mgtk:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AutoTarget:
 		AllowMovement: false
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplodeSmall
 		EmptyWeapon: UnitExplodeSmall
 	RenderSprites:
@@ -481,9 +509,10 @@ mgtk:
 		VoiceSet: MirageTankVoice
 	ProducibleWithLevel:
 		Prerequisites: warfactory.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
+		Prerequisites: warfactory.infiltrated
 	HitShape:
-	SelfHealing@MACHSHOP:
-		RequiresCondition: machshop
 	Bunkerable:
 	Variety:
 		Actor: tree28
@@ -495,29 +524,30 @@ mgtk:
 
 robo:
 	Inherits: ^Vehicle
+	Inherits@REPAIR: ^MachineShopRepair
 	Inherits@AUTOTARGET: ^AutoTargetRobotTankGroundAssaultMove
 	Valued:
 		Cost: 600
 	Tooltip:
-		Name: Robot Tank
+		Name: yr-robo-tooltip-name
 	Buildable:
 		Queue: Vehicle
 		BuildPaletteOrder: 20
 		Prerequisites: ~gaweap, garobo
-		Description: Allied Robot Tank.\n  Will not effected by Mind Control.\n Strong vs Vehicles, Ships\n  Weak vs Infantry, Aircraft
+		Description: yr-robo-buildable-description
 	Health:
 		HP: 180
 	Armor:
 		Type: Heavy
 	Mobile:
 		Speed: 150
-		TurnSpeed: 10
+		TurnSpeed: 40
 		Locomotor: lcraft
-		PauseOnCondition: !(robotcenter)
+		PauseOnCondition: !robotcenter || bunkered || chronodisable
 	RevealsShroud:
 		Range: 8c0
 	Turreted:
-		TurnSpeed: 5
+		TurnSpeed: 20
 	Armament@primary:
 		Weapon: 105mm
 		LocalOffset: 640,0,384
@@ -531,7 +561,7 @@ robo:
 	AutoTarget:
 	RenderSprites:
 	Selectable:
-		Bounds: 64, 52, 0, -6
+		Bounds: 1544, 2509, 0, -289
 	RenderVoxels:
 	WithVoxelBody:
 	WithVoxelTurret:
@@ -539,9 +569,10 @@ robo:
 		VoiceSet: RobotTankVoice
 	ProducibleWithLevel:
 		Prerequisites: warfactory.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
+		Prerequisites: warfactory.infiltrated
 	HitShape:
-	SelfHealing@MACHSHOP:
-		RequiresCondition: machshop
 	GrantConditionOnPrerequisite:
 		Condition: robotcenter
 		Prerequisites: garobo
@@ -553,6 +584,7 @@ robo:
 
 bfrt:
 	Inherits: ^Vehicle
+	Inherits@REPAIR: ^MachineShopRepair
 	Inherits@MC: ^MindControllable
 	Inherits@SMC: ^SuperMindControllable
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
@@ -561,19 +593,20 @@ bfrt:
 		Queue: Vehicle
 		BuildPaletteOrder: 70
 		Prerequisites: gatech, ~gaweap
-		Description: Allied heavy tank
+		Description: yr-bfrt-buildable-description
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Battle Fortress
+		Name: yr-bfrt-tooltip-name
 	Selectable:
-		Bounds: 64, 52, 0, -6
+		Bounds: 1544, 2509, 0, -289
 	Health:
 		HP: 600
 	Armor:
 		Type: Heavy
 	Mobile:
-		TurnSpeed: 5
+		PauseOnCondition: chronodisable
+		TurnSpeed: 20
 		Speed: 60
 		Locomotor: heavytracked
 	RevealsShroud:
@@ -588,9 +621,10 @@ bfrt:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AutoTarget:
 		AllowMovement: false
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplodeSmall
 		EmptyWeapon: UnitExplodeSmall
 	RenderSprites:
@@ -612,7 +646,8 @@ bfrt:
 		VoiceSet: BattleFortressVoice
 	ProducibleWithLevel:
 		Prerequisites: warfactory.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
+		Prerequisites: warfactory.infiltrated
 	HitShape:
-	SelfHealing@MACHSHOP:
-		RequiresCondition: machshop
 	-BunkerPassenger:

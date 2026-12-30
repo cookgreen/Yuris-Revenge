@@ -49,6 +49,7 @@ namespace OpenRA.Mods.YR.Traits
         public readonly string Palette = "cloak";
         public readonly bool IsPlayerPalette = false;
         public readonly HashSet<string> VarietyTypes = new HashSet<string> { "Variety" };
+        [GrantedConditionReference]
         public readonly string VarietyCondition = null;
 
         [Desc("Measured in game ticks.")]

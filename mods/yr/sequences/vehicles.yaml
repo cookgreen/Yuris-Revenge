@@ -73,6 +73,7 @@ flata:
 
 fv:
 	icon: fvicon
+	Inherits@Muzzle: ^WithMachineGunMuzzle
 
 mgtk:
 	Inherits@MC: ^MindControllable

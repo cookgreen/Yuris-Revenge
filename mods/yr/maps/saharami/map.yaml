@@ -787,7 +787,7 @@ Actors:
 		Owner: Neutral
 Rules:
 	World:
-		GlobalLightingPaletteEffect:
+		TintPostProcessEffect:
 			Ambient: 0.8
 			Red: 0.8
 			Green: 0.8

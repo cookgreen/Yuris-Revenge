@@ -46,6 +46,7 @@ namespace OpenRA.Mods.RA2.Traits
 
         public readonly bool Overload = false;
 
+        [GrantedConditionReference]
         public readonly string OverloadCondition = null;
 
         public override object Create(ActorInitializer init) { return new MindController(init.Self, this); }

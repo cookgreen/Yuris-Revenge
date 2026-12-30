@@ -3471,3 +3471,131 @@ catime02:
 	damaged-idle:
 		Start: 1
 		ShadowStart: 4
+
+caeifgl:
+	Inherits: ^Flag
+	flag: caeifgl_a
+
+caesfgl:
+	Inherits: ^Flag
+	flag: caesfgl_a
+
+cafifgl:
+	Inherits: ^Flag
+	flag: cafifgl_a
+
+cafncg:
+	Inherits: ^Fence
+	Defaults:
+		UseTilesetCode: true
+
+cafnck:
+	Inherits: ^Fence
+	Defaults:
+		UseTilesetCode: true
+
+cafncm:
+	Inherits: ^Fence
+	Defaults:
+		UseTilesetCode: true
+
+cafncy:
+	Inherits: ^Fence
+	Defaults:
+		UseTilesetCode: true
+
+caicfgl:
+	Inherits: ^Flag
+	flag: caicfgl_a
+
+cajpfgl:
+	Inherits: ^Flag
+	flag: cajpfgl_a
+
+calafgl:
+	Inherits: ^Flag
+	flag: calafgl_a
+
+califgl:
+	Inherits: ^Flag
+	flag: califgl_a
+
+cangfgl:
+	Inherits: ^Flag
+	flag: cangfgl_a
+
+canlfgl:
+	Inherits: ^Flag
+	flag: canlfgl_a
+
+canwfgl:
+	Inherits: ^Flag
+	flag: canwfgl_a
+
+caspfgl:
+	Inherits: ^Flag
+	flag: caspfgl_a
+
+caswfgl:
+	Inherits: ^Flag
+	flag: caswfgl_a
+
+cavnfgl:
+	Inherits: ^Flag
+	flag: cavnfgl_a
+
+^UrbanCivilianStructure:
+	Inherits: ^GarrisonableBuilding
+	Defaults:
+		UseTilesetCode: true
+		Offset: 0,-45
+		TilesetOverrides:
+			TEMPERATE: GENERIC
+			URBAN: GENERIC
+			NEWURBAN: GENERIC
+			DESERT: GENERIC
+			LUNAR: GENERIC
+	idle:
+		ShadowStart: 4
+	damaged-idle:
+		Start: 1
+		ShadowStart: 5
+	rubble:
+		Start: 3
+		ShadowStart: 7
+		ZOffset: -3c0
+
+camorr01:
+	Inherits: ^UrbanCivilianStructure
+
+camorr02:
+	Inherits: ^UrbanCivilianStructure
+
+camorr03:
+	Inherits: ^UrbanCivilianStructure
+
+camorr04:
+	Inherits: ^UrbanCivilianStructure
+
+camorr05:
+	Inherits: ^UrbanCivilianStructure
+
+camorr06:
+	Inherits: ^UrbanCivilianStructure
+
+camorr07:
+	Inherits: ^UrbanCivilianStructure
+
+camorr08:
+	Inherits: ^UrbanCivilianStructure
+
+camorr09:
+	Inherits: ^UrbanCivilianStructure
+
+camorr10:
+	Inherits: ^UrbanCivilianStructure
+
+cala10:
+	Inherits: ^UrbanCivilianStructure
+	Defaults:
+		Offset: 30,-30

@@ -7,7 +7,7 @@ engineer:
 		Queue: Infantry
 		Prerequisites: ~barracks
 		BuildPaletteOrder: 30
-		Description: Captures enemy structures and netural vehicles.\n  Unarmed
+		Description: yr-engineer-buildable-description
 	Valued:
 		Cost: 500
 	DeliversCash:
@@ -15,20 +15,19 @@ engineer:
 		PlayerExperience: 25
 		Voice: Move
 	Tooltip:
-		Name: Engineer
+		Name: yr-engineer-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 75
 	Mobile:
 		Speed: 56
 	Passenger:
-		PipType: Blue
-	EngineerRepair:
+		CustomPipType: Blue
+	InstantlyRepairs:
 	RepairsBridges:
 		RepairNotification: BridgeRepaired
 	Captures:
-		Sabotage: false
 		CaptureTypes: building, husk
 	RevealsShroud:
 		Range: 4c0
@@ -50,7 +49,7 @@ dog:
 		Queue: Infantry
 		Prerequisites: ~barracks
 		BuildPaletteOrder: 40
-		Description: Anti-infantry unit.\nCan detect cloaked units and spies.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+		Description: yr-dog-buildable-description
 	Valued:
 		Cost: 200
 	DeliversCash:
@@ -58,9 +57,9 @@ dog:
 		PlayerExperience: 10
 		Voice: Move
 	Tooltip:
-		Name: Attack Dog
+		Name: yr-dog-tooltip-name
 	Selectable:
-		Bounds: 30, 24, 0, -5
+		Bounds: 724, 1158, 0, -241
 	Health:
 		HP: 100
 	Mobile:
@@ -74,12 +73,12 @@ dog:
 	-SpeedMultiplier@ELITE:
 	-ReloadDelayMultiplier@VETERAN:
 	-ReloadDelayMultiplier@ELITE:
-	-SelfHealing@ELITE:
+	-ChangesHealth@ELITE:
 	-InaccuracyMultiplier@ELITE:
 	-WithDecoration@VETERAN:
 	-WithDecoration@ELITE:
 	Passenger:
-		PipType: Yellow
+		CustomPipType: Yellow
 	RevealsShroud:
 		Range: 5c0
 	Armament:
@@ -129,7 +128,7 @@ e1:
 		Queue: Infantry
 		Prerequisites: ~gapile
 		BuildPaletteOrder: 10
-		Description: General-purpose infantry.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+		Description: yr-e1-buildable-description
 	Valued:
 		Cost: 200
 	DeliversCash:
@@ -137,16 +136,16 @@ e1:
 		PlayerExperience: 10
 		Voice: Move
 	Tooltip:
-		Name: G.I.
+		Name: yr-e1-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 125
 	Mobile:
 		Speed: 31
 		PauseOnCondition: !(!chronodisable && undeployed)
 	Passenger:
-		PipType: Green
+		CustomPipType: Green
 	RevealsShroud:
 		Range: 5c0
 	Armament@primary:
@@ -167,7 +166,7 @@ e1:
 		DeployedCondition: deployed
 		UndeployedCondition: undeployed
 		CanDeployOnRamps: True
-		Facing: 128
+		Facing: 512
 		RequiresCondition: !parachute
 		Voice: Deploy
 	GrantCondition:
@@ -182,8 +181,8 @@ e1:
 		BodyNames: dot
 	Turreted:
 		RealignDelay: -1
-		TurnSpeed: 50
-		InitialFacing: 128
+		TurnSpeed: 200
+		InitialFacing: 512
 	WithSpriteTurret@idle:
 		Sequence: deployed
 		RequiresCondition: deployed && !animate-turret
@@ -196,6 +195,7 @@ e1:
 	AttackFrontal:
 		Voice: Attack
 		RequiresCondition: undeployed
+		FacingTolerance: 0
 	AttackTurreted@deployed:
 		Armaments: deployed
 		Voice: Attack
@@ -213,6 +213,9 @@ e1:
 	Voiced:
 		VoiceSet: GIVoice
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
@@ -233,7 +236,7 @@ ggi:
 		Queue: Infantry
 		Prerequisites: ~gapile
 		BuildPaletteOrder: 10
-		Description: General-purpose Anti-vehicle infantry.\n  Strong vs Vehicles, Aircraft\n  Weak vs Infantry
+		Description: yr-ggi-buildable-description
 	Valued:
 		Cost: 200
 	DeliversCash:
@@ -241,20 +244,21 @@ ggi:
 		PlayerExperience: 10
 		Voice: Move
 	Tooltip:
-		Name: Guardian GI
+		Name: yr-ggi-tooltip-name
 	Selectable:
-		Bounds: 39, 37, 0, -11
+		Bounds: 941, 1785, 0, -530
 	Health:
 		HP: 125
 	Mobile:
 		Speed: 31
 		PauseOnCondition: !(!chronodisable && undeployed)
 	Passenger:
-		PipType: Green
+		CustomPipType: Green
 	RevealsShroud:
 		Range: 5c0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament@primary:
 		Weapon: M60
 		RequiresCondition: !rank-elite && !deployed
@@ -274,7 +278,7 @@ ggi:
 		DeployedCondition: deployed
 		UndeployedCondition: undeployed
 		CanDeployOnRamps: True
-		Facing: 128
+		Facing: 512
 		RequiresCondition: !parachute
 		Voice: Deploy
 	GrantCondition:
@@ -289,8 +293,8 @@ ggi:
 		BodyNames: dot
 	Turreted:
 		RealignDelay: -1
-		TurnSpeed: 50
-		InitialFacing: 128
+		TurnSpeed: 200
+		InitialFacing: 512
 	WithSpriteTurret@idle:
 		Sequence: deployed
 		RequiresCondition: deployed && !animate-turret
@@ -303,6 +307,7 @@ ggi:
 	AttackFrontal:
 		Voice: Attack
 		RequiresCondition: undeployed
+		FacingTolerance: 0
 	AttackTurreted@deployed:
 		Armaments: deployed
 		Voice: Attack
@@ -320,6 +325,9 @@ ggi:
 	Voiced:
 		VoiceSet: GGIVoice
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
@@ -343,20 +351,20 @@ snipe:
 		PlayerExperience: 30
 		Voice: Move
 	Tooltip:
-		Name: Sniper
+		Name: yr-snipe-tooltip-name
 	Buildable:
 		Queue: Infantry
 		BuildPaletteOrder: 80
 		Prerequisites: radar, ~infantry.england
-		Description: Special anti-infantry unit.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+		Description: yr-snipe-buildable-description
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Mobile:
 		Speed: 35
 	Health:
 		HP: 125
 	Passenger:
-		PipType: Red
+		CustomPipType: Red
 	RevealsShroud:
 		Range: 8c0
 	Armor:
@@ -369,9 +377,13 @@ snipe:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Voiced:
 		VoiceSet: SniperVoice
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
@@ -388,7 +400,7 @@ spy:
 		BuildAtProductionType: Infantry
 		BuildPaletteOrder: 130
 		Prerequisites: gatech, ~gapile
-		Description: Infiltrates enemy structures for intel or\nsabotage. Exact effect depends on the\nbuilding infiltrated.\n  Unarmed\nSpecial Ability: Disguises
+		Description: yr-spy-buildable-description
 	Valued:
 		Cost: 500
 	DeliversCash:
@@ -396,10 +408,10 @@ spy:
 		PlayerExperience: 25
 		Voice: Move
 	DisguiseTooltip:
-		Name: Spy
-		GenericName: Soldier
+		Name: yr-spy-disguisetooltip-name
+		GenericName: yr-spy-disguisetooltip-genericname
 	Selectable:
-		Bounds: 24, 28, -1, -8
+		Bounds: 579, 1351, -24, -386
 	Health:
 		HP: 25
 	Mobile:
@@ -407,7 +419,7 @@ spy:
 	RevealsShroud:
 		Range: 5c0
 	Passenger:
-		PipType: Yellow
+		CustomPipType: Yellow
 	TakeCover:
 	Disguise:
 		DisguisedCondition: disguise
@@ -421,8 +433,7 @@ spy:
 		Image: pips
 		Sequence: pip-disguise
 		Palette: pips
-		ReferencePoint: Top, Right
-		ZOffset: 256
+		Position: TopRight
 		RequiresCondition: disguise
 	Voiced:
 		VoiceSet: SpyVoice
@@ -446,7 +457,7 @@ ghost:
 		BuildAtProductionType: Infantry
 		BuildPaletteOrder: 100
 		Prerequisites: ~disabled
-		Description: Elite commando infantry, armed with\na sub machine gun and C4.\n  Strong vs Infantry, Buildings\n  Weak vs Vehicles, Aircraft\nSpecial Ability: Destroy Building with C4
+		Description: yr-ghost-buildable-description
 	Valued:
 		Cost: 1000
 	DeliversCash:
@@ -454,9 +465,9 @@ ghost:
 		PlayerExperience: 50
 		Voice: Move
 	Tooltip:
-		Name: Navy SEAL
+		Name: yr-ghost-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 125
 	GrantConditionOnTerrain:
@@ -475,7 +486,7 @@ ghost:
 	Armor:
 		Type: Flak
 	Passenger:
-		PipType: Red
+		CustomPipType: Red
 	Armament@primary:
 		Weapon: MP5
 		RequiresCondition: !rank-elite
@@ -484,11 +495,15 @@ ghost:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	RenderSprites:
 		Image: seal
 	Voiced:
 		VoiceSet: SealVoice
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
@@ -507,9 +522,9 @@ ccomand:
 	Buildable:
 		BuildPaletteOrder: 170
 		Prerequisites: ~gapile, ~allies.tech.infiltrated
-		Description: Elite commando infantry, armed with\na sub machine gun and C4.\n  Strong vs Infantry, Buildings\n  Weak vs Vehicles, Aircraft\nSpecial Ability: Destroy Building with C4
+		Description: yr-ccomand-buildable-description
 	Tooltip:
-		Name: Chrono Commando
+		Name: yr-ccomand-tooltip-name
 	Valued:
 		Cost: 2000
 	DeliversCash:
@@ -552,14 +567,14 @@ ptroop:
 	Buildable:
 		BuildPaletteOrder: 180
 		Prerequisites: ~gapile, ~soviets.tech.infiltrated
-		Description: Psychic infantry. Can mind control enemy units.\n  Strong vs Infantry, Vehicles, Buildings\n  Weak vs Dogs, Terror Drones, Aircraft\nSpecial Ability: Destroy Building with C4
+		Description: yr-ptroop-buildable-description
 	Valued:
 		Cost: 1000
 	DeliversCash:
 		Payload: 500
 		PlayerExperience: 50
 	Tooltip:
-		Name: Psi Commando
+		Name: yr-ptroop-tooltip-name
 	-PortableChrono:
 	Armament@primary:
 		Weapon: MindControl
@@ -590,7 +605,7 @@ ptroop:
 		VoiceSet: YuriVoice
 	RenderSprites:
 		Image: ptroop
-	
+
 tany:
 	Inherits: ^Infantry
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
@@ -601,7 +616,7 @@ tany:
 		BuildPaletteOrder: 140
 		Prerequisites: gatech, ~gapile
 		BuildLimit: 1
-		Description: Elite commando infantry, armed with \ndual pistols and C4.\n  Strong vs Infantry, Buildings\n  Weak vs Vehicles, Aircraft\nSpecial Ability: Destroy Building with C4\n\nMaximum 1 can be trained.
+		Description: yr-tany-buildable-description
 	Valued:
 		Cost: 1000
 	DeliversCash:
@@ -609,9 +624,9 @@ tany:
 		PlayerExperience: 50
 		Voice: Move
 	Tooltip:
-		Name: Tanya
+		Name: yr-tany-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 125
 	GrantConditionOnTerrain:
@@ -630,7 +645,7 @@ tany:
 	Armor:
 		Type: Flak
 	Passenger:
-		PipType: Red
+		CustomPipType: Red
 	Armament@primary:
 		Weapon: DoublePistols
 		RequiresCondition: !rank-elite
@@ -639,11 +654,15 @@ tany:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	VoiceAnnouncement:
 		Voice: Build
 	Voiced:
 		VoiceSet: TanyaVoice
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
@@ -661,18 +680,19 @@ jumpjet:
 		BuildAtProductionType: Infantry
 		BuildPaletteOrder: 60
 		Prerequisites: ~gapile, radar
-		Description: Airborne soldier.\n  Strong vs Infantry, Aircraft\n  Weak vs Vehicles
+		Description: yr-jumpjet-buildable-description
 	Valued:
 		Cost: 600
 	Tooltip:
-		Name: Rocketeer
+		Name: yr-jumpjet-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 125
 	-TimedConditionBar@ChronoDisable:
 	-ExternalCondition@CHRONODISABLE:
 	-Mobile:
+	-ChronoshiftableWithSpriteEffect:
 	RevealsShroud:
 		Range: 8c0
 		Type: CenterPosition
@@ -686,10 +706,11 @@ jumpjet:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Aircraft:
 		CruiseAltitude: 3072
-		InitialFacing: 20
-		TurnSpeed: 255
+		InitialFacing: 80
+		TurnSpeed: 1020
 		Speed: 140
 		AltitudeVelocity: 83
 		Voice: Move
@@ -722,6 +743,9 @@ jumpjet:
 		VoiceSet: RocketeerVoice
 	ProducibleWithLevel:
 		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
+		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
 	Targetable@ground:
@@ -743,9 +767,9 @@ jumpjet.husk:
 	-RenderVoxels:
 	-WithVoxelBody:
 	Tooltip:
-		Name: Rocketeer
+		Name: yr-jumpjet-husk-tooltip-name
 	Aircraft:
-		TurnSpeed: 10
+		TurnSpeed: 40
 		Speed: 140
 	FallsToEarth:
 	RevealsShroud:
@@ -758,16 +782,19 @@ cleg:
 	Inherits@MC: ^MindControllable
 	Inherits@SMC: ^SuperMindControllable
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Tooltip:
-		Name: Chrono Legionnaire
+		Name: yr-cleg-tooltip-name
 	Buildable:
 		Queue: Infantry
 		BuildAtProductionType: Infantry
 		BuildPaletteOrder: 150
 		Prerequisites: ~gapile, gatech
-		Description: High-tech soldier.\n Strong vs Infantry, Vehicles\n Weak vs Aircraft
+		Description: yr-cleg-buildable-description
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	Valued:
 		Cost: 1500
@@ -780,7 +807,7 @@ cleg:
 	RevealsShroud:
 		Range: 8c0
 	Passenger:
-		PipType: Red
+		CustomPipType: Red
 	-Crushable:
 	-TakeCover:
 	PortableChrono:
@@ -796,6 +823,7 @@ cleg:
 		Weapon: NeutronRifle
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
 	ChronoshiftableWithSpriteEffect:

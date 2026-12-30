@@ -49,7 +49,7 @@ namespace OpenRA.Mods.YR.Traits
 		public readonly int InitialActorCount = -1;
 
 		[Desc("The armament which will trigger the slaves to attack the target. (== \"Name:\" tag of Armament, not @tag!)")]
-		[WeaponReference]
+		// Matches ArmamentInfo.Name on this actor, not a global weapon ID.
 		public readonly string SpawnerArmamentName = "primary";
 
 		[Desc("What happens to the slaves when the master is killed?")]

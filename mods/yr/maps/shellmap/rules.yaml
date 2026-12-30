@@ -1,13 +1,13 @@
 Player:
 	-ConquestVictoryConditions:
 	ModularBot@SHELLMAPAI:
-		Name: Shellmap Player AI
+		Name: yr-shellmap-ai
 		Type: Shellmap
 
 World:
 	-CrateSpawner:
-	-SpawnMPUnits:
-	-MPStartLocations:
+	-SpawnStartingUnits:
+	-MapStartingLocations:
 	MusicPlaylist:
 		BackgroundMusic: intro
 		DisableWorldSounds: true

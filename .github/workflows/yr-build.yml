@@ -49,3 +49,13 @@ jobs:
       - name: Verify incremental SDK build (Windows)
         if: runner.os == 'Windows'
         run: .\make.cmd all
+      - name: Check YR rules, sequences and bundled maps (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          ./utility.sh --check-yaml | awk '!seen[$0]++'
+      - name: Check YR rules, sequences and bundled maps (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          .\utility.cmd yr --check-yaml | Select-Object -Unique
+          exit $LASTEXITCODE

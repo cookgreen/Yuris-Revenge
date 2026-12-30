@@ -150,7 +150,7 @@ BlackHawkCannonE:
 	Inherits: BlackHawkCannon
 	Warhead@1Dam: SpreadDamage
 		Damage: 40
-		
+
 PsychicJab:
 	Inherits: ^MG
 	ReloadDelay: 15
@@ -174,14 +174,14 @@ PsychicJab:
 		DamageTypes: FlameDeath
 	Warhead@2Eff: CreateEffect
 		Explosions: initfire
-		
+
 PsychicJabE:
 	Inherits: PsychicJab
 	ReloadDelay: 10
 	Range: 6c0
 	Warhead@1Dam: SpreadDamage
 		Damage: 30
-		
+
 Virusgun:
 	Inherits: ^MG
 	ReloadDelay: 100
@@ -208,7 +208,7 @@ Virusgun:
 		Actors: viruscloud
 	Warhead@3Eff: CreateEffect
 		Explosions: piff
-		
+
 VirusgunE:
 	Inherits: Virusgun
 	ReloadDelay: 80
@@ -239,7 +239,7 @@ VirusgunE:
 			Rocket: 50
 	Warhead@2Eff: CreateEffect
 		Explosions: piffpiff
-		
+
 AGGattling:
 	Inherits: ^Gatling
 	ReloadDelay: 16
@@ -248,7 +248,7 @@ AGGattling:
 	Warhead@1Dam: SpreadDamage
 		Damage: 25
 		ValidTargets: Ground, Water
-		
+
 AAGattling:
 	Inherits: ^Gatling
 	ReloadDelay: 16
@@ -257,7 +257,7 @@ AAGattling:
 	Warhead@1Dam: SpreadDamage
 		Damage: 25
 		ValidTargets: Air
-		
+
 AGGattling2:
 	Inherits: ^Gatling
 	ReloadDelay: 16
@@ -267,7 +267,7 @@ AGGattling2:
 	Warhead@1Dam: SpreadDamage
 		Damage: 25
 		ValidTargets: Ground, Water
-		
+
 AAGattling2:
 	Inherits: ^Gatling
 	ReloadDelay: 8
@@ -278,7 +278,7 @@ AAGattling2:
 	Warhead@1Dam: SpreadDamage
 		Damage: 30
 		ValidTargets: Air
-		
+
 AGGattling3:
 	Inherits: ^Gatling
 	ReloadDelay: 16
@@ -288,7 +288,7 @@ AGGattling3:
 	Warhead@1Dam: SpreadDamage
 		Damage: 25
 		ValidTargets: Ground, Water
-		
+
 AAGattling3:
 	Inherits: ^Gatling
 	ReloadDelay: 4
@@ -298,7 +298,7 @@ AAGattling3:
 	Warhead@1Dam: SpreadDamage
 		Damage: 40
 		ValidTargets: Air
-		
+
 AGGattlingE:
 	Inherits: ^Gatling
 	ReloadDelay: 16
@@ -307,7 +307,7 @@ AGGattlingE:
 	Warhead@1Dam: SpreadDamage
 		Damage: 25
 		ValidTargets: Ground, Water
-		
+
 AAGattlingE:
 	Inherits: ^Gatling
 	ReloadDelay: 16
@@ -316,7 +316,7 @@ AAGattlingE:
 	Warhead@1Dam: SpreadDamage
 		Damage: 25
 		ValidTargets: Air
-		
+
 AGGattling2E:
 	Inherits: ^Gatling
 	ReloadDelay: 16
@@ -326,7 +326,7 @@ AGGattling2E:
 	Warhead@1Dam: SpreadDamage
 		Damage: 25
 		ValidTargets: Ground, Water
-		
+
 AAGattling2E:
 	Inherits: ^Gatling
 	ReloadDelay: 8
@@ -336,7 +336,7 @@ AAGattling2E:
 	Warhead@1Dam: SpreadDamage
 		Damage: 25
 		ValidTargets: Air
-		
+
 AGGattling3E:
 	Inherits: ^Gatling
 	ReloadDelay: 16
@@ -346,7 +346,7 @@ AGGattling3E:
 	Warhead@1Dam: SpreadDamage
 		Damage: 25
 		ValidTargets: Ground, Water
-		
+
 AAGattling3E:
 	Inherits: ^Gatling
 	ReloadDelay: 4
@@ -356,7 +356,7 @@ AAGattling3E:
 	Warhead@1Dam: SpreadDamage
 		Damage: 25
 		ValidTargets: Air
-		
+
 AAGattCann:
 	Inherits: ^MG
 	ReloadDelay: 100
@@ -407,7 +407,7 @@ AAGattCann2:
 			Rocket: 100
 	Warhead@2Eff: CreateEffect
 		Explosions: piffpiff
-	
+
 AAGattCann3:
 	Inherits: ^MG
 	ReloadDelay: 100
@@ -432,7 +432,7 @@ AAGattCann3:
 			Rocket: 100
 	Warhead@2Eff: CreateEffect
 		Explosions: piffpiff
-		
+
 AAGattCannE:
 	Inherits: ^MG
 	ReloadDelay: 100
@@ -482,7 +482,7 @@ AAGattCann2E:
 			Rocket: 100
 	Warhead@2Eff: CreateEffect
 		Explosions: piffpiff
-	
+
 AAGattCann3E:
 	Inherits: ^MG
 	ReloadDelay: 100
@@ -507,7 +507,7 @@ AAGattCann3E:
 			Rocket: 100
 	Warhead@2Eff: CreateEffect
 		Explosions: piffpiff
-		
+
 AKM:
 	Inherits: ^MG
 	ReloadDelay: 20

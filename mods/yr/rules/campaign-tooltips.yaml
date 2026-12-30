@@ -65,3 +65,9 @@
 ^Crate:
 	Tooltip:
 		ShowOwnerRow: false
+
+spy:
+	-Tooltip:
+	DisguiseTooltip:
+		GenericVisibility: Enemy
+		ShowOwnerRow: false

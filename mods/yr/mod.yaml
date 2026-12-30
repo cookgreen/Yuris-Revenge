@@ -208,6 +208,9 @@ Hotkeys:
 	common|hotkeys/production-common.yaml
 	common|hotkeys/supportpowers.yaml
 	common|hotkeys/viewport.yaml
+	common|hotkeys/chat.yaml
+	common|hotkeys/editor.yaml
+	common|hotkeys/control-groups.yaml
 	yr|hotkeys.yaml
 
 Weapons:
@@ -253,6 +256,8 @@ FluentMessages:
 	common|fluent/hotkeys.ftl
 	common|fluent/rules.ftl
 	yr|fluent/yr.ftl
+	yr|fluent/rules.ftl
+	yr|fluent/interface.ftl
 
 LoadScreen: LogoStripeLoadScreen
 	Image: yr|uibits/loadscreen.png

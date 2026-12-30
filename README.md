@@ -11,12 +11,18 @@ A Red Alert 2 Yuri's Revenge mod for OpenRA Engine
 
 ## OpenRA migration / 引擎迁移
 
-**M02 and M03 · SDK build and C# migration.** This branch targets a single engine release.
-CI compiles the engine and all YR sources, checks the content sources, and loads the
-mod assembly in OpenRA.Utility without requiring any installed game data.
-Gameplay YAML, maps and in-game testing are separate milestones. This is a development build.
+**M04 · OpenRA YAML migration.** The SDK, C# code and rules target one engine release.
+CI builds the mod and runs OpenRA.Utility against the default rules, six tilesets
+and all bundled maps. These checks run without the original game archives.
 
-当前进度为新版 SDK 构建及 C# 接口迁移。游戏规则、地图及实机测试尚待完成，暂不作为可玩版发布。
+M04 已迁移基础规则、武器、资源、动画引用及地图内嵌规则。持续集成会加载规则并检查
+六套地形和所有内置地图。检查不读取原版游戏素材，当前版本仍为开发版。
+
+The next test needs a local game installation. Check sprite filenames and frame
+ranges, construction and muzzle animations, harvesting and docking, garrison
+orders, support powers, and campaign scripts in a live match. Some structures
+currently use their idle sequence during construction. Aircraft no longer
+inherit ground-only chronoshift behavior.
 
 - Engine [release-20250330](https://github.com/OpenRA/OpenRA/tree/b4f3d8ae02b6bd6f4a3a5441e6d0daf7c5073787)
 - Build and packaging scripts adapted from [OpenRAModSDK](https://github.com/OpenRA/OpenRAModSDK/tree/df103939c7e472e715b9fce7cbaf7e35b54dc037)

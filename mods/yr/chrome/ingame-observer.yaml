@@ -37,7 +37,7 @@ Container@OBSERVER_WIDGETS:
 							Width: 28
 							Height: 28
 							Background: sidebar-button-observer
-							TooltipText: Options
+							TooltipText: yr-ingame-observer-menubutton-options-button-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							DisableWorldSounds: true
 							VisualHeight: 0
@@ -116,7 +116,7 @@ Container@OBSERVER_WIDGETS:
 					Height: 28
 					Background: sidebar-button-observer
 					Key: Pause
-					TooltipText: Pause
+					TooltipText: yr-ingame-observer-button-button-pause-tooltiptext
 					TooltipContainer: TOOLTIP_CONTAINER
 					VisualHeight: 0
 					Children:
@@ -132,7 +132,7 @@ Container@OBSERVER_WIDGETS:
 					Height: 28
 					Background: sidebar-button-observer
 					Key: Pause
-					TooltipText: Play
+					TooltipText: yr-ingame-observer-button-button-play-tooltiptext
 					TooltipContainer: TOOLTIP_CONTAINER
 					VisualHeight: 0
 					Children:
@@ -148,10 +148,10 @@ Container@OBSERVER_WIDGETS:
 					Height: 22
 					Background: sidebar-button-observer
 					Key: ReplaySpeedSlow
-					TooltipText: Slow speed
+					TooltipText: yr-ingame-observer-button-button-slow-tooltiptext
 					TooltipContainer: TOOLTIP_CONTAINER
 					VisualHeight: 0
-					Text: 50%
+					Text: yr-ingame-observer-button-button-slow-text
 					Font: TinyBold
 				Button@BUTTON_REGULAR:
 					X: 95
@@ -160,10 +160,10 @@ Container@OBSERVER_WIDGETS:
 					Height: 22
 					Background: sidebar-button-observer
 					Key: ReplaySpeedRegular
-					TooltipText: Regular speed
+					TooltipText: yr-ingame-observer-button-button-regular-tooltiptext
 					TooltipContainer: TOOLTIP_CONTAINER
 					VisualHeight: 0
-					Text: 100%
+					Text: yr-ingame-observer-button-button-regular-text
 					Font: TinyBold
 				Button@BUTTON_FAST:
 					X: 141
@@ -172,10 +172,10 @@ Container@OBSERVER_WIDGETS:
 					Height: 22
 					Background: sidebar-button-observer
 					Key: ReplaySpeedFast
-					TooltipText: Fast speed
+					TooltipText: yr-ingame-observer-button-button-fast-tooltiptext
 					TooltipContainer: TOOLTIP_CONTAINER
 					VisualHeight: 0
-					Text: 200%
+					Text: yr-ingame-observer-button-button-fast-text
 					Font: TinyBold
 				Button@BUTTON_MAXIMUM:
 					X: 187
@@ -184,10 +184,10 @@ Container@OBSERVER_WIDGETS:
 					Height: 22
 					Background: sidebar-button-observer
 					Key: ReplaySpeedMax
-					TooltipText: Maximum speed
+					TooltipText: yr-ingame-observer-button-button-maximum-tooltiptext
 					TooltipContainer: TOOLTIP_CONTAINER
 					VisualHeight: 0
-					Text: MAX
+					Text: yr-ingame-observer-button-button-maximum-text
 					Font: TinyBold
 		Container@INGAME_OBSERVERSTATS_BG:
 			Logic: ObserverStatsLogic
@@ -246,7 +246,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 120
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Player
+									Text: yr-ingame-observer-label-player-header-text
 									Align: Left
 									Shadow: True
 								Label@ARMY_HEADER:
@@ -254,7 +254,7 @@ Container@OBSERVER_WIDGETS:
 									Y: 0
 									Width: 60
 									Height: PARENT_BOTTOM
-									Text: Army
+									Text: yr-ingame-observer-label-army-header-text
 									Align: Right
 									Font: Bold
 									Shadow: True
@@ -283,7 +283,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 120
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Player
+									Text: yr-ingame-observer-label-player-header-text
 									Align: Left
 									Shadow: True
 								Label@CASH_HEADER:
@@ -292,7 +292,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Cash
+									Text: yr-ingame-observer-label-cash-header-text
 									Align: Right
 									Shadow: True
 								Label@POWER_HEADER:
@@ -301,7 +301,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Power
+									Text: yr-ingame-observer-label-power-header-text
 									Align: Center
 									Shadow: True
 								Label@KILLS_HEADER:
@@ -310,7 +310,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 40
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Kills
+									Text: yr-ingame-observer-label-kills-header-text
 									Align: Right
 									Shadow: True
 								Label@DEATHS_HEADER:
@@ -319,7 +319,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 60
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Deaths
+									Text: yr-ingame-observer-label-deaths-header-text
 									Align: Right
 									Shadow: True
 								Label@ASSETS_DESTROYED_HEADER:
@@ -328,7 +328,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Destroyed
+									Text: yr-ingame-observer-label-assets-destroyed-header-text
 									Align: Right
 									Shadow: True
 								Label@ASSETS_LOST_HEADER:
@@ -337,7 +337,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Lost
+									Text: yr-ingame-observer-label-assets-lost-header-text
 									Align: Right
 									Shadow: True
 								Label@EXPERIENCE_HEADER:
@@ -346,7 +346,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 60
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Score
+									Text: yr-ingame-observer-label-experience-header-text
 									Align: Right
 									Shadow: True
 								Label@ACTIONS_MIN_HEADER:
@@ -355,7 +355,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 60
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: APM
+									Text: yr-ingame-observer-label-actions-min-header-text
 									Align: Right
 									Shadow: True
 						Container@ECONOMY_STATS_HEADERS:
@@ -382,14 +382,14 @@ Container@OBSERVER_WIDGETS:
 									Width: 120
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Player
+									Text: yr-ingame-observer-label-player-header-text
 									Shadow: True
 								Label@CASH_HEADER:
 									X: 160
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Cash
+									Text: yr-ingame-observer-label-cash-header-text
 									Align: Right
 									Shadow: True
 								Label@INCOME_HEADER:
@@ -397,7 +397,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Income
+									Text: yr-ingame-observer-label-income-header-text
 									Align: Right
 									Shadow: True
 								Label@ASSETS_HEADER:
@@ -405,7 +405,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Assets
+									Text: yr-ingame-observer-label-assets-header-text
 									Align: Right
 									Shadow: True
 								Label@EARNED_HEADER:
@@ -413,7 +413,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Earned
+									Text: yr-ingame-observer-label-earned-header-text
 									Align: Right
 									Shadow: True
 								Label@SPENT_HEADER:
@@ -421,7 +421,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Spent
+									Text: yr-ingame-observer-label-spent-header-text
 									Align: Right
 									Shadow: True
 								Label@HARVESTERS_HEADER:
@@ -429,7 +429,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Harvesters
+									Text: yr-ingame-observer-label-harvesters-header-text
 									Align: Right
 									Shadow: True
 								Label@DERRICKS_HEADER:
@@ -437,7 +437,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Oil Derricks
+									Text: yr-ingame-observer-label-derricks-header-text
 									Align: Right
 									Shadow: True
 						Container@PRODUCTION_STATS_HEADERS:
@@ -465,7 +465,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 120
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Player
+									Text: yr-ingame-observer-label-player-header-text
 									Align: Left
 									Shadow: True
 								Label@PRODUCTION_HEADER:
@@ -474,7 +474,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 100
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Production
+									Text: yr-ingame-observer-label-production-header-text
 									Shadow: True
 						Container@SUPPORT_POWERS_HEADERS:
 							X: 0
@@ -501,7 +501,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 120
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Player
+									Text: yr-ingame-observer-label-player-header-text
 									Align: Left
 									Shadow: True
 								Label@SUPPORT_POWERS_HEADER:
@@ -510,7 +510,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 100
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Support Powers
+									Text: yr-ingame-observer-label-support-powers-header-text
 									Shadow: True
 						Container@COMBAT_STATS_HEADERS:
 							X: 0
@@ -537,7 +537,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 120
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Player
+									Text: yr-ingame-observer-label-player-header-text
 									Align: Left
 									Shadow: True
 								Label@ASSETS_DESTROYED_HEADER:
@@ -546,7 +546,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 75
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Destroyed
+									Text: yr-ingame-observer-label-assets-destroyed-header-text
 									Align: Right
 									Shadow: True
 								Label@ASSETS_LOST_HEADER:
@@ -555,7 +555,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 75
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Lost
+									Text: yr-ingame-observer-label-assets-lost-header-text
 									Align: Right
 									Shadow: True
 								Label@UNITS_KILLED_HEADER:
@@ -564,7 +564,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 90
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Units Killed
+									Text: yr-ingame-observer-label-units-killed-header-text
 									Align: Right
 									Shadow: True
 								Label@UNITS_DEAD_HEADER:
@@ -573,7 +573,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Units Lost
+									Text: yr-ingame-observer-label-units-dead-header-text
 									Align: Right
 									Shadow: True
 								Label@BUILDINGS_KILLED_HEADER:
@@ -582,7 +582,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 85
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Bldg Killed
+									Text: yr-ingame-observer-label-buildings-killed-header-text
 									Align: Right
 									Shadow: True
 								Label@BUILDINGS_DEAD_HEADER:
@@ -591,7 +591,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 80
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Bldg Lost
+									Text: yr-ingame-observer-label-buildings-dead-header-text
 									Align: Right
 									Shadow: True
 								Label@ARMY_VALUE_HEADER:
@@ -600,7 +600,7 @@ Container@OBSERVER_WIDGETS:
 									Width: 90
 									Height: PARENT_BOTTOM
 									Font: Bold
-									Text: Army Value
+									Text: yr-ingame-observer-label-army-value-header-text
 									Align: Right
 									Shadow: True
 				ScrollPanel@PLAYER_STATS_PANEL:

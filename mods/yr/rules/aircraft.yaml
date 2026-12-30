@@ -9,7 +9,7 @@ viruscloud:
 		Cost: 0
 	Aircraft:
 		CruiseAltitude: 0
-		TurnSpeed: 6
+		TurnSpeed: 24
 		Repulsable: false
 		AltitudeVelocity: 400
 		Speed: 15
@@ -18,10 +18,10 @@ viruscloud:
 	-Targetable@ground:
 	Health:
 		HP: 100
-	SelfHealing:
+	ChangesHealth:
 		Step: -1
 		Delay: 25
-		HealIfBelow: 200
+		StartIfBelow: 200
 	RejectsOrders:
 	RenderSprites:
 		Image: viruscloud
@@ -33,7 +33,7 @@ viruscloud:
 		DeathSequence: die
 		UseDeathTypeSuffix: false
 	Interactable:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: VirusCloudDamage
 		Chance: 75
 	HitShape:
@@ -43,7 +43,7 @@ shad:
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
 	Tooltip:
-		Name: Night Hawk
+		Name: yr-shad-tooltip-name
 	Health:
 		HP: 175
 	Armor:
@@ -52,7 +52,6 @@ shad:
 		Weapon: BlackHawkCannon
 		LocalOffset: 928,0,128
 		MuzzleSequence: muzzle
-		MuzzleSplitFacings: 8
 	WithMuzzleOverlay:
 	Voiced:
 		VoiceSet: NighthawkVoice
@@ -60,9 +59,9 @@ shad:
 		Queue: Vehicle
 		BuildPaletteOrder: 90
 		Prerequisites: ~gaweap
-		Description: Infantry Transport Helicopter\nUndetectable by radar.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+		Description: yr-shad-buildable-description
 	Selectable:
-		Bounds: 119, 58, 0, -20
+		Bounds: 2871, 2799, 0, -965
 	Valued:
 		Cost: 1000
 	RevealsShroud:
@@ -72,7 +71,7 @@ shad:
 	Aircraft:
 		CruiseAltitude: 3072
 		LandableTerrainTypes: Clear, Rough, Road, DirtRoad, Ore, Gems
-		TurnSpeed: 10
+		TurnSpeed: 40
 		Speed: 100
 		AltitudeVelocity: 120
 		CruisingCondition: cruising
@@ -89,8 +88,17 @@ shad:
 	Cargo:
 		Types: Infantry
 		MaxWeight: 5
-		PipCount: 5
 		UnloadVoice: Move
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 5
+		CustomPipSequences:
+			Green: pip-green
+			Yellow: pip-yellow
+			Blue: pip-blue
+			Red: pip-red
 	SpawnActorOnDeath:
 		Actor: shadhusk
 	HitShape:
@@ -98,9 +106,9 @@ shad:
 shadhusk:
 	Inherits: ^HelicopterHusk
 	Tooltip:
-		Name: Night Hawk
+		Name: yr-shadhusk-tooltip-name
 	Aircraft:
-		TurnSpeed: 10
+		TurnSpeed: 40
 		Speed: 100
 	FallsToEarth:
 		Explosion: UnitExplode
@@ -118,17 +126,17 @@ zep:
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Kirov Airship
+		Name: yr-zep-tooltip-name
 	Buildable:
 		Queue: Vehicle
 		BuildPaletteOrder: 90
 		Prerequisites: ~naweap, natech
-		Description: Soviet heavy bomber\n  Strong vs Infantry, Vehicle, Ship and Structure\n Weak vs Aircraft
+		Description: yr-zep-buildable-description
 	Selectable:
-		Bounds: 149, 86, 0, -11
+		Bounds: 3595, 4150, 0, -530
 	Aircraft:
 		CruiseAltitude: 5600
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 25
 		Voice: Move
 		AirborneCondition: airborne
@@ -151,13 +159,14 @@ zep:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AutoTarget:
 	RenderSprites:
 	RenderVoxels:
 	WithVoxelBody:
 	Hovers:
 		BobDistance: -10
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		Chance: 75
 	VoiceAnnouncement:
@@ -171,13 +180,13 @@ zep:
 zephusk:
 	Inherits: ^HelicopterHusk
 	Tooltip:
-		Name: Kirov Airship
+		Name: yr-zephusk-tooltip-name
 	Aircraft:
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 50
 	FallsToEarth:
 		Explosion: KirovExplode
-		Spins: False # TODO: In the original they did spin, but that just looks weird.
+		MaximumSpinSpeed: 0
 	RevealsShroud:
 		Range: 8c0
 		Type: CenterPosition
@@ -191,17 +200,17 @@ orca:
 	Valued:
 		Cost: 1200
 	Tooltip:
-		Name: Harrier
+		Name: yr-orca-tooltip-name
 	Buildable:
 		Queue: Aircraft
 		BuildPaletteOrder: 10
 		Prerequisites: ~aircraft.harrier
-		Description: Fast assault fighter\n  Strong vs Buildings, Vehicles\n  Weak vs Infantry, Aircraft
+		Description: yr-orca-buildable-description
 	Aircraft:
-		TurnSpeed: 3
+		TurnSpeed: 12
 		Speed: 210
 	Selectable:
-		Bounds: 30,24
+		Bounds: 724, 1158
 	Health:
 		HP: 150
 	Armor:
@@ -220,10 +229,14 @@ orca:
 		VoiceSet: HarrierVoice
 	AmmoPool:
 		Ammo: 1
-		PipCount: 1
-		PipType: Ammo
-		PipTypeEmpty: AmmoEmpty
 		AmmoCondition: ammo
+	WithAmmoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 1
+		FullSequence: pip-ammo
+		EmptySequence: pip-ammoempty
 	AutoTarget:
 	RenderSprites:
 		Image: falc
@@ -238,9 +251,9 @@ orca:
 orcahusk:
 	Inherits: ^PlaneHusk
 	Tooltip:
-		Name: Harrier
+		Name: yr-orcahusk-tooltip-name
 	Aircraft:
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 210
 	RenderVoxels:
 		Image: falc
@@ -248,7 +261,7 @@ orcahusk:
 beag:
 	Inherits: orca
 	Tooltip:
-		Name: Black Eagle
+		Name: yr-beag-tooltip-name
 	Buildable:
 		BuildPaletteOrder: 20
 		Prerequisites: ~aircraft.korea
@@ -269,9 +282,9 @@ beag:
 beaghusk:
 	Inherits: ^PlaneHusk
 	Tooltip:
-		Name: Black Eagle
+		Name: yr-beaghusk-tooltip-name
 	Aircraft:
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 140
 	RenderVoxels:
 		Image: beag
@@ -283,10 +296,10 @@ pdplane:
 	-Selectable:
 	RejectsOrders:
 	Tooltip:
-		Name: Cargo Plane
+		Name: yr-pdplane-tooltip-name
 	Aircraft:
 		CruiseAltitude: 5600
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 100
 	Health:
 		HP: 1000
@@ -309,9 +322,9 @@ pdplane:
 pdplanehusk:
 	Inherits: ^PlaneHusk
 	Tooltip:
-		Name: Cargo Plane
+		Name: yr-pdplanehusk-tooltip-name
 	Aircraft:
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 100
 	RenderVoxels:
 		Image: pdplane
@@ -321,7 +334,7 @@ hornet:
 	Valued:
 		Cost: 50
 	Tooltip:
-		Name: Hornet
+		Name: yr-hornet-tooltip-name
 	Health:
 		HP: 75
 	Armor:
@@ -334,8 +347,8 @@ hornet:
 		Weapon: HornetBomb
 		PauseOnCondition: !ammo
 	Aircraft:
-		InitialFacing: 192
-		TurnSpeed: 8
+		InitialFacing: 768
+		TurnSpeed: 32
 		Speed: 180
 		RepulsionSpeed: 40
 		VTOL: false
@@ -364,7 +377,7 @@ asw:
 	Valued:
 		Cost: 50
 	Tooltip:
-		Name: Osprey
+		Name: yr-asw-tooltip-name
 	Health:
 		HP: 75
 	Armor:
@@ -377,8 +390,8 @@ asw:
 		Weapon: ASWBomb
 		PauseOnCondition: !ammo
 	Aircraft:
-		InitialFacing: 192
-		TurnSpeed: 8
+		InitialFacing: 768
+		TurnSpeed: 32
 		Speed: 180
 		RepulsionSpeed: 40
 		VTOL: false
@@ -405,9 +418,9 @@ asw:
 hornethusk:
 	Inherits: ^PlaneHusk
 	Tooltip:
-		Name: Hornet
+		Name: yr-hornethusk-tooltip-name
 	Aircraft:
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 180
 	RenderVoxels:
 		Image: hornet
@@ -418,15 +431,15 @@ bpln:
 	Valued:
 		Cost: 0
 	Tooltip:
-		Name: Soviet MIG
+		Name: yr-bpln-tooltip-name
 	Aircraft:
 		CruiseAltitude: 4096
-		TurnSpeed: 10
+		TurnSpeed: 40
 		Speed: 240
 		CanHover: true
 		CanSlide: True
 	Selectable:
-		Bounds: 30,24
+		Bounds: 724, 1158
 	Health:
 		HP: 100
 	Armor:
@@ -449,16 +462,20 @@ bpln:
 		VoiceSet: MigVoice
 	AmmoPool:
 		Ammo: 1
-		PipCount: 1
-		PipType: Ammo
-		PipTypeEmpty: AmmoEmpty
 		AmmoCondition: ammo
+	WithAmmoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 1
+		FullSequence: pip-ammo
+		EmptySequence: pip-ammoempty
 	AutoTarget:
 	RenderSprites:
 		Image: bpln
 	RenderVoxels:
 		Image: bpln
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: MigDeath
 		EmptyWeapon: MigDeath
 	HitShape:
@@ -471,44 +488,38 @@ bpln:
 bplnhusk:
 	Inherits: ^PlaneHusk
 	Tooltip:
-		Name: Soviet MIG
+		Name: yr-bplnhusk-tooltip-name
 	Aircraft:
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 180
 	RenderVoxels:
 		Image: bpln
-	
+
 schp:
 	Inherits: ^Aircraft
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
 	Tooltip:
-		Name: Soviet Siege Chopper
+		Name: yr-schp-tooltip-name
 	Health:
 		HP: 300
 	Armor:
 		Type: Light
 	Armament@primary:
 		Weapon: BlackHawkCannon
-		RequiresCondition: !rank-elite && !deployed
+		RequiresCondition: !rank-elite
 	Armament@primary-elite:
 		Weapon: BlackHawkCannonE
-		RequiresCondition: rank-elite && !deployed
-	Armament@second:
-		Weapon: 160mm
-		RequiresCondition: !rank-elite && deployed
-	Armament@second-elite:
-		Weapon: 160mmE
-		RequiresCondition: rank-elite && deployed
+		RequiresCondition: rank-elite
 	Voiced:
 		VoiceSet: SiegeChopperVoice
 	Buildable:
 		Queue: Vehicle
 		BuildPaletteOrder: 90
 		Prerequisites: ~naweap
-		Description: Soviet Siege Chopper\n  Strong vs Infantry, Structures\n  Weak vs Vehicles, Aircraft
+		Description: yr-schp-buildable-description
 	Selectable:
-		Bounds: 119, 58, 0, -20
+		Bounds: 2871, 2799, 0, -965
 	Valued:
 		Cost: 1000
 	RevealsShroud:
@@ -517,7 +528,7 @@ schp:
 	Aircraft:
 		CruiseAltitude: 3072
 		LandableTerrainTypes: Clear, Rough, Road, DirtRoad, Ore, Gems
-		TurnSpeed: 6
+		TurnSpeed: 24
 		Speed: 180
 		AltitudeVelocity: 120
 		CruisingCondition: cruising
@@ -537,16 +548,16 @@ schp:
 	Transforms:
 		Voice: Move
 		IntoActor: schd
-		Facing: 96
+		Facing: 384
 		DeployCursor: deploy
 		NoTransformNotification: BuildingCannotPlaceAudio
-	
+
 schd:
 	Inherits: ^Vehicle
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
 	Tooltip:
-		Name: Soviet Siege Chopper
+		Name: yr-schd-tooltip-name
 	Health:
 		HP: 300
 	Armor:
@@ -562,36 +573,32 @@ schd:
 	Voiced:
 		VoiceSet: SiegeChopperVoice
 	Selectable:
-		Bounds: 119, 58, 0, -20
+		Bounds: 2871, 2799, 0, -965
 	Valued:
 		Cost: 1000
 	RevealsShroud:
 		Range: 7c0
 		Type: CenterPosition
 	Turreted:
-		TurnSpeed: 10
+		TurnSpeed: 40
 	AttackTurreted:
 		Voice: Attack
 	WithVoxelBody:
 	WithVoxelTurret:
 	RenderSprites:
-		TickRate: 1
-	Hovers@CRUISING:
-		RequiresCondition: cruising
-		BobDistance: -45
 	HitShape:
 	Transforms:
 		Voice: Move
 		IntoActor: schp
-		Facing: 96
+		Facing: 384
 		DeployCursor: undeploy
 
 schphusk:
 	Inherits: ^HelicopterHusk
 	Tooltip:
-		Name: Soviet Siege Chopper
+		Name: yr-schphusk-tooltip-name
 	Aircraft:
-		TurnSpeed: 10
+		TurnSpeed: 40
 		Speed: 100
 	FallsToEarth:
 		Explosion: UnitExplode
@@ -608,10 +615,10 @@ spyp:
 	Valued:
 		Cost: 1
 	Tooltip:
-		Name: Soviet Spy Plane
+		Name: yr-spyp-tooltip-name
 	Aircraft:
 		CruiseAltitude: 5600
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 225
 	Health:
 		HP: 400
@@ -628,13 +635,13 @@ spyp:
 		Weapon: SpyCameraWeapon
 	-Selectable:
 	RejectsOrders:
-		
+
 v3rocket:
 	Inherits: ^ShootableMissileVoxel
 	Valued:
 		Cost: 10
 	Tooltip:
-		Name: V3 Rocket
+		Name: yr-v3rocket-tooltip-name
 	Health:
 		HP: 90
 	Armor:
@@ -643,18 +650,19 @@ v3rocket:
 		LaunchAngle: 128
 		Speed: 170
 	Selectable:
-		Bounds: 30, 24, -10, -11
+		Bounds: 724, 1158, -241, -530
 	LeavesTrails:
 		Image: smokey2
 		MovingInterval: 2
 		Type: CenterPosition
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Voiced:
 		VoiceSet: HindVoice
 	Selectable:
 	MissileSpawnerSlave:
-	Explodes:
+	FireWarheadsOnDeath:
 		Type: Footprint
 		Weapon: V3WH
 	RejectsOrders:
@@ -664,7 +672,7 @@ dmisl:
 	Valued:
 		Cost: 1
 	Tooltip:
-		Name: Cruise Missile
+		Name: yr-dmisl-tooltip-name
 	Health:
 		HP: 90
 	Armor:
@@ -673,16 +681,17 @@ dmisl:
 		LaunchAngle: 128
 		Speed: 170
 	Selectable:
-		Bounds: 30, 24, -10, -11
+		Bounds: 724, 1158, -241, -530
 	Contrail:
 		Offset: -598,0,0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Voiced:
 		VoiceSet: HindVoice
 	Selectable:
 	MissileSpawnerSlave:
-	Explodes:
+	FireWarheadsOnDeath:
 		Type: Footprint
 		Weapon: V3WH
 	RenderVoxels:
@@ -693,7 +702,7 @@ cmisl:
 	Valued:
 		Cost: 1
 	Tooltip:
-		Name: Cruise Missile
+		Name: yr-cmisl-tooltip-name
 	Health:
 		HP: 90
 	Armor:
@@ -702,16 +711,17 @@ cmisl:
 		LaunchAngle: 128
 		Speed: 170
 	Selectable:
-		Bounds: 30, 24, -10, -11
+		Bounds: 724, 1158, -241, -530
 	Contrail:
 		Offset: -598,0,0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Voiced:
 		VoiceSet: HindVoice
 	Selectable:
 	MissileSpawnerSlave:
-	Explodes:
+	FireWarheadsOnDeath:
 		Type: Footprint
 		Weapon: V3WH
 	RenderVoxels:

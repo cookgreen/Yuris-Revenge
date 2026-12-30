@@ -1,100 +1,118 @@
 bus:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: School Bus
+		Name: yr-bus-tooltip-name
 	Cargo:
 		Types: Infantry
 		MaxWeight: 20
-		PipCount: 5
 		UnloadVoice: Move
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 5
+		CustomPipSequences:
+			Green: pip-green
+			Yellow: pip-yellow
+			Blue: pip-blue
+			Red: pip-red
 
 limo:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Presidential Limousine
+		Name: yr-limo-tooltip-name
 	Cargo:
 		Types: Infantry
 		MaxWeight: 20
-		PipCount: 5
 		UnloadVoice: Move
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 5
+		CustomPipSequences:
+			Green: pip-green
+			Yellow: pip-yellow
+			Blue: pip-blue
+			Red: pip-red
 
 pick:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Pickup Truck
+		Name: yr-pick-tooltip-name
 
 car:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Automobile
+		Name: yr-car-tooltip-name
 
 wini:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Recreational Vehicle
+		Name: yr-wini-tooltip-name
 	RenderVoxels:
 		NormalsPalette: ts-normals
 
 propa:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Propaganda Truck
+		Name: yr-propa-tooltip-name
 
 cop:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Police Car
+		Name: yr-cop-tooltip-name
 
 euroc:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: European Car
+		Name: yr-euroc-tooltip-name
 	RenderVoxels:
 		NormalsPalette: ts-normals
 
 cona:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Excavator
+		Name: yr-cona-tooltip-name
 	RenderVoxels:
 		NormalsPalette: ts-normals
 
 trucka:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Truck
+		Name: yr-trucka-tooltip-name
 
 truckb:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Truck
+		Name: yr-truckb-tooltip-name
 
 suvb:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Black SUV
+		Name: yr-suvb-tooltip-name
 
 suvw:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: White SUV
+		Name: yr-suvw-tooltip-name
 
 stang:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Mustang
-		GenericName: Sports Car
+		Name: yr-stang-tooltip-name
+		GenericName: yr-stang-tooltip-genericname
 	RenderVoxels:
 		NormalsPalette: ts-normals
 
 ptruck:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Pickup Truck
+		Name: yr-ptruck-tooltip-name
 
 taxi:
 	Inherits: ^CivVehicle
 	Tooltip:
-		Name: Taxi
+		Name: yr-taxi-tooltip-name
 	RenderVoxels:
 		NormalsPalette: ts-normals

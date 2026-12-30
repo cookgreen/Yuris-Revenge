@@ -1,7 +1,7 @@
 mpspawn:
 	Interactable:
 	EditorOnlyTooltip:
-		Name: (Multiplayer Spawnpoint)
+		Name: yr-mpspawn-editoronlytooltip-name
 	Immobile:
 		OccupiesSpace: false
 	BodyOrientation:
@@ -17,7 +17,7 @@ mpspawn:
 waypoint:
 	Interactable:
 	EditorOnlyTooltip:
-		Name: (Waypoint for scripted behavior)
+		Name: yr-waypoint-editoronlytooltip-name
 	Immobile:
 		OccupiesSpace: false
 	BodyOrientation:
@@ -31,7 +31,7 @@ waypoint:
 crate:
 	Inherits: ^Crate
 	Crate:
-		Lifetime: 240
+		Duration: 6000
 	GiveCashCrateAction@500:
 		Amount: 500
 		SelectionShares: 10
@@ -49,17 +49,17 @@ crate:
 		Sequence: reveal-map
 	LevelUpCrateAction:
 		SelectionShares: 25
-	GiveMcvCrateAction@soviets:
+	GiveBaseBuilderCrateAction@soviets:
 		SelectionShares: 0
 		NoBaseSelectionShares: 150
 		ValidFactions: cuba, libya, iraq, russia
 		Units: smcv
-	GiveMcvCrateAction@allied:
+	GiveBaseBuilderCrateAction@allied:
 		SelectionShares: 0
 		NoBaseSelectionShares: 150
 		ValidFactions: america, germany, england, france, korea
 		Units: amcv
-	GiveMcvCrateAction@yuris:
+	GiveBaseBuilderCrateAction@yuris:
 		SelectionShares: 0
 		NoBaseSelectionShares: 150
 		ValidFactions: yuri
@@ -67,12 +67,12 @@ crate:
 
 pcv.colorpicker:
 	Inherits: pcv
+	-HiddenUnderFog:
 	AlwaysVisible:
 	Mobile:
-		InitialFacing: 160
+		InitialFacing: 640
 	RenderSprites:
 		Image: pcv
-		StandSequences: idle
 		Palette: colorpicker
 	RenderVoxels:
 		Image: pcv
@@ -123,7 +123,7 @@ CAMERA:
 	RenderSpritesEditorOnly:
 		Image: camera
 	EditorOnlyTooltip:
-		Name: (reveals area to owner)
+		Name: yr-camera-editoronlytooltip-name
 	MapEditorData:
 		Categories: System
 
@@ -132,7 +132,6 @@ FLAMEGUY:
 	Inherits@2: ^SpriteActor
 	Mobile:
 		Speed: 71
-		SharesCell: true
 		Locomotor: flameguy
 	HiddenUnderFog:
 	RenderSprites:
@@ -141,9 +140,9 @@ FLAMEGUY:
 		IdleSequences: run
 	Health:
 		HP: 160
-	SelfHealing:
+	ChangesHealth:
 		Step: -10
-		HealIfBelow: 101
+		StartIfBelow: 101
 	ScaredyCat:
 		PanicSequencePrefix:
 	WithDeathAnimation:

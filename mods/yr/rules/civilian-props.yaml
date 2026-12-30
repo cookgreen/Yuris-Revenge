@@ -1,7 +1,7 @@
 camisc01:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Barrels
+		Name: yr-camisc01-tooltip-name
 	Health:
 		HP: 5
 	Armor:
@@ -10,13 +10,13 @@ camisc01:
 		DamagedSounds: bmetdama.wav, bmetdamb.wav, bmetdamc.wav
 	MapEditorData:
 		Categories: Decoration
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: LargeBarrelExplode
 
 camisc02:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Barrel
+		Name: yr-camisc02-tooltip-name
 	Health:
 		HP: 5
 	Armor:
@@ -25,13 +25,13 @@ camisc02:
 		DamagedSounds: bmetdama.wav, bmetdamb.wav, bmetdamc.wav
 	MapEditorData:
 		Categories: Decoration
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: SmallBarrelExplode
 
 camisc03:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Dumpster
+		Name: yr-camisc03-tooltip-name
 	Health:
 		HP: 100
 	Armor:
@@ -45,7 +45,7 @@ camisc03:
 camisc04:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Mailbox
+		Name: yr-camisc04-tooltip-name
 	Health:
 		HP: 10
 	Armor:
@@ -59,7 +59,7 @@ camisc04:
 camisc05:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Pipes
+		Name: yr-camisc05-tooltip-name
 	Health:
 		HP: 10
 	Armor:
@@ -77,12 +77,12 @@ camisc06:
 		Footprint: xx
 		Dimensions: 2, 1
 	Tooltip:
-		Name: V3 Ammunition
+		Name: yr-camisc06-tooltip-name
 	Health:
 		HP: 10
 	Armor:
 		Type: Concrete
-	Explodes:
+	FireWarheadsOnDeath:
 		Type: Footprint
 		Weapon: V3AmmunitionExplode
 	SoundOnDamageTransition:
@@ -93,7 +93,7 @@ camisc06:
 camsc11:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Tires
+		Name: yr-camsc11-tooltip-name
 	Health:
 		HP: 10
 	Armor:
@@ -104,7 +104,7 @@ camsc11:
 camsc12:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Practice Target
+		Name: yr-camsc12-tooltip-name
 	Health:
 		HP: 10
 	Armor:
@@ -119,7 +119,7 @@ camsc13:
 		Footprint: x x
 		Dimensions: 1, 2
 	Tooltip:
-		Name: Derelict Tank
+		Name: yr-camsc13-tooltip-name
 	Health:
 		HP: 800
 	Armor:
@@ -130,7 +130,7 @@ camsc13:
 ammocrat:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Ammo Crates
+		Name: yr-ammocrat-tooltip-name
 	Health:
 		HP: 1
 	RenderSprites:
@@ -141,7 +141,7 @@ ammocrat:
 camsc01:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Hot Dog Stand
+		Name: yr-camsc01-tooltip-name
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -152,7 +152,7 @@ camsc01:
 camsc02:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Beach Umbrellas
+		Name: yr-camsc02-tooltip-name
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -163,7 +163,7 @@ camsc02:
 camsc03:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Beach Umbrellas
+		Name: yr-camsc03-tooltip-name
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -174,7 +174,7 @@ camsc03:
 camsc04:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Beach Towels
+		Name: yr-camsc04-tooltip-name
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -185,7 +185,7 @@ camsc04:
 camsc05:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Beach Towels
+		Name: yr-camsc05-tooltip-name
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -196,7 +196,7 @@ camsc05:
 camsc06:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Camp Fire
+		Name: yr-camsc06-tooltip-name
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -210,7 +210,7 @@ caeuro05:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Statue
+		Name: yr-caeuro05-tooltip-name
 	Armor:
 		Type: concrete
 	RevealsShroud:
@@ -226,7 +226,7 @@ caeuro05:
 capark01:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Park Bench
+		Name: yr-capark01-tooltip-name
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -238,7 +238,7 @@ capark02:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^2x1Shape
 	Tooltip:
-		Name: Swing Set
+		Name: yr-capark02-tooltip-name
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -253,7 +253,7 @@ capark03:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Merry Go Round
+		Name: yr-capark03-tooltip-name
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -267,7 +267,7 @@ capark03:
 castrt01:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Traffic Light
+		Name: yr-castrt01-tooltip-name
 	Armor:
 		Type: steel
 	RevealsShroud:
@@ -280,7 +280,7 @@ castrt01:
 castrt02:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Traffic Light
+		Name: yr-castrt02-tooltip-name
 	Armor:
 		Type: steel
 	RevealsShroud:
@@ -293,7 +293,7 @@ castrt02:
 castrt03:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Traffic Light
+		Name: yr-castrt03-tooltip-name
 	Armor:
 		Type: steel
 	RevealsShroud:
@@ -306,7 +306,7 @@ castrt03:
 castrt04:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Traffic Light
+		Name: yr-castrt04-tooltip-name
 	Armor:
 		Type: steel
 	RevealsShroud:
@@ -319,7 +319,7 @@ castrt04:
 castrt05:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Bus Stop
+		Name: yr-castrt05-tooltip-name
 	Armor:
 		Type: steel
 	RevealsShroud:
@@ -333,7 +333,7 @@ camov01:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^1x4Shape
 	Tooltip:
-		Name: Drive In Movie Screen
+		Name: yr-camov01-tooltip-name
 	Armor:
 		Type: steel
 	RevealsShroud:
@@ -349,7 +349,7 @@ camov02:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Drive In Movie Concession Stand
+		Name: yr-camov02-tooltip-name
 	Armor:
 		Type: steel
 	RevealsShroud:
@@ -364,17 +364,17 @@ camov02:
 pole01:
 	Inherits: ^TelephonePole
 	Tooltip:
-		Name: Utility Pole
+		Name: yr-pole01-tooltip-name
 
 pole02:
 	Inherits: ^TelephonePole
 	Tooltip:
-		Name: Utility Pole
+		Name: yr-pole02-tooltip-name
 
 hdstn01:
 	Inherits: ^Tree
 	Tooltip:
-		Name: AlringtonStones
+		Name: yr-hdstn01-tooltip-name
 	MapEditorData:
 		Categories: Decoration
 
@@ -441,7 +441,7 @@ sign06:
 spkr01:
 	Inherits: ^Tree
 	Tooltip:
-		Name: Drive-In Speaker
+		Name: yr-spkr01-tooltip-name
 	MapEditorData:
 		Categories: Decoration
 
@@ -493,7 +493,7 @@ carus07:
 cakrmw:
 	Inherits: ^Wall
 	Tooltip:
-		Name: Kremlin Walls
+		Name: yr-cakrmw-tooltip-name
 	Armor:
 		Type: Concrete
 
@@ -513,7 +513,7 @@ gagate_a:
 	-WithSpriteBody:
 	WithGateSpriteBody:
 	Tooltip:
-		Name: Guard Border Crossing
+		Name: yr-gagate-a-tooltip-name
 	Building:
 		Dimensions: 3,1
 		Footprint: xxx

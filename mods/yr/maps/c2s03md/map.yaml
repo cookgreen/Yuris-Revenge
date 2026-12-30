@@ -7249,7 +7249,7 @@ Actors:
 		Owner: Neutral
 Rules:
 	World:
-		GlobalLightingPaletteEffect:
+		TintPostProcessEffect:
 			Red: 0.6
 			Green: 0.6
 			Blue: 0.9

@@ -2,16 +2,16 @@ caoild:
 	Inherits: ^TechBuilding
 	Inherits@shape: ^2x2Shape
 	Selectable:
-		Bounds: 96, 104, -2, -26
+		Bounds: 2316, 5019, -48, -1254
 	Building:
 		Footprint: xx xx
 		Dimensions: 2, 2
-	EngineerRepairable:
+	InstantlyRepairable:
 	CashTrickler:
 		Interval: 100
 		Amount: 20
 	Tooltip:
-		Name: Tech Oil Derrick
+		Name: yr-caoild-tooltip-name
 	Health:
 		HP: 1000
 	RevealsShroud:
@@ -25,7 +25,7 @@ caoild:
 		Offset: 1000,0,0
 	GivesCashOnCapture:
 		Amount: 1000
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: DerrickExplode
 	SpawnActorOnDeath:
 		Actor: caoild.rubble
@@ -44,7 +44,7 @@ caairp:
 	Inherits: ^TechBuilding
 	Inherits@shape: ^3x2Shape
 	Tooltip:
-		Name: Tech Airport
+		Name: yr-caairp-tooltip-name
 	Armor:
 		Type: concrete
 	Health:
@@ -64,8 +64,8 @@ caairp:
 		OrderName: AlliedParatroopers
 		Icon: paradrop
 		ChargeInterval: 9000
-		Description: Allied Paratroopers
-		LongDesc: A Cargo Plane drops six GIs\nanywhere on the map.
+		Name: yr-caairp-paratrooperspower-allies-name
+		Description: yr-caairp-paratrooperspower-allies-description
 		DropItems: e1,e1,e1,e1,e1,e1
 		QuantizedFacings: 8
 		UnitType: pdplane
@@ -76,8 +76,8 @@ caairp:
 		OrderName: SovietParatroopers
 		Icon: paradrop
 		ChargeInterval: 9000
-		Description: Soviet Paratroopers
-		LongDesc: A Cargo Plane drops nine conscripts\nanywhere on the map.
+		Name: yr-caairp-paratrooperspower-soviets-name
+		Description: yr-caairp-paratrooperspower-soviets-description
 		DropItems: e2,e2,e2,e2,e2,e2,e2,e2,e2
 		QuantizedFacings: 8
 		UnitType: pdplane
@@ -107,7 +107,7 @@ cahosp:
 		Footprint: xxxx xxxx xxxx xxxx xxxx xxxx
 		Dimensions: 6, 4
 	Tooltip:
-		Name: Civilian Hospital
+		Name: yr-cahosp-tooltip-name
 	Health:
 		HP: 800
 	RevealsShroud:
@@ -136,7 +136,7 @@ cahosp.rubble:
 cathosp:
 	Inherits: cahosp
 	EditorOnlyTooltip:
-		Name: Tech Hospital
+		Name: yr-cathosp-editoronlytooltip-name
 	RenderSprites:
 		Image: cahosp
 
@@ -144,9 +144,9 @@ caoutp:
 	Inherits: ^TechBuilding
 	Inherits@shape: ^4x3Shape
 	Selectable:
-		Bounds: 178, 180, 0, -38
+		Bounds: 4295, 8688, 0, -1834
 	Tooltip:
-		Name: Tech Outpost
+		Name: yr-caoutp-tooltip-name
 	Armor:
 		Type: Concrete
 	Health:
@@ -186,8 +186,8 @@ caoutp:
 		Type: patriot
 	AutoTarget:
 	Turreted:
-		TurnSpeed: 10
-		InitialFacing: 224
+		TurnSpeed: 40
+		InitialFacing: 896
 		Offset: 700,-1000,1500
 	AttackTurreted:
 		Voice:
@@ -206,46 +206,46 @@ caoutp.rubble:
 	RenderSprites:
 		Image: caoutp
 
-		
+
 camach:
 	Inherits: ^TechBuilding
 	Inherits@shape: ^3x2Shape
 	Selectable:
-		Bounds: 96, 104, -2, -26
+		Bounds: 2316, 5019, -48, -1254
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
-	EngineerRepairable:
+	InstantlyRepairable:
 	Tooltip:
-		Name: Tech Machine Shop
+		Name: yr-camach-tooltip-name
 	Health:
 		HP: 1000
 	RevealsShroud:
 		Range: 4c0
 	Armor:
 		Type: Steel
-	GrantConditionOnCapture:
-		GrantCaptureCondition: machshop
+	ProvidesPrerequisite@MACHINE_SHOP:
+		Prerequisite: machshop
 	CaptureNotification:
 		Notification: MachineShopCaptured
 		LoseNotification: TechBuildingLost
 	WithIdleOverlay@flag:
 		Sequence: flag
 		Offset: 1000,0,0
-		
+
 capowr:
 	Inherits: ^TechBuilding
 	Inherits@shape: ^2x2Shape
 	Selectable:
-		Bounds: 96, 104, -2, -26
+		Bounds: 2316, 5019, -48, -1254
 	Building:
 		Footprint: xx xx
 		Dimensions: 2, 2
-	EngineerRepairable:
+	InstantlyRepairable:
 	Tooltip:
-		Name: Tech Power Plant
+		Name: yr-capowr-tooltip-name
 	TooltipDescription:
-		Description: Provides 200 power.
+		Description: yr-capowr-tooltipdescription-description
 	Health:
 		HP: 750
 	RevealsShroud:
@@ -265,9 +265,9 @@ caslab:
 		Footprint: xxx xxx xxx
 		Dimensions: 3, 3
 	Tooltip:
-		Name: Tech Secret Lab
+		Name: yr-caslab-tooltip-name
 	TooltipDescription:
-		Description: Allow construction of a new 3rd tier vehicle.
+		Description: yr-caslab-tooltipdescription-description
 	Health:
 		HP: 1250
 	Armor:

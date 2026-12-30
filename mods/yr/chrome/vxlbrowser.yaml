@@ -15,7 +15,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Center
-			Text: Voxel Browser
+			Text: yr-vxlbrowser-label-assetbrowser-title-text
 		ScrollPanel@ASSET_LIST:
 			X: 20
 			Y: 60
@@ -41,7 +41,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: TinyBold
 			Align: Center
-			Text: Filter by name
+			Text: yr-vxlbrowser-label-filename-desc-text
 		TextField@FILENAME_INPUT:
 			X: 20
 			Y: 395
@@ -54,7 +54,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: Palette:
+			Text: yr-vxlbrowser-label-palette-desc-text
 		DropDownButton@PALETTE_SELECTOR:
 			X: 335
 			Y: 60
@@ -68,7 +68,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: Player Palette:
+			Text: yr-vxlbrowser-label-player-palette-desc-text
 		DropDownButton@PLAYER_PALETTE_SELECTOR:
 			X: 335
 			Y: 94
@@ -82,7 +82,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: Normals Palette:
+			Text: yr-vxlbrowser-label-normals-palette-desc-text
 		DropDownButton@NORMALS_PALETTE_SELECTOR:
 			X: 335
 			Y: 128
@@ -96,7 +96,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: Shadow Palette:
+			Text: yr-vxlbrowser-label-shadow-palette-desc-text
 		DropDownButton@SHADOW_PALETTE_SELECTOR:
 			X: 335
 			Y: 162
@@ -110,7 +110,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: Scale:
+			Text: yr-vxlbrowser-label-scale-desc-text
 		TextField@SCALE_TEXT:
 			X: 335
 			Y: 196
@@ -124,7 +124,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: Light Pitch:
+			Text: yr-vxlbrowser-label-lightpitch-desc-text
 		TextField@LIGHTPITCH_TEXT:
 			X: 335
 			Y: 230
@@ -138,7 +138,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: Light Yaw:
+			Text: yr-vxlbrowser-label-lightyaw-desc-text
 		TextField@LIGHTYAW_TEXT:
 			X: 335
 			Y: 264
@@ -152,7 +152,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: Light Ambient Color:
+			Text: yr-vxlbrowser-label-lightambientcolor-desc-text
 		DropDownButton@LIGHT_AMBIENT_COLOR:
 			X: 335
 			Y: 298
@@ -171,7 +171,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: 0.6, 0.6, 0.6
+			Text: yr-vxlbrowser-label-lightambientcolor-value-text
 		Label@LIGHTDIFFUSECOLOR_DESC:
 			X: 190
 			Y: 332
@@ -179,7 +179,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: Light Diffuse Color:
+			Text: yr-vxlbrowser-label-lightdiffusecolor-desc-text
 		DropDownButton@LIGHT_DIFFUSE_COLOR:
 			X: 335
 			Y: 332
@@ -198,7 +198,7 @@ Background@VXLBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: 0.4, 0.4, 0.4
+			Text: yr-vxlbrowser-label-lightdiffusecolor-value-text
 		Background@SPRITE_BG:
 			X: PARENT_RIGHT - WIDTH - 20
 			Y: 60
@@ -220,4 +220,4 @@ Background@VXLBROWSER_PANEL:
 			Width: 160
 			Height: 25
 			Font: Bold
-			Text: Close
+			Text: yr-vxlbrowser-button-close-button-text

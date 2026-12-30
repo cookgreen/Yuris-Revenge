@@ -40,19 +40,22 @@ HoverAlliedVoice:
 	DefaultVariant: .wav
 	Voices:
 		Select: vhoasea, vhoaseb, vhoasec, vhoased, vhoasee
-		Move: vhoamoa, vhoamob, vhoamoc, vhoamod, vhoamoe  
+		Move: vhoamoa, vhoamob, vhoamoc, vhoamod, vhoamoe
+		Attack: vhoamoa, vhoamob, vhoamoc, vhoamod, vhoamoe
         
 HoverSovietVoice:
 	DefaultVariant: .wav
 	Voices:
 		Select: vhossea, vhosseb, vhossec, vhossed, vhossee
-		Move: vhosmoa, vhosmob, vhosmod, vhosmoe  
+		Move: vhosmoa, vhosmob, vhosmod, vhosmoe
+		Attack: vhosmoa, vhosmob, vhosmod, vhosmoe
         
 HoverYuriVoice:
 	DefaultVariant: .wav
 	Voices:
 		Select: vhoysea, vhoyseb, vhoysec, vhoysed, vhoysee
-		Move: vhoymoa, vhoymob, vhoymoc, vhoymod, vhoymoe   
+		Move: vhoymoa, vhoymob, vhoymoc, vhoymod, vhoymoe
+		Attack: vhoymoa, vhoymob, vhoymoc, vhoymod, vhoymoe
         
 MCVVoice:
 	DefaultVariant: .wav
@@ -76,18 +79,21 @@ AlliedMCVVoice:
 	Voices:
 		Select: vmcasea, vmcaseb, vmcasec, vmcased, vmcasee
 		Move: vmcamoa, vmcamob, vmcamoc, vmcamod, vmcamoe
+		Attack: vmcamoa, vmcamob, vmcamoc, vmcamod, vmcamoe
         
 SovietMCVVoice:
 	DefaultVariant: .wav
 	Voices:
 		Select: vmcssea, vmcsseb, vmcssec, vmcssed, vmcssee
 		Move: vmcsmoa, vmcsmob, vmcsmoc, vmcsmod, vmcsmoe
+		Attack: vmcsmoa, vmcsmob, vmcsmoc, vmcsmod, vmcsmoe
         
 YuriMCVVoice:
 	DefaultVariant: .wav
 	Voices:
 		Select: vmcysea, vmcyseb, vmcysec, vmcysed, vmcysee
 		Move: vmcymoa, vmcymob, vmcymoc, vmcymod, vmcymoe
+		Attack: vmcymoa, vmcymob, vmcymoc, vmcymod, vmcymoe
 
 AlliedVehicleVoice:
 	DefaultVariant: .wav
@@ -160,6 +166,7 @@ BattleFortressVoice:
 	Voices:
 		Select: vbatsea,vbatseb,vbatsec,vbatsed,vbatsee,vbatsef
 		Move: vbatmoa,vbatmob,vbatmoc,vbatmod,vbatmoe
+		Action: vbatmoa,vbatmob,vbatmoc,vbatmod,vbatmoe
 		Attack: vbatatb,vbatatc,vbatatd,vbatate
         
 SovietVehicleVoice:
@@ -754,6 +761,7 @@ DiskVoice:
 		Build: vflomoe
 		Select: vflosea ,vfloseb ,vflosec ,vflosed ;,vflosee
 		Move: vflomob ,vflomoc ,vflomod
+		Action: vflomob ,vflomoc ,vflomod
 		Attack: vfloata ,vfloatb ,vfloatc ,vfloatd ,vfloate
 		Steal: vflosta ,vflostb ,vflostd ,vfloste ,vflostf
 		Die: vflodiea

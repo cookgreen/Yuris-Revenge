@@ -1,6 +1,6 @@
 Player:
 	ModularBot@testai:
-		Name: Test AI
+		Name: yr-player-modularbot-testai-name
 		Type: test
 	GrantConditionOnBotOwner@test:
 		Condition: enable-test-ai
@@ -93,9 +93,9 @@ Player:
 		VehiclesFactoryTypes: gaweap, naweap, yaweap
 		ProductionTypes: gapile, nahand, gaweap, naweap, gaairc, amradr, yabrck, yaweap
 		MinimumExcessPower: 60
-        	MaximumExcessPower: 160
-        	ExcessPowerIncrement: 40
-        	ExcessPowerIncreaseThreshold: 3
+			MaximumExcessPower: 160
+			ExcessPowerIncrement: 40
+			ExcessPowerIncreaseThreshold: 3
 		BuildingLimits:
 			garefn: 4
 			narefn: 4
@@ -159,11 +159,14 @@ Player:
 			gaweat: 1
 			yappet: 1
 			yagntc: 1
+		DefenseTypes: gapill, nasam, gtgcan, atesla, naflak, tesla, nalasr, yaggun, yapsyt
 	SquadManagerBotModule@test:
 		RequiresCondition: enable-test-ai
 		SquadSize: 5
 		ExcludeFromSquadsTypes: cmin, harv, smin, amcv, smcv, pcv
 		ConstructionYardTypes: gacnst, nacnst, yacnst
+		AirUnitsTypes: jumpjet, lunr, disk, shad, zep, orca, beag, schp
+		ProtectionTypes: slav, gacnst, gapowr, gapile, garefn, gaairc, amradr, gaweap, gayard, gadept, gatech, gapill, nasam, gtgcan, gaorep, garobo, gaspysat, gagap, gaweat, gacsph, atesla, nacnst, napowr, nahand, narefn, naradr, naweap, nayard, nadept, nanrct, natech, nairon, namisl, naflak, tesla, nalasr, nabnkr, naindp, yapowr, yabrck, yarefn, yaweap, yayard, yagrnd, yatech, natbnk, yaggun, yapsyt, yagntc, yappet, naclon, napsis, amcv, cmin, smcv, harv, pcv
 	UnitBuilderBotModule@test:
 		RequiresCondition: enable-test-ai
 		UnitsToBuild:
