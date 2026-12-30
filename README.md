@@ -11,12 +11,14 @@ A Red Alert 2 Yuri's Revenge mod for OpenRA Engine
 
 ## OpenRA migration / 引擎迁移
 
-**M04 · OpenRA YAML migration.** The SDK, C# code and rules target one engine release.
-CI builds the mod and runs OpenRA.Utility against the default rules, six tilesets
-and all bundled maps. These checks run without the original game archives.
+**M05 · Startup and skirmish checks.** This development build targets one OpenRA release.
+CI checks the M04 rules, six tilesets and bundled maps, opens an offline Arena lobby
+on loopback and validates player color selection, starting units and early build
+requirements for ten factions. On Linux it also opens and dismisses the installer
+with an empty support directory under Xvfb.
 
-M04 已迁移基础规则、武器、资源、动画引用及地图内嵌规则。持续集成会加载规则并检查
-六套地形和所有内置地图。检查不读取原版游戏素材，当前版本仍为开发版。
+M05 已加入首次启动和遭遇战大厅测试。自动检查覆盖十个国家、四档开局配置、
+基地车展开目标、基础生产条件和采矿卸货接口。测试尚未进入有原版素材的实际对局。
 
 The next test needs a local game installation. Check sprite filenames and frame
 ranges, construction and muzzle animations, harvesting and docking, garrison
@@ -38,7 +40,10 @@ inherit ground-only chronoshift behavior.
 | Build engine and mod | `make.cmd all` | `make` |
 | Load the YR assembly | `utility.cmd yr --display-content-path` | `./utility.sh --display-content-path` |
 | Full game rules lint (M04) | `make.cmd test` | `make test` |
-| Launch after migration | `launch-game.cmd` | `./launch-game.sh` |
+| Check lobby and build paths | `utility.cmd yr --yr-check-startup` | `./utility.sh --yr-check-startup` |
+| Also verify installed packages and cursors | `utility.cmd yr --yr-check-startup --content` | `./utility.sh --yr-check-startup --content` |
+| Check installed sprites | `utility.cmd yr --check-missing-sprites` | `./utility.sh --check-missing-sprites` |
+| Launch | `launch-game.cmd` | `./launch-game.sh` |
 
 To verify installer package and source mappings after building the engine, run
 `dotnet run --project tests/Installer -c Release` from the repository root.
@@ -53,7 +58,20 @@ remain available for porting. They still depend on the later translation migrati
 Developer builds use maps/yr/yr-dev-20250330 under the support directory.
 Old user maps are left untouched. Copy a map for compatibility testing before converting it.
 
-## Install the content / 安装资源  
+## Install the content / 安装资源
+
+Use `--display-content-path` to locate the content directory. The required archives
+from your own installation belong in the following subdirectories. Optional movie
+and music archives are excluded from the startup check.
+
+运行上表的 `--display-content-path` 查看资源路径。请将本地安装中的必需文件放到对应目录，
+解压后保留 MIX 文件本身。运行 `--yr-check-startup --content` 可逐项列出无法读取的文件。
+
+| Directory under Content | Required files |
+| --- | --- |
+| `ra2/` | `ra2.mix`, `language.mix` |
+| `yr/` | `ra2md.mix`, `langmd.mix` |
+
 https://github.com/cookgreen/Yuris-Revenge/wiki/安装资源 (Simplified Chinese)  
 https://github.com/cookgreen/Yuris-Revenge/wiki/Install-the-content (English)   
 

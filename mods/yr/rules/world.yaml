@@ -208,6 +208,15 @@
 
 World:
 	Inherits: ^BaseWorld
+	ColorPickerManager:
+		PreviewActor: pcv.colorpicker
+		PresetColors: E33232, 3158DC, F0CF24, 29B85C, EF8326, 8539D2, 30C9CD, DB55A5
+	OrderEffects:
+		TerrainFlashImage: moveflsh
+		TerrainFlashSequence: idle
+		TerrainFlashPalette: moveflash
+		ActorFlashType: Tint
+	ScriptTriggers:
 	ChatCommands:
 	DevCommands:
 	DebugVisualizationCommands:
