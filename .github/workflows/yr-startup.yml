@@ -22,5 +22,12 @@ jobs:
           key: yr-rules-${{ hashFiles('mod.config', 'OpenRA.Mods.YR/**', 'Makefile', 'fetch-engine.sh', 'global.json', '*.sln') }}
       - if: steps.engine.outputs.cache-hit != 'true'
         run: make all
+      - uses: actions/cache/save@v4
+        if: steps.engine.outputs.cache-hit != 'true'
+        with:
+          path: engine
+          key: ${{ steps.engine.outputs.cache-primary-key }}
+      - name: Load chrome and create a skirmish lobby
+        run: ./utility.sh --yr-check-startup
       - name: Open the content prompt and quit
         run: xvfb-run -a -s "-screen 0 1280x900x24" bash tests/first-launch.sh
