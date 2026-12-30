@@ -119,6 +119,12 @@ namespace OpenRA.Mods.YR.UtilityCommands
 			if (!ok)
 				return false;
 
+			// Deploying any of the three MCVs opens this sample from audio.bag.
+			using (var sound = data.ModFiles.Open("uplace.wav"))
+			using (var reader = new BinaryReader(sound))
+				if (new string(reader.ReadChars(4)) != "RIFF" || sound.Length < 44)
+					throw new InvalidDataException("Invalid deployment sound stream.");
+
 			var provider = new CursorProvider(data);
 			if (!provider.HasCursorSequence("default"))
 				throw new InvalidDataException("No default cursor.");
