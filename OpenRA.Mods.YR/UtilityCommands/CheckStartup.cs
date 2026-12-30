@@ -5,10 +5,11 @@ using System.Linq;
 using System.Net;
 using System.Threading;
 using OpenRA.Graphics;
+using OpenRA.Mods.Common.FileSystem;
+using OpenRA.Mods.Common.Server;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Network;
 using OpenRA.Primitives;
-using OpenRA.Mods.Common.Server;
 using OpenRA.Server;
 using OpenRA.Traits;
 using OpenRA.Widgets;
@@ -19,12 +20,19 @@ namespace OpenRA.Mods.YR.UtilityCommands
 	public sealed class CheckStartup : IUtilityCommand
 	{
 		string IUtilityCommand.Name => "--yr-check-startup";
-		bool IUtilityCommand.ValidateArguments(string[] args) => args.Length == 1;
+		bool IUtilityCommand.ValidateArguments(string[] args) =>
+			args.Length == 1 || (args.Length == 2 && args[1] == "--content");
 
-		[Desc("Check YR chrome, skirmish lobby and starting build paths without loading artwork.")]
+		[Desc("[--content]", "Check YR lobby and build paths. Add --content to verify installed packages and load cursors.")]
 		void IUtilityCommand.Run(Utility utility, string[] args)
 		{
 			var data = Game.ModData = utility.ModData;
+			if (args.Length == 2 && !CheckContent(data))
+			{
+				Environment.ExitCode = 1;
+				return;
+			}
+
 			ChromeMetrics.Initialize(data);
 			ChromeProvider.Initialize(data);
 			Console.WriteLine($"Loaded {ChromeProvider.Collections.Count} chrome collections.");
@@ -32,7 +40,7 @@ namespace OpenRA.Mods.YR.UtilityCommands
 			data.MapCache.LoadPreviewImages = false;
 			data.MapCache.LoadMaps();
 			foreach (var m in data.MapCache.Where(m => m.Class == MapClassification.System && m.Status != MapStatus.Available))
-				Console.WriteLine($"Unavailable: {m.PackageName} ({m.Title})");
+				throw new InvalidDataException($"Unavailable: {m.PackageName} ({m.Title})");
 
 			var maps = data.MapCache.Where(m => m.Status == MapStatus.Available &&
 				m.Class == MapClassification.System).ToArray();
@@ -85,6 +93,40 @@ namespace OpenRA.Mods.YR.UtilityCommands
 			}
 		}
 
+		static bool CheckContent(ModData data)
+		{
+			var loader = (ContentInstallerFileSystemLoader)data.FileSystemLoader;
+			var ok = true;
+			foreach (var name in loader.ContentPackages.Keys.Where(k => !k.StartsWith('~')))
+			{
+				try
+				{
+					using var package = data.ModFiles.OpenPackage(name);
+					if (package == null)
+						throw new InvalidDataException("Unsupported package format.");
+				}
+				catch (Exception ex)
+				{
+					var parts = name.Split('|', 2);
+					var root = loader.SystemPackages.FirstOrDefault(kv => kv.Value == parts[0]).Key;
+					var path = parts.Length == 2 && root != null && root.StartsWith("~^SupportDir|", StringComparison.Ordinal)
+						? Path.Combine(Platform.ResolvePath(root[1..]), parts[1]) : name;
+					Console.Error.WriteLine($"Cannot load {path} ({ex.Message})");
+					ok = false;
+				}
+			}
+
+			if (!ok)
+				return false;
+
+			var provider = new CursorProvider(data);
+			if (!provider.HasCursorSequence("default"))
+				throw new InvalidDataException("No default cursor.");
+
+			Console.WriteLine($"Loaded {provider.Cursors.Count} cursor sequences.");
+			return true;
+		}
+
 		static void CheckStarts(Ruleset rules)
 		{
 			var world = rules.Actors[SystemActors.World];
@@ -94,12 +136,13 @@ namespace OpenRA.Mods.YR.UtilityCommands
 			{
 				{ "Allies", new[] { "amcv", "gacnst", "gapowr", "gapile", "garefn", "gaweap", "e1", "mtnk" } },
 				{ "Soviets", new[] { "smcv", "nacnst", "napowr", "nahand", "narefn", "naweap", "e2", "htnk" } },
-				{ "Yuris", new[] { "pcv", "yacnst", "yapowr", "yabrck", "yarefn", "yaweap", "init", "ltnk" } }
+				{ "Yuris", new[] { "pcv", "yacnst", "yapowr", "yabrck", "yarefn", "slav", "yaweap", "init", "ltnk" } }
 			};
 
-			if (!paths.Keys.All(side => factions.Any(f => f.Side == side)))
-				throw new InvalidDataException("Missing a playable side.");
+			if (factions.Length != 10 || !paths.Keys.All(side => factions.Any(f => f.Side == side)))
+				throw new InvalidDataException("Expected ten playable factions across all three sides.");
 
+			var queues = rules.Actors[SystemActors.Player].TraitInfos<ProductionQueueInfo>().Select(q => q.Type).ToHashSet();
 			foreach (var faction in factions)
 			{
 				var path = paths[faction.Side];
@@ -113,7 +156,6 @@ namespace OpenRA.Mods.YR.UtilityCommands
 				if (rules.Actors[path[0]].TraitInfo<TransformsInfo>().IntoActor != path[1])
 					throw new InvalidDataException($"{path[0]} cannot deploy into {path[1]}.");
 
-				var queues = rules.Actors[SystemActors.Player].TraitInfos<ProductionQueueInfo>().Select(q => q.Type).ToHashSet();
 				var available = new HashSet<string>();
 				var producers = new HashSet<string>();
 				foreach (var id in path.Skip(1))
@@ -139,6 +181,14 @@ namespace OpenRA.Mods.YR.UtilityCommands
 					foreach (var producer in actor.TraitInfos<ProductionInfo>())
 						producers.UnionWith(producer.Produces);
 				}
+
+				// Yuri trains workers manually. The other refineries supply a free miner.
+				var refinery = rules.Actors[path[4]];
+				var miner = faction.Side == "Yuris" ? "slav" : refinery.TraitInfo<FreeActorInfo>().Actor;
+				var worker = rules.Actors[miner];
+				if (!worker.HasTraitInfo<DockClientManagerInfo>() || !worker.HasTraitInfo<StoresResourcesInfo>() ||
+					!worker.TraitInfo<HarvesterInfo>().Type.Overlaps(refinery.TraitInfo<DockHostInfo>().Type))
+					throw new InvalidDataException($"{miner} cannot unload at {path[4]}.");
 
 				Console.WriteLine($"{faction.InternalName}: four starts, {string.Join(" -> ", path)}");
 			}

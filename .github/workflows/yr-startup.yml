@@ -31,3 +31,18 @@ jobs:
         run: ./utility.sh --yr-check-startup
       - name: Open the content prompt and quit
         run: xvfb-run -a -s "-screen 0 1280x900x24" bash tests/first-launch.sh
+      - name: Check missing archive diagnostics
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/yr-content.log"
+          if ./utility.sh --yr-check-startup --content >"$log" 2>&1; then
+            echo "Unexpected success without game archives"
+            exit 1
+          fi
+          cat "$log"
+          for file in ra2/ra2.mix ra2/language.mix yr/ra2md.mix yr/langmd.mix; do
+            grep -Fq "Content/$file" "$log"
+          done
+      - name: Validate updated rules
+        shell: bash
+        run: ./utility.sh --check-yaml | awk '!seen[$0]++'

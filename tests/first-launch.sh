@@ -17,6 +17,7 @@ done
 grep -qx 'Loading mod: yr' "$log"
 grep -qx 'Loading mod: yr-content' "$log"
 sleep 3
+kill -0 "$pid"
 # The content prompt binds Escape to Quit when required files are missing.
 python3 - <<'PY'
 import ctypes as c
