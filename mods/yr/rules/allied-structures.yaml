@@ -6,12 +6,12 @@ gacnst:
 		Queue: Building
 		BuildPaletteOrder: 1000
 		Prerequisites: ~disabled
-		Description: Builds base structures.
+		Description: yr-gacnst-buildable-description
 	Building:
 		Footprint: xxxx xxxx xxxx xxxx
 		Dimensions: 4,4
 	Selectable:
-		Bounds: 220, 155, 0, -20
+		Bounds: 5309, 7481, 0, -965
 	Health:
 		HP: 1000
 	Armor:
@@ -23,12 +23,12 @@ gacnst:
 	Production:
 		Produces: Building,Support
 	Tooltip:
-		Name: Construction Yard
+		Name: yr-gacnst-tooltip-name
 	BaseBuilding:
 	Transforms:
 		IntoActor: amcv
 		Offset: 1,1
-		Facing: 96
+		Facing: 384
 		DeployCursor: undeploy
 		RequiresCondition: factundeploy && !build-incomplete
 	TransformsIntoMobile:
@@ -89,13 +89,13 @@ gapowr:
 		Queue: Building
 		BuildPaletteOrder: 10
 		Prerequisites: ~structures.allies
-		Description: Provides power for other structures.
+		Description: yr-gapowr-buildable-description
 	Selectable:
-		Bounds: 96, 98, -2, -24
+		Bounds: 2316, 4730, -48, -1158
 	Valued:
 		Cost: 800
 	Tooltip:
-		Name: Power Plant
+		Name: yr-gapowr-tooltip-name
 	ProvidesPrerequisite:
 		Prerequisite: power
 	Building:
@@ -132,13 +132,13 @@ gapile:
 		Queue: Building
 		BuildPaletteOrder: 20
 		Prerequisites: power, ~structures.allies
-		Description: Trains infantry.
+		Description: yr-gapile-buildable-description
 	Selectable:
-		Bounds: 134, 132, 0, -28
+		Bounds: 3233, 6371, 0, -1351
 	Valued:
 		Cost: 500
 	Tooltip:
-		Name: Barracks
+		Name: yr-gapile-tooltip-name
 	ProvidesPrerequisite:
 		Prerequisite: barracks
 	ProvidesPrerequisite@england:
@@ -155,7 +155,7 @@ gapile:
 	RevealsShroud:
 		Range: 5c0
 	RallyPoint:
-		Offset: 2,3
+		Path: 2,3
 		Palette: mouse
 		IsPlayerPalette: false
 	Exit@0_n1:
@@ -179,8 +179,7 @@ gapile:
 	WithTextDecoration@primary:
 		RequiresSelection: true
 		Text: PRIMARY
-		ReferencePoint: Top
-		ZOffset: 256
+		Position: Top
 		RequiresCondition: primary
 	ProductionBar:
 		ProductionType: Infantry.Allies
@@ -204,13 +203,13 @@ garefn:
 		Queue: Building
 		BuildPaletteOrder: 30
 		Prerequisites: power, ~structures.allies
-		Description: Processes ore into credits.
+		Description: yr-garefn-buildable-description
 	Selectable:
-		Bounds: 176, 150, 0, -20
+		Bounds: 4247, 7240, 0, -965
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Ore Refinery
+		Name: yr-garefn-tooltip-name
 	ProvidesPrerequisite:
 		Prerequisite: refinery
 	ProvidesPrerequisite@default:
@@ -223,25 +222,21 @@ garefn:
 		Type: Wood
 	RevealsShroud:
 		Range: 6c0
-	TiberianSunRefinery:
-		DockOffset: 3,1
+	Refinery:
 		ShowTicks: True
-		TickLifetime: 30
-		TickVelocity: 1
 		TickRate: 10
-		DockAngle: 160
 		UseStorage: false
 	CustomSellValue:
 		Value: 300
 	InfiltrateForCash:
 		Types: SpyInfiltrate
 		Percentage: 50
-		Notification: CreditsStolen
+		InfiltratedNotification: CreditsStolen
 		Minimum: 500
 	FreeActor:
 		Actor: cmin
 		SpawnOffset: 3, 1
-		Facing: 160
+		Facing: 640
 	WithDockedOverlay:
 	WithIdleOverlay@bib:
 		Sequence: idle-bib
@@ -253,6 +248,10 @@ garefn:
 		Amount: -50
 	Targetable:
 		TargetTypes: Ground, C4, DetonateAttack, Structure, SpyInfiltrate
+	DockHost:
+		Type: Unload
+		DockAngle: 640
+		DockOffset: 1086,1086,0
 
 gaairc:
 	Inherits: ^Building
@@ -262,11 +261,11 @@ gaairc:
 		Queue: Building
 		BuildPaletteOrder: 60
 		Prerequisites: garefn, ~structures.allies, ~!structures.america
-		Description: Provides radar\nSupports 4 aircraft.
+		Description: yr-gaairc-buildable-description
 	Valued:
 		Cost: 1000
 	Tooltip:
-		Name: Airforce Command Headquarters
+		Name: yr-gaairc-tooltip-name
 	ProvidesPrerequisite:
 		Prerequisite: radar
 	ProvidesPrerequisite@allies:
@@ -282,7 +281,7 @@ gaairc:
 		Footprint: xxx xxx
 		Dimensions: 3,2
 	Selectable:
-		Bounds: 142, 150, -3, -42
+		Bounds: 3426, 7240, -72, -2027
 	Health:
 		HP: 600
 	Armor:
@@ -317,16 +316,16 @@ gaairc:
 	Reservable:
 	Exit@1:
 		SpawnOffset: -370,370,0
-		Facing: 224
+		Facing: 896
 	Exit@2:
 		SpawnOffset: 370,-370,0
-		Facing: 224
+		Facing: 896
 	Exit@3:
 		SpawnOffset: 1000,370,0
-		Facing: 224
+		Facing: 896
 	Exit@4:
 		SpawnOffset: 350,1000,0
-		Facing: 224
+		Facing: 896
 	Production:
 		Produces: Aircraft
 	ProductionQueue:
@@ -338,8 +337,7 @@ gaairc:
 	WithTextDecoration@primary:
 		RequiresSelection: true
 		Text: PRIMARY
-		ReferencePoint: Top
-		ZOffset: 256
+		Position: Top
 		RequiresCondition: primary
 	InfiltrateForExploration:
 		Types: SpyInfiltrate
@@ -348,7 +346,7 @@ amradr:
 	Inherits: gaairc
 	Inherits@SMC: ^SuperMindControllable
 	Tooltip:
-		Name: American Airforce Command Headquarters
+		Name: yr-amradr-tooltip-name
 	Buildable:
 		Prerequisites: garefn, ~structures.america
 	WithSpriteBody:
@@ -360,8 +358,8 @@ amradr:
 		OrderName: AmericanParatroopers
 		Icon: airborne
 		ChargeInterval: 9000
-		Description: American Paratroopers
-		LongDesc: A Cargo Plane drops eight GIs\nanywhere on the map.
+		Name: yr-amradr-paratrooperspower-paratroopers-name
+		Description: yr-amradr-paratrooperspower-paratroopers-description
 		DropItems: e1,e1,e1,e1,e1,e1,e1,e1
 		QuantizedFacings: 8
 		UnitType: pdplane
@@ -376,13 +374,13 @@ gaweap:
 		Queue: Building
 		BuildPaletteOrder: 40
 		Prerequisites: garefn, gapile, ~structures.allies
-		Description: Produces vehicles.
+		Description: yr-gaweap-buildable-description
 	Selectable:
-		Bounds: 212, 158, -7, -28
+		Bounds: 5116, 7626, -168, -1351
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: War Factory
+		Name: yr-gaweap-tooltip-name
 	ProvidesPrerequisite@germany:
 		Prerequisite: vehicles.germany
 		Factions: germany
@@ -400,7 +398,7 @@ gaweap:
 	RevealsShroud:
 		Range: 4c0
 	RallyPoint:
-		Offset: 5,1
+		Path: 5,1
 		Palette: mouse
 		IsPlayerPalette: false
 	Exit@1:
@@ -415,8 +413,7 @@ gaweap:
 	WithTextDecoration@primary:
 		RequiresSelection: true
 		Text: PRIMARY
-		ReferencePoint: Top
-		ZOffset: 256
+		Position: Top
 		RequiresCondition: primary
 	ProductionBar:
 		ProductionType: Vehicle.Allies
@@ -460,14 +457,14 @@ gayard:
 	Valued:
 		Cost: 1000
 	Tooltip:
-		Name: Naval Yard
+		Name: yr-gayard-tooltip-name
 	Buildable:
 		Queue: Building
 		BuildPaletteOrder: 50
 		Prerequisites: power, refinery, ~structures.allies
-		Description: Produces and repairs ships,\nsubmarines, transports, and other naval units.
+		Description: yr-gayard-buildable-description
 	Selectable:
-		Bounds: 158, 192, 0, -40
+		Bounds: 3813, 9267, 0, -1930
 	Targetable:
 		TargetTypes: Ground, Water, C4
 	ProvidesPrerequisite@default:
@@ -529,7 +526,7 @@ gayard:
 		ExitCell: 4,-2
 	Exit@4_5:
 		SpawnOffset: 0,-113,0
-		Facing: 160
+		Facing: 640
 		ExitCell: 4,5
 	# X 5 column
 	Exit@5_n2:
@@ -546,7 +543,7 @@ gayard:
 		ExitCell: 5,3
 	Exit@5_4:
 		SpawnOffset: 0,-113,0
-		Facing: 96
+		Facing: 384
 		ExitCell: 5,4
 	Exit@5_5:
 		ExitCell: 5,5
@@ -559,11 +556,10 @@ gayard:
 	WithTextDecoration@primary:
 		RequiresSelection: true
 		Text: PRIMARY
-		ReferencePoint: Top
-		ZOffset: 256
+		Position: Top
 		RequiresCondition: primary
 	RallyPoint:
-		Offset: 5,1
+		Path: 5,1
 		Palette: mouse
 		IsPlayerPalette: false
 	RepairsUnitsConditional:
@@ -595,13 +591,13 @@ gadept:
 		Queue: Building
 		BuildPaletteOrder: 70
 		Prerequisites: gaweap, ~structures.allies
-		Description: Repairs vehicles and removes Terror Drones (for a price).
+		Description: yr-gadept-buildable-description
 	Selectable:
-		Bounds: 144, 88, -12, -16
+		Bounds: 3475, 4247, -289, -772
 	Valued:
 		Cost: 800
 	Tooltip:
-		Name: Service Depot
+		Name: yr-gadept-tooltip-name
 	ProvidesPrerequisite@default:
 	Building:
 		Footprint: x== x== x==
@@ -640,13 +636,13 @@ gatech:
 		Queue: Building
 		BuildPaletteOrder: 80
 		Prerequisites: radar, gaweap, ~structures.allies
-		Description: Allows deployment of advanced units.
+		Description: yr-gatech-buildable-description
 	Selectable:
-		Bounds: 122, 216, 0, -81
+		Bounds: 2944, 10425, 0, -3909
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Battle Lab
+		Name: yr-gatech-tooltip-name
 	ProvidesPrerequisite@default:
 	Building:
 		Footprint: xx xx xx
@@ -668,10 +664,11 @@ gatech:
 	Targetable:
 		TargetTypes: Ground, C4, DetonateAttack, Structure, SpyInfiltrate
 	GrantExternalConditionPowerEx@FORCESHIELD:
+		Sequence: idle
 		Icon: forceshield
 		ChargeInterval: 7500
-		Description: Force Shield
-		LongDesc: Makes a force shield for the structures to protect them\nfor 20 seconds.
+		Name: yr-gatech-grantexternalconditionpowerex-forceshield-name
+		Description: yr-gatech-grantexternalconditionpowerex-forceshield-description
 		Duration: 500
 		OnFireSound: sforceon.wav
 		DisplayRadarPing: True
@@ -682,6 +679,9 @@ gatech:
 		BlockedCursor: forceshield-blocked
 		LowPower: true
 		LowPowerDuration: 625
+	GrantConditionOnPowerState@LOWPOWER:
+		Condition: lowpower
+		ValidPowerStates: Low, Critical
 
 gawall:
 	Inherits: ^Wall
@@ -689,9 +689,9 @@ gawall:
 		Queue: Support
 		BuildPaletteOrder: 10
 		Prerequisites: barracks, ~structures.allies
-		Description: Light wall.\nCrushable by vehicles.
+		Description: yr-gawall-buildable-description
 	Tooltip:
-		Name: Allied Wall
+		Name: yr-gawall-tooltip-name
 
 gapill:
 	Inherits: ^SupportBuilding
@@ -701,11 +701,11 @@ gapill:
 		Queue: Support
 		BuildPaletteOrder: 20
 		Prerequisites: barracks, ~structures.allies
-		Description: Automated anti-infantry defense.
+		Description: yr-gapill-buildable-description
 	Valued:
 		Cost: 500
 	Tooltip:
-		Name: Pill Box
+		Name: yr-gapill-tooltip-name
 	Building:
 		Footprint: x
 		Dimensions: 1, 1
@@ -716,16 +716,15 @@ gapill:
 	RevealsShroud:
 		Range: 7c0
 	Selectable:
-		Bounds: 50, 30, 0, -4
+		Bounds: 1206, 1448, 0, -193
 	Armament:
 		Weapon: vulcan2
 		LocalOffset: 416,0,416
 		MuzzleSequence: muzzle
-		MuzzleSplitFacings: 8
 	AttackTurreted:
 		Voice: Attack
 	Turreted:
-		TurnSpeed: 255
+		TurnSpeed: 1020
 	BodyOrientation:
 		QuantizedFacings: 8
 	WithRangeCircle:
@@ -744,11 +743,11 @@ nasam:
 		Queue: Support
 		BuildPaletteOrder: 30
 		Prerequisites: barracks, ~structures.allies
-		Description: Automated anti-aircraft defense.
+		Description: yr-nasam-buildable-description
 	Valued:
 		Cost: 1000
 	Tooltip:
-		Name: Patriot Missile System
+		Name: yr-nasam-tooltip-name
 	Building:
 		Footprint: x
 		Dimensions: 1, 1
@@ -759,11 +758,10 @@ nasam:
 	RevealsShroud:
 		Range: 7c0
 	Selectable:
-		Bounds: 46, 62, 0, -20
+		Bounds: 1110, 2992, 0, -965
 	Turreted:
-		TurnSpeed: 10
-		InitialFacing: 224
-		PreviewFacing: 224
+		TurnSpeed: 40
+		InitialFacing: 896
 		Offset: 550,0,0
 	AttackTurreted:
 		Voice: Attack
@@ -797,11 +795,11 @@ gtgcan:
 		Queue: Support
 		BuildPaletteOrder: 50
 		Prerequisites: radar, ~structures.france
-		Description: Automated, long ranged anti-ground defense.
+		Description: yr-gtgcan-buildable-description
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Grand Cannon
+		Name: yr-gtgcan-tooltip-name
 	Building:
 		Footprint: xx xx
 		Dimensions: 2, 2
@@ -812,11 +810,10 @@ gtgcan:
 	RevealsShroud:
 		Range: 10c0
 	Selectable:
-		Bounds: 46, 62, 0, -20
+		Bounds: 1110, 2992, 0, -965
 	Turreted:
-		TurnSpeed: 10
-		InitialFacing: 224
-		PreviewFacing: 224
+		TurnSpeed: 40
+		InitialFacing: 896
 		Offset: 400,0,0
 	AttackTurreted:
 		Voice: Attack
@@ -853,13 +850,13 @@ gaorep:
 		BuildPaletteOrder: 100
 		Prerequisites: garefn, gatech, ~structures.allies
 		BuildLimit: 1
-		Description: Refines all forms of income by 25%.
+		Description: yr-gaorep-buildable-description
 	Selectable:
-		Bounds: 134, 102, -10, -21
+		Bounds: 3233, 4923, -241, -1013
 	Valued:
 		Cost: 2500
 	Tooltip:
-		Name: Allied Ore Purifier
+		Name: yr-gaorep-tooltip-name
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
@@ -884,13 +881,13 @@ garobo:
 		Queue: Building
 		BuildPaletteOrder: 110
 		Prerequisites: gaweap, ~structures.allies
-		Description: Produce robot tank which will not be effected by mind control
+		Description: yr-garobo-buildable-description
 	Selectable:
-		Bounds: 96, 98, -2, -24
+		Bounds: 2316, 4730, -48, -1158
 	Valued:
 		Cost: 600
 	Tooltip:
-		Name: Allied Robot Control Center
+		Name: yr-garobo-tooltip-name
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -916,13 +913,13 @@ gaspysat:
 		Queue: Support
 		BuildPaletteOrder: 70
 		Prerequisites: gatech, ~structures.allies
-		Description: Reveals the entire battlefield.
+		Description: yr-gaspysat-buildable-description
 	Selectable:
-		Bounds: 96, 98, -4, -30
+		Bounds: 2316, 4730, -96, -1448
 	Valued:
 		Cost: 1500
 	Tooltip:
-		Name: Spy Satellite Uplink
+		Name: yr-gaspysat-tooltip-name
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -950,14 +947,14 @@ gagap:
 	Valued:
 		Cost: 1000
 	Tooltip:
-		Name: Gap Generator
+		Name: yr-gagap-tooltip-name
 	Buildable:
 		Queue: Support
 		BuildPaletteOrder: 60
 		Prerequisites: gatech, ~structures.allies
-		Description: Obscures the enemy's view with shroud.\nRequires power to operate.
+		Description: yr-gagap-buildable-description
 	Selectable:
-		Bounds: 50, 114, -16, -38
+		Bounds: 1206, 5502, -386, -1834
 	Building:
 		Footprint: _ x
 		Dimensions: 1,2
@@ -987,13 +984,13 @@ gaweat:
 		BuildPaletteOrder: 90
 		Prerequisites: gatech, ~structures.allies, ~techlevel.unrestricted
 		BuildLimit: 1
-		Description: Play God with deadly weather!
+		Description: yr-gaweat-buildable-description
 	Selectable:
-		Bounds: 116, 106, -2, -26
+		Bounds: 2799, 5116, -48, -1254
 	Valued:
 		Cost: 5000
 	Tooltip:
-		Name: Weather Controller
+		Name: yr-gaweat-tooltip-name
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
@@ -1012,11 +1009,11 @@ gaweat:
 		OrderName: Lightningstorm
 		ChargeInterval: 15000
 		Icon: lightningstorm
-		Description: Weather Storm
-		LongDesc: Control the weather to destroy enemy forces.
+		Name: yr-gaweat-particlesupportpower-lightningstorm-name
+		Description: yr-gaweat-particlesupportpower-lightningstorm-description
 		EndChargeSound: swealo2a.wav swealo2b.wav swealo2c.wav
 		LaunchSound: sweaintr.wav
-		DisplayTimerStances: Ally, Neutral, Enemy
+		DisplayTimerRelationships: Ally, Neutral, Enemy
 		DisplayBeacon: True
 		DisplayRadarPing: True
 		RangeTotal: 7
@@ -1051,14 +1048,14 @@ gacsph:
 		Queue: Support
 		BuildPaletteOrder: 80
 		Prerequisites: gatech, ~structures.allies, ~techlevel.unrestricted
-		Description: Allows teleporting units in a 3x3 array.
+		Description: yr-gacsph-buildable-description
 		BuildLimit: 1
 	Selectable:
-		Bounds: 176, 110, -5, -14
+		Bounds: 4247, 5309, -120, -675
 	Valued:
 		Cost: 2500
 	Tooltip:
-		Name: Chronosphere
+		Name: yr-gacsph-tooltip-name
 	Building:
 		Footprint: xxx xxx xxx xxx
 		Dimensions: 4,3
@@ -1081,21 +1078,22 @@ gacsph:
 		OrderName: Chronoshift
 		Icon: chrono
 		ChargeInterval: 7500
-		Description: Chronosphere
+		Name: yr-gacsph-chronoshiftpower-chronoshift-name
 		EndChargeSpeechNotification: ChronosphereReady
-		LongDesc: Teleports a group of units across\nthe map.
+		Description: yr-gacsph-chronoshiftpower-chronoshift-description
 		# Those sounds don't work: OpenRA/OpenRA#10540
 		# They also want to be played successive
 		#SelectTargetSound: schrlo1.wav, schrlo2a.wav schrlo2b.wav, schrlo2c.wav, schrlo3.wav
 		EndChargeSound: schropen.wav
-		DisplayTimerStances: Ally, Neutral, Enemy
+		DisplayTimerRelationships: Ally, Neutral, Enemy
 		DisplayRadarPing: True
 		KillCargo: False
 		SelectionCursor: chronosphere
 		TargetCursor: chronosphere
 		TargetOverlayPalette: effect75alpha
 		PauseOnCondition: lowpower
-		Range: 3
+		Dimensions: 3,3
+		Footprint: xxx xxx xxx
 
 atesla:
 	Inherits: ^SupportBuilding
@@ -1105,16 +1103,16 @@ atesla:
 		Queue: Support
 		BuildPaletteOrder: 40
 		Prerequisites: power, radar, ~structures.allies
-		Description: Advanced base defense.\nRequires power to operate.\n  Strong vs Infantry, Vehicles\n  Weak vs Aircraft
+		Description: yr-atesla-buildable-description
 	Valued:
 		Cost: 1500
 	Tooltip:
-		Name: Prism Tower
+		Name: yr-atesla-tooltip-name
 	Building:
 		Footprint: x
 		Dimensions: 1, 1
 	Selectable:
-		Bounds: 44, 102, 0, -40
+		Bounds: 1061, 4923, 0, -1930
 	Health:
 		HP: 600
 	Armor:
@@ -1151,28 +1149,28 @@ power:
 	AlwaysVisible:
 	Interactable:
 	Tooltip:
-		Name: Power Plant
+		Name: yr-power-tooltip-name
 
 refinery:
 	AlwaysVisible:
 	Interactable:
 	Tooltip:
-		Name: Ore Refinery
+		Name: yr-refinery-tooltip-name
 
 barracks:
 	AlwaysVisible:
 	Interactable:
 	Tooltip:
-		Name: Infantry Production
+		Name: yr-barracks-tooltip-name
 
 radar:
 	AlwaysVisible:
 	Interactable:
 	Tooltip:
-		Name: Radar
+		Name: yr-radar-tooltip-name
 
 repairpad:
 	AlwaysVisible:
 	Interactable:
 	Tooltip:
-		Name: Service Depot
+		Name: yr-repairpad-tooltip-name

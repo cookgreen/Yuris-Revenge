@@ -6,19 +6,19 @@ sapc:
 		Queue: Ship
 		BuildPaletteOrder: 10
 		Prerequisites: ~nayard
-		Description: General-purpose naval transport.\nCan carry infantry and vehicles.\n  Unarmed
+		Description: yr-sapc-buildable-description
 	Valued:
 		Cost: 900
 	Tooltip:
-		Name: Amphibious Transport
+		Name: yr-sapc-tooltip-name
 	Selectable:
-		Bounds: 60, 80, 0, -6
+		Bounds: 1448, 3861, 0, -289
 	Health:
 		HP: 300
 	Armor:
 		Type: Heavy
 	Mobile:
-		TurnSpeed: 10
+		TurnSpeed: 40
 		Speed: 75
 		Locomotor: lcraft
 		PauseOnCondition: !(!notmobile && !chronodisable)
@@ -27,12 +27,21 @@ sapc:
 	Cargo:
 		Types: Infantry, Vehicle
 		MaxWeight: 12
-		PipCount: 12
-		PassengerFacing: 96
+		PassengerFacing: 384
 		UnloadTerrainTypes: Clear, Rough, Rail, Road, DirtRoad, Beach, Ore, Gems
 		UnloadVoice: Move
 		LoadingCondition: notmobile
-	Explodes:
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 12
+		CustomPipSequences:
+			Green: pip-green
+			Yellow: pip-yellow
+			Blue: pip-blue
+			Red: pip-red
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		EmptyWeapon: UnitExplode
 	WithVoxelBody:
@@ -51,19 +60,19 @@ sub:
 		Queue: Ship
 		BuildPaletteOrder: 20
 		Prerequisites: ~nayard
-		Description: Submerged anti-ship unit armed with\ntorpedoes.\nCan detect other submarines and Giant Squids.\n  Strong vs Ships\n  Weak vs Ground units, Aircraft\nSpecial Ability: Submerge
+		Description: yr-sub-buildable-description
 	Valued:
 		Cost: 1000
 	Tooltip:
-		Name: Typhoon Attack Sub
+		Name: yr-sub-tooltip-name
 	Health:
 		HP: 600
 	Selectable:
-		Bounds: 79, 60, 0, -6
+		Bounds: 1906, 2896, 0, -289
 	Armor:
 		Type: Heavy
 	Mobile:
-		TurnSpeed: 4
+		TurnSpeed: 16
 		Speed: 71
 	-LeavesTrails:
 	RevealsShroud:
@@ -73,7 +82,7 @@ sub:
 		TargetTypes: Ground, Water, Repair
 		RequiresCondition: underwater
 	Cloak:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		InitialDelay: 50
 		CloakDelay: 75
 		CloakSound: vnavupa.wav
@@ -82,6 +91,8 @@ sub:
 		UncloakOn: Damage
 		IsPlayerPalette: true
 		PauseOnCondition: !(!uncloak-critical-damage)
+		CloakedPalette: cloak
+		CloakStyle: Palette
 	GrantConditionOnDamageState@UNCLOAK:
 		Condition: uncloak-critical-damage
 		ValidDamageStates: Critical
@@ -97,13 +108,14 @@ sub:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AutoTarget:
 		InitialStance: ReturnFire
 	DetectCloaked:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		Range: 4c0
 	RenderDetectionCircle:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		EmptyWeapon: UnitExplode
 	-MustBeDestroyed:
@@ -126,33 +138,34 @@ hyd:
 		Queue: Ship
 		BuildPaletteOrder: 30
 		Prerequisites: naradr, ~nayard
-		Description: Anti-Air/Anti-Infantry naval unit.\n  Strong vs Aircraft, Infantry\n  Weak vs Vehicles, Naval Units
+		Description: yr-hyd-buildable-description
 	Valued:
 		Cost: 900
 	Tooltip:
-		Name: Sea Scorpion
+		Name: yr-hyd-tooltip-name
 	Selectable:
-		Bounds: 50, 30, 0, -6
+		Bounds: 1206, 1448, 0, -289
 	Health:
 		HP: 300
 	Armor:
 		Type: Heavy
 	Mobile:
-		TurnSpeed: 6
+		TurnSpeed: 24
 		Speed: 75
 	RevealsShroud:
 		Range: 8c0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament@primary:
 		Weapon: FlakTrackGun
- 		LocalOffset: 256,0,1408
+		LocalOffset: 256,0,1408
 		MuzzleSequence: muzzle
 	Armament@secondary:
 		Weapon: FlakWeapon
- 		LocalOffset: 256,0,1408
+		LocalOffset: 256,0,1408
 		MuzzleSequence: muzzle
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		EmptyWeapon: UnitExplode
 	WithVoxelBody:
@@ -170,36 +183,36 @@ sqd:
 		Queue: Ship
 		BuildPaletteOrder: 40
 		Prerequisites: natech, ~nayard
-		Description: Ocean creature\npunches enemies in close combat.\n  Strong vs Ships
+		Description: yr-sqd-buildable-description
 	Valued:
 		Cost: 500
 	Tooltip:
-		Name: Giant Squid
+		Name: yr-sqd-tooltip-name
 	Armor:
 		Type: Light
 	Health:
 		HP: 200
-	SelfHealing:
+	ChangesHealth:
 	Mobile:
-		TurnSpeed: 6
+		TurnSpeed: 24
 		Speed: 90
 		Locomotor: naval
 		Voice: Move
 	SelectionDecorations:
-		Palette: pips
 	Selectable:
-		Bounds: 101, 64, 0, -10
+		Bounds: 2437, 3089, 0, -482
 	Voiced:
 		VoiceSet: GiantSquidVoice
 	Armament:
 		Weapon: SquidPunch
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AutoTarget:
 	RevealsShroud:
 		Range: 5c0
 	Cloak:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		InitialDelay: 50
 		CloakDelay: 75
 		CloakSound: vnavupa.wav
@@ -207,6 +220,8 @@ sqd:
 		CloakedCondition: underwater
 		UncloakOn: Damage, Attack
 		IsPlayerPalette: true
+		CloakedPalette: cloak
+		CloakStyle: Palette
 	Targetable:
 		TargetTypes: Ground, Water
 		RequiresCondition: underwater
@@ -214,7 +229,7 @@ sqd:
 		TargetTypes: Underwater
 		RequiresCondition: underwater
 	DetectCloaked:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		Range: 5c0
 	HiddenUnderFog:
 	ActorLostNotification:
@@ -235,7 +250,7 @@ sqd:
 		RepairActors: gayard, nayard
 	HitShape:
 
-	
+
 dred:
 	Inherits: ^Ship
 	Inherits@MC: ^MindControllable
@@ -244,11 +259,11 @@ dred:
 		Queue: Ship
 		BuildPaletteOrder: 60
 		Prerequisites: natech, ~nayard
-		Description: Soviet dreadnought ship.\n  Strong vs Tanks, Structures, Infantry\n  Weak vs Aircraft
+		Description: yr-dred-buildable-description
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Dreadnought
+		Name: yr-dred-tooltip-name
 	Health:
 		HP: 800
 	Armor:
@@ -257,18 +272,18 @@ dred:
 		Range: 7c0
 		Type: CenterPosition
 	Selectable:
-		Bounds: 112,76,0,-6
+		Bounds: 2702, 3668, 0, -289
 	Mobile:
-		TurnSpeed: 1
+		TurnSpeed: 4
 		Speed: 60
 	RevealsShroud:
 		Range: 7c0
 	Turreted:
-		TurnSpeed: 255
+		TurnSpeed: 1020
 	AttackTurreted:
 		Voice: Attack
 	AutoTarget:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		EmptyWeapon: UnitExplode
 	WithVoxelBody:

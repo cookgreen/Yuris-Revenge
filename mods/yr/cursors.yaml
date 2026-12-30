@@ -49,6 +49,8 @@ Cursors:
 		move:
 			Start: 31
 			Length: 10
+		assaultmove-blocked:
+			Start: 41
 		move-blocked:
 			Start: 41
 		move-minimap:

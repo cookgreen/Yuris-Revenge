@@ -1,23 +1,23 @@
 ProductionTypeBuilding: E
-	Description: Building Tab
+	Description: yr-hotkey-productiontypebuilding
 	Types: Production
 
 ProductionTypeDefense: R
-	Description: Defense Tab
+	Description: yr-hotkey-productiontypedefense
 	Types: Production
 
 ProductionTypeInfantry: T
-	Description: Infantry Tab
+	Description: yr-hotkey-productiontypeinfantry
 	Types: Production
 
 ProductionTypeVehicle: Y
-	Description: Vehicle Tab
+	Description: yr-hotkey-productiontypevehicle
 	Types: Production
 
 ProductionTypeAircraft: U
-	Description: Aircraft Tab
+	Description: yr-hotkey-productiontypeaircraft
 	Types: Production
 
 ProductionTypeNaval: I
-	Description: Naval Tab 
+	Description: yr-hotkey-productiontypenaval
 	Types: Production

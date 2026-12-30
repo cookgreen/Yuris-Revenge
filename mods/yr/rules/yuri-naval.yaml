@@ -6,33 +6,42 @@ yhvr:
 		Queue: Ship
 		BuildPaletteOrder: 10
 		Prerequisites: ~yayard
-		Description: Yuri naval transport.\nCan carry yuri infantry and yuri vehicles.\n  Unarmed
+		Description: yr-yhvr-buildable-description
 	Valued:
 		Cost: 900
 	Tooltip:
-		Name: Hover Transport Yuri
+		Name: yr-yhvr-tooltip-name
 	Selectable:
-		Bounds: 60, 80, 0, -6
+		Bounds: 1448, 3861, 0, -289
 	Health:
 		HP: 300
 	Armor:
 		Type: Heavy
 	Mobile:
-		TurnSpeed: 10
+		TurnSpeed: 40
 		Speed: 75
 		Locomotor: lcraft
-		PauseOnCondition: !(!notmobile)
+		PauseOnCondition: notmobile || chronodisable
 	RevealsShroud:
 		Range: 6c0
 	Cargo:
 		Types: Infantry, Vehicle
 		MaxWeight: 9
-		PipCount: 12
-		PassengerFacing: 96
+		PassengerFacing: 384
 		UnloadTerrainTypes: Clear, Rough, Rail, Road, DirtRoad, Beach, Ore, Gems
 		UnloadVoice: Move
 		LoadingCondition: notmobile
-	Explodes:
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 12
+		CustomPipSequences:
+			Green: pip-green
+			Yellow: pip-yellow
+			Blue: pip-blue
+			Red: pip-red
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		EmptyWeapon: UnitExplode
 	WithVoxelBody:
@@ -51,19 +60,19 @@ bsub:
 		Queue: Ship
 		BuildPaletteOrder: 20
 		Prerequisites: ~yayard
-		Description: Basic Yuri Navy unit\nCan detect other submarines and Giant Squids.\nCan fire missile to attack targets on the ground.\n  Strong vs Ships， Ground units\n  Weak vs Aircraft\nSpecial Ability: Submerge
+		Description: yr-bsub-buildable-description
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Yuri Boomer
+		Name: yr-bsub-tooltip-name
 	Selectable:
-		Bounds: 70, 60, 0, -6
+		Bounds: 1689, 2896, 0, -289
 	Health:
 		HP: 1200
 	Armor:
 		Type: Heavy
 	Mobile:
-		TurnSpeed: 4
+		TurnSpeed: 16
 		Speed: 71
 	-LeavesTrails:
 	RevealsShroud:
@@ -73,7 +82,7 @@ bsub:
 		TargetTypes: Ground, Water, Repair
 		RequiresCondition: underwater
 	Cloak:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		InitialDelay: 50
 		CloakDelay: 75
 		CloakSound: vnavupa.wav
@@ -82,6 +91,8 @@ bsub:
 		UncloakOn: Damage
 		IsPlayerPalette: true
 		PauseOnCondition: !(!uncloak-critical-damage)
+		CloakedPalette: cloak
+		CloakStyle: Palette
 	GrantConditionOnDamageState@UNCLOAK:
 		Condition: uncloak-critical-damage
 		ValidDamageStates: Critical
@@ -101,13 +112,14 @@ bsub:
 		FireDelay: 2
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AutoTarget:
 		InitialStance: ReturnFire
 	DetectCloaked:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		Range: 4c0
 	RenderDetectionCircle:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		EmptyWeapon: UnitExplode
 	-MustBeDestroyed:

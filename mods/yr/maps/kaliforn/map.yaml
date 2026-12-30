@@ -3120,6 +3120,6 @@ Actors:
 		Owner: Neutral
 Rules:
 	World:
-		GlobalLightingPaletteEffect:
+		TintPostProcessEffect:
 			Red: 0.68
 			Green: 0.68

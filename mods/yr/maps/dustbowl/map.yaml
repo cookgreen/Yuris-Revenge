@@ -1990,6 +1990,6 @@ Actors:
 
 Rules:
 	World:
-		GlobalLightingPaletteEffect:
+		TintPostProcessEffect:
 			Green: 0.88
 			Blue: 0.88

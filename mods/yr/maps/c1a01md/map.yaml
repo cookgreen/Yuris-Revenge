@@ -326,10 +326,10 @@ Actors:
 		Owner: Neutral
 	Actor831: mpspawn
 		Location: 132,-20
-		Owner: Soviets1
+		Owner: Neutral
 	Actor832: mpspawn
 		Location: 103,-38
-		Owner: Soviets2
+		Owner: Neutral
 	Actor833: waypoint
 		Location: 23,11
 		Owner: Neutral

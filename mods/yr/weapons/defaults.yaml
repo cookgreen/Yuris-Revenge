@@ -65,7 +65,7 @@
 		Explosions: small_watersplash
 		ImpactSounds: gexpwasa.wav
 		ValidTargets: Water
-		
+
 ^Artillery:
 	MinRange: 4c0
 	Range: 10c0
@@ -73,7 +73,7 @@
 	Report: ra_tank5.aud
 	TargetActorCenter: true
 	Projectile: Bullet
-		ContrailWidth: 20
+		ContrailStartWidth: 20
 		ContrailLength: 15
 		Speed: 204
 		Image: 120mm
@@ -118,7 +118,7 @@
 		Image: DRAGON
 		Palette: ra
 		ContrailLength: 8
-		ContrailWidth: 24
+		ContrailStartWidth: 24
 		CruiseAltitude: 4352
 		VerticalRateOfTurn: 55
 		HorizontalRateOfTurn: 55
@@ -207,7 +207,7 @@
 	Warhead@2Eff: CreateEffect
 		Explosions: tesla_impact
 		ValidTargets: Ground, Water
-		
+
 ^Maker:
 	Range: 12c0
 	ReloadDelay: 60
@@ -233,13 +233,12 @@
 			Drone: 0
 			Rocket: 0
 		ValidTargets: Structure
-		
+
 ^Punch:
 	ReloadDelay: 60
 	Range: 1c496
 	ValidTargets: Ground
 	Projectile: InstantHit
-		Speed: 600
 	Warhead@1Dam: SpreadDamage
 		Damage: 100
 		ValidTargets: Infantry, Structure
@@ -261,7 +260,6 @@
 	Range: 1c496
 	ValidTargets: Ground
 	Projectile: InstantHit
-		Speed: 600
 	Warhead@1Dam: SpreadDamage
 		Damage: 100
 		ValidTargets: Vehicle
@@ -277,21 +275,19 @@
 			Concrete: 0
 			Drone: 0
 			Rocket: 0
-            
+
 ^Launcher:
 	ReloadDelay: 30
 	Range: 25c0
 	ValidTargets: Ground, Water
 	Projectile: InstantHit
-		Speed: 500
 	Warhead@1Dam: TargetDamage
 		ValidTargets: Ground, Water
-        
+
 ^LightningStorm1:
 	ReloadDelay: 0
 	Range: 7c0
 	Projectile: InstantHit
-		Speed: 425
 		Blockable: false
 	Warhead@1Dam: SpreadDamage
 		Delay: 5
@@ -321,12 +317,11 @@
 		Delay: 50
 		Explosions: weatherblot1
 		ValidTargets: Ground, Water
-        
+
 ^LightningStorm2:
 	ReloadDelay: 0
 	Range: 7c0
 	Projectile: InstantHit
-		Speed: 425
 		Blockable: false
 	Warhead@1Dam: SpreadDamage
 		Delay: 5
@@ -356,12 +351,11 @@
 		Delay: 50
 		Explosions: weatherblot2
 		ValidTargets: Ground, Water
-        
+
 ^LightningStorm3:
 	ReloadDelay: 0
 	Range: 7c0
 	Projectile: InstantHit
-		Speed: 425
 		Blockable: false
 	Warhead@1Dam: SpreadDamage
 		Delay: 5

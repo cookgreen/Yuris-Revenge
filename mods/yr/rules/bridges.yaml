@@ -2,7 +2,7 @@ cabhut:
 	FrozenUnderFog:
 	WithSpriteBody:
 	Tooltip:
-		Name: Bridge repair hut
+		Name: yr-cabhut-tooltip-name
 	Building:
 		Footprint: x
 		Dimensions: 1, 1
@@ -28,7 +28,7 @@ cabhut:
 		UseClassicPerspectiveFudge: false
 		QuantizedFacings: 1
 	Tooltip:
-		Name: Wooden Bridge
+		Name: yr-lowbridgeramp-tooltip-name
 	MapEditorData:
 		Categories: Bridge
 	Interactable:
@@ -68,7 +68,7 @@ lobrdg_a:
 lobrdg_a_d:
 	Inherits: lobrdg_a
 	EditorOnlyTooltip:
-		Name: Dead Bridge
+		Name: yr-lobrdg-a-d-editoronlytooltip-name
 	-GroundLevelBridge:
 	-AppearsOnRadar:
 	BridgePlaceholder:
@@ -81,7 +81,7 @@ lobrdg_a_d:
 		AOffset: 1,-1
 		BOffset: 1,1
 	Interactable:
-		Bounds: 96, 48
+		Bounds: 2316, 2316
 	ShakeOnDeath:
 		Duration: 15
 		Intensity: 6
@@ -110,7 +110,7 @@ lobrdg_b:
 lobrdg_b_d:
 	Inherits: lobrdg_b
 	EditorOnlyTooltip:
-		Name: Dead Bridge
+		Name: yr-lobrdg-b-d-editoronlytooltip-name
 	-GroundLevelBridge:
 	-AppearsOnRadar:
 	BridgePlaceholder:
@@ -123,7 +123,7 @@ lobrdg_b_d:
 		AOffset: 1,1
 		BOffset: -1,1
 	Interactable:
-		Bounds: 96, 48
+		Bounds: 2316, 2316
 	ShakeOnDeath:
 		Duration: 15
 		Intensity: 6
@@ -136,7 +136,7 @@ lobrdg_r_se:
 	BridgePlaceholder:
 		NeighbourOffsets: -1,1
 	EditorOnlyTooltip:
-		Name: Bridge Ramp
+		Name: yr-lobrdg-r-se-editoronlytooltip-name
 
 lobrdg_r_nw:
 	Inherits: ^LowBridgeRamp
@@ -146,7 +146,7 @@ lobrdg_r_nw:
 	BridgePlaceholder:
 		NeighbourOffsets: 1,1
 	EditorOnlyTooltip:
-		Name: Bridge Ramp
+		Name: yr-lobrdg-r-nw-editoronlytooltip-name
 
 lobrdg_r_ne:
 	Inherits: ^LowBridgeRamp
@@ -156,7 +156,7 @@ lobrdg_r_ne:
 	BridgePlaceholder:
 		NeighbourOffsets: 1,1
 	EditorOnlyTooltip:
-		Name: Bridge Ramp
+		Name: yr-lobrdg-r-ne-editoronlytooltip-name
 
 lobrdg_r_sw:
 	Inherits: ^LowBridgeRamp
@@ -166,8 +166,8 @@ lobrdg_r_sw:
 	BridgePlaceholder:
 		NeighbourOffsets: 1,-1
 	EditorOnlyTooltip:
-		Name: Bridge Ramp
-	
+		Name: yr-lobrdg-r-sw-editoronlytooltip-name
+
 ^ElevatedBridgePlaceholder:
 	AlwaysVisible:
 	RenderSprites:
@@ -180,24 +180,24 @@ lobrdg_r_sw:
 		UseClassicPerspectiveFudge: false
 		QuantizedFacings: 1
 	Tooltip:
-		Name: Concrete Bridge
+		Name: yr-elevatedbridgeplaceholder-tooltip-name
 	Immobile:
 		OccupiesSpace: false
 	MapEditorData:
 		Categories: Bridge
 	Interactable:
-		Bounds: 96, 144
+		Bounds: 2316, 6950
 
 bridge1:
 	Inherits: ^ElevatedBridgePlaceholder
 
 bridge2:
 	Inherits: ^ElevatedBridgePlaceholder
-		
+
 lobrdb_a:
 	Inherits: ^LowBridge
 	Tooltip:
-		Name: Concrete Bridge
+		Name: yr-lobrdb-a-tooltip-name
 	Building:
 		Footprint: ___
 		Dimensions: 3, 1
@@ -220,7 +220,7 @@ lobrdb_a:
 lobrdb_a_d:
 	Inherits: lobrdb_a
 	EditorOnlyTooltip:
-		Name: Dead Bridge
+		Name: yr-lobrdb-a-d-editoronlytooltip-name
 	-GroundLevelBridge:
 	-AppearsOnRadar:
 	BridgePlaceholder:
@@ -233,7 +233,7 @@ lobrdb_a_d:
 		AOffset: 1,-1
 		BOffset: 1,1
 	Interactable:
-		Bounds: 96, 48
+		Bounds: 2316, 2316
 	ShakeOnDeath:
 		Duration: 15
 		Intensity: 6
@@ -241,7 +241,7 @@ lobrdb_a_d:
 lobrdb_b:
 	Inherits: ^LowBridge
 	Tooltip:
-		Name: Concrete Bridge
+		Name: yr-lobrdb-b-tooltip-name
 	Building:
 		Footprint: _ _ _
 		Dimensions: 1, 3
@@ -264,7 +264,7 @@ lobrdb_b:
 lobrdb_b_d:
 	Inherits: lobrdb_b
 	EditorOnlyTooltip:
-		Name: Dead Bridge
+		Name: yr-lobrdb-b-d-editoronlytooltip-name
 	-GroundLevelBridge:
 	-AppearsOnRadar:
 	BridgePlaceholder:
@@ -277,7 +277,7 @@ lobrdb_b_d:
 		AOffset: 1,1
 		BOffset: -1,1
 	Interactable:
-		Bounds: 96, 48
+		Bounds: 2316, 2316
 	ShakeOnDeath:
 		Duration: 15
 		Intensity: 6
@@ -290,7 +290,7 @@ lobrdb_r_se:
 	BridgePlaceholder:
 		NeighbourOffsets: -1,1
 	EditorOnlyTooltip:
-		Name: Bridge Ramp
+		Name: yr-lobrdb-r-se-editoronlytooltip-name
 
 lobrdb_r_nw:
 	Inherits: ^LowBridgeRamp
@@ -300,7 +300,7 @@ lobrdb_r_nw:
 	BridgePlaceholder:
 		NeighbourOffsets: 1,1
 	EditorOnlyTooltip:
-		Name: Bridge Ramp
+		Name: yr-lobrdb-r-nw-editoronlytooltip-name
 
 lobrdb_r_ne:
 	Inherits: ^LowBridgeRamp
@@ -310,7 +310,7 @@ lobrdb_r_ne:
 	BridgePlaceholder:
 		NeighbourOffsets: 1,1
 	EditorOnlyTooltip:
-		Name: Bridge Ramp
+		Name: yr-lobrdb-r-ne-editoronlytooltip-name
 
 lobrdb_r_sw:
 	Inherits: ^LowBridgeRamp
@@ -320,14 +320,14 @@ lobrdb_r_sw:
 	BridgePlaceholder:
 		NeighbourOffsets: 1,-1
 	EditorOnlyTooltip:
-		Name: Bridge Ramp
+		Name: yr-lobrdb-r-sw-editoronlytooltip-name
 
 bridgb1:
 	Inherits: ^ElevatedBridgePlaceholder
 	Tooltip:
-		Name: Wooden Bridge
+		Name: yr-bridgb1-tooltip-name
 
 bridgb2:
 	Inherits: ^ElevatedBridgePlaceholder
 	Tooltip:
-		Name: Wooden Bridge
+		Name: yr-bridgb2-tooltip-name

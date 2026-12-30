@@ -1,7 +1,7 @@
 cafncb:
 	Inherits: ^Fence
 	Tooltip:
-		Name: Black Fence
+		Name: yr-cafncb-tooltip-name
 	LineBuild:
 		NodeTypes: cafncb
 	LineBuildNode:
@@ -12,7 +12,7 @@ cafncb:
 cafncw:
 	Inherits: ^Fence
 	Tooltip:
-		Name: White Fence
+		Name: yr-cafncw-tooltip-name
 	LineBuild:
 		NodeTypes: cafncw
 	LineBuildNode:
@@ -23,7 +23,7 @@ cafncw:
 cafnck:
 	Inherits: ^Fence
 	Tooltip:
-		Name: Brown Fence
+		Name: yr-cafnck-tooltip-name
 	LineBuild:
 		NodeTypes: cafnck
 	LineBuildNode:
@@ -34,7 +34,7 @@ cafnck:
 cafncy:
 	Inherits: ^Fence
 	Tooltip:
-		Name: Yellow Fence
+		Name: yr-cafncy-tooltip-name
 	LineBuild:
 		NodeTypes: cafncy
 	LineBuildNode:
@@ -45,7 +45,7 @@ cafncy:
 cafncg:
 	Inherits: ^Fence
 	Tooltip:
-		Name: Green Fence
+		Name: yr-cafncg-tooltip-name
 	LineBuild:
 		NodeTypes: cafncg
 	LineBuildNode:
@@ -56,7 +56,7 @@ cafncg:
 cafncm:
 	Inherits: ^Fence
 	Tooltip:
-		Name: Purple Fence
+		Name: yr-cafncm-tooltip-name
 	LineBuild:
 		NodeTypes: cafncm
 	LineBuildNode:
@@ -67,7 +67,7 @@ cafncm:
 gasand:
 	Inherits: ^Fence
 	Tooltip:
-		Name: Sandbags
+		Name: yr-gasand-tooltip-name
 	SoundOnDamageTransition:
 		DamagedSounds: gsancrua.wav, gsancrub.wav
 		DestroyedSounds: gsancrua.wav, gsancrub.wav
@@ -81,7 +81,7 @@ gasand:
 cafncp:
 	Inherits: ^Fence
 	Tooltip:
-		Name: Prison Camp Fence
+		Name: yr-cafncp-tooltip-name
 	LineBuild:
 		NodeTypes: cafncp
 	LineBuildNode:
@@ -195,7 +195,7 @@ cahse06:
 	Building:
 		Dimensions: 2,1
 		Footprint: xx
-	
+
 	SpawnActorOnDeath:
 		Actor: cahse06.rubble
 
@@ -231,7 +231,7 @@ cahse07.rubble:
 cawt01:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Water Tower
+		Name: yr-cawt01-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -243,7 +243,7 @@ cats01:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Twin Silos
+		Name: yr-cats01-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -258,13 +258,13 @@ cabarn02:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Barn
+		Name: yr-cabarn02-tooltip-name
 	Health:
 		HP: 500
 	Building:
 		Dimensions: 2,2
 		Footprint: xx xx
-	
+
 
 cawash01:
 	Inherits: ^CivBuilding
@@ -273,7 +273,7 @@ cawash01:
 		Footprint: xxxx xxxx xxxx xxxx
 		Dimensions: 4, 4
 	Tooltip:
-		Name: White House
+		Name: yr-cawash01-tooltip-name
 	Health:
 		HP: 1000
 	Armor:
@@ -462,7 +462,7 @@ cawsh12:
 		Footprint: xxx xxx xxx
 		Dimensions: 3, 3
 	Tooltip:
-		Name: Washington Monument
+		Name: yr-cawsh12-tooltip-name
 	Health:
 		HP: 1000
 	Armor:
@@ -470,7 +470,7 @@ cawsh12:
 	RevealsShroud:
 		Range: 8c0
 	Turreted:
-		TurnSpeed: 255
+		TurnSpeed: 1020
 	BodyOrientation:
 		QuantizedFacings: 8
 	WithYRPipsDecoration:
@@ -518,7 +518,7 @@ cawash14:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Jefferson Memorial
+		Name: yr-cawash14-tooltip-name
 	Armor:
 		Type: Concrete
 	Health:
@@ -542,7 +542,7 @@ cawash15:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x4Shape
 	Tooltip:
-		Name: Lincoln Memorial
+		Name: yr-cawash15-tooltip-name
 	Armor:
 		Type: Concrete
 	Health:
@@ -566,7 +566,7 @@ cawash16:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^5x3Shape
 	Tooltip:
-		Name: Smithsonian Castle
+		Name: yr-cawash16-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -592,7 +592,7 @@ cawash17:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^6x4Shape
 	Tooltip:
-		Name: Smithsonian Natural History Museum
+		Name: yr-cawash17-tooltip-name
 	Building:
 		Dimensions: 6,4
 		Footprint: xxxxxx xxxxxx xxxxxx xxxxxx
@@ -612,7 +612,7 @@ cawash18:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: White House Fountain
+		Name: yr-cawash18-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -631,7 +631,7 @@ cawash19:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Iwo Jima Memorial
+		Name: yr-cawash19-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -677,7 +677,7 @@ canewy04:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Statue of Liberty
+		Name: yr-canewy04-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -690,7 +690,7 @@ canewy04:
 	SpawnActorOnDeath:
 		Actor: canewy04.rubble
 	RenderSprites:
-		Palette: liberty
+		Palette: terrain
 
 canewy04.rubble:
 	Inherits: ^Rubble
@@ -705,7 +705,7 @@ canewy05:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: World Trade Center
+		Name: yr-canewy05-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -936,7 +936,7 @@ canewy20:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x5Shape
 	Tooltip:
-		Name: Warehouse
+		Name: yr-canewy20-tooltip-name
 	Building:
 		Dimensions: 3,5
 		Footprint: xxx xxx xxx xxx xxx
@@ -956,7 +956,7 @@ canewy21:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^5x3Shape
 	Tooltip:
-		Name: Warehouse
+		Name: yr-canewy21-tooltip-name
 	Building:
 		Dimensions: 5,3
 		Footprint: xxxxx xxxxx xxxxx
@@ -976,7 +976,7 @@ caswst01:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x3Shape
 	Tooltip:
-		Name: Southwest Building
+		Name: yr-caswst01-tooltip-name
 	Building:
 		Dimensions: 2,3
 		Footprint: xx xx xx
@@ -999,28 +999,28 @@ caarmy01:
 		Footprint: xxx xxx
 		Dimensions: 3, 2
 	Tooltip:
-		Name: Army Tent
+		Name: yr-caarmy01-tooltip-name
 	Health:
 		HP: 200
 
 caarmy02:
 	Inherits: ^GarrisonableBuilding
 	Tooltip:
-		Name: Army Tent
+		Name: yr-caarmy02-tooltip-name
 	Health:
 		HP: 200
 
 caarmy03:
 	Inherits: ^GarrisonableBuilding
 	Tooltip:
-		Name: Army Tent
+		Name: yr-caarmy03-tooltip-name
 	Health:
 		HP: 200
 
 caarmy04:
 	Inherits: ^GarrisonableBuilding
 	Tooltip:
-		Name: Army Tent
+		Name: yr-caarmy04-tooltip-name
 	Health:
 		HP: 200
 
@@ -1103,7 +1103,7 @@ cafarm01:
 		Footprint: xx xx
 		Dimensions: 2, 2
 	Tooltip:
-		Name: Farm
+		Name: yr-cafarm01-tooltip-name
 	Health:
 		HP: 400
 
@@ -1113,7 +1113,7 @@ cafarm02:
 		Footprint: x
 		Dimensions: 1, 1
 	Tooltip:
-		Name: Farm Silo
+		Name: yr-cafarm02-tooltip-name
 	Health:
 		HP: 400
 	SpawnActorOnDeath:
@@ -1128,13 +1128,13 @@ cafarm06:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Lighthouse
+		Name: yr-cafarm06-tooltip-name
 	Health:
 		HP: 500
 	Building:
 		Dimensions: 2,2
 		Footprint: xx xx
-	
+
 	SpawnActorOnDeath:
 		Actor: cafarm06.rubble
 
@@ -1150,122 +1150,122 @@ cafarm06.rubble:
 causfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: American Flag
+		Name: yr-causfgl-tooltip-name
 
 carufgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Soviet Flag
+		Name: yr-carufgl-tooltip-name
 
 cairfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Iraqi Flag
+		Name: yr-cairfgl-tooltip-name
 
 capofgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Polish Flag
+		Name: yr-capofgl-tooltip-name
 
 caskfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Korean Flag
+		Name: yr-caskfgl-tooltip-name
 
 calbfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Libyan Flag
+		Name: yr-calbfgl-tooltip-name
 
 cafrfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: French Flag
+		Name: yr-cafrfgl-tooltip-name
 
 cagefgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: German Flag
+		Name: yr-cagefgl-tooltip-name
 
 cacufgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Cuban Flag
+		Name: yr-cacufgl-tooltip-name
 
 caukfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: British Flag
+		Name: yr-caukfgl-tooltip-name
 
 cavnfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Vietnamese Flag
+		Name: yr-cavnfgl-tooltip-name
 
 caicfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Icelandic Flag
+		Name: yr-caicfgl-tooltip-name
 
 canwfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Norwegian Flag
+		Name: yr-canwfgl-tooltip-name
 
 caswfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Swedish Flag
+		Name: yr-caswfgl-tooltip-name
 
 cafifgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Finnish Flag
+		Name: yr-cafifgl-tooltip-name
 
 caesfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Estonian Flag
+		Name: yr-caesfgl-tooltip-name
 
 calafgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Latvian Flag
+		Name: yr-calafgl-tooltip-name
 
 califgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Lithuanian Flag
+		Name: yr-califgl-tooltip-name
 
 canlfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Dutch Flag
+		Name: yr-canlfgl-tooltip-name
 
 caeifgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Irish Flag
+		Name: yr-caeifgl-tooltip-name
 
 canlfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Dutch Flag
+		Name: yr-canlfgl-tooltip-name
 
 caspfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Spanish Flag
+		Name: yr-caspfgl-tooltip-name
 
 cajpfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Japanese Flag
+		Name: yr-cajpfgl-tooltip-name
 
 cangfgl:
 	Inherits: ^Flag
 	Tooltip:
-		Name: Nigerian Flag
+		Name: yr-cangfgl-tooltip-name
 
 cacolo01:
 	Inherits: ^CivBuilding
@@ -1274,7 +1274,7 @@ cacolo01:
 		Footprint: xxxxx xxxxx xxxxx
 		Dimensions: 5, 3
 	Tooltip:
-		Name: Air Force Academy Chapel
+		Name: yr-cacolo01-tooltip-name
 	Health:
 		HP: 1000
 	Armor:
@@ -1300,7 +1300,7 @@ caind01:
 		Footprint: xxxx xxxx xxxx xxxx
 		Dimensions: 4, 4
 	Tooltip:
-		Name: Factory
+		Name: yr-caind01-tooltip-name
 	SpawnActorOnDeath:
 		Actor: caind01.rubble
 
@@ -1320,7 +1320,7 @@ calab:
 		Footprint: xxx xxx xxx xxx
 		Dimensions: 3, 4
 	Tooltip:
-		Name: Einstein's Lab
+		Name: yr-calab-tooltip-name
 	SpawnActorOnDeath:
 		Actor: calab.rubble
 
@@ -1340,7 +1340,7 @@ cagas01:
 		Footprint: xxx xxx xxx
 		Dimensions: 3, 3
 	Tooltip:
-		Name: Gas Station
+		Name: yr-cagas01-tooltip-name
 	SpawnActorOnDeath:
 		Actor: cagas01.rubble
 
@@ -1356,7 +1356,7 @@ cagas01.rubble:
 galite:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Light Post
+		Name: yr-galite-tooltip-name
 	Valued:
 		Cost: 200
 	RevealsShroud:
@@ -1443,7 +1443,7 @@ city05:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Battersea Power Station
+		Name: yr-city05-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -1461,7 +1461,7 @@ catech01:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Communications Center
+		Name: yr-catech01-tooltip-name
 	Health:
 		HP: 400
 	Building:
@@ -1501,7 +1501,7 @@ catexs02:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Alamo
+		Name: yr-catexs02-tooltip-name
 	Armor:
 		Type: Concrete
 	Health:
@@ -1633,7 +1633,7 @@ capars01:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Eiffel Tower
+		Name: yr-capars01-tooltip-name
 	Armor:
 		Type: Concrete
 	Health:
@@ -1736,7 +1736,7 @@ capars06.rubble:
 capars07:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Phone Booth
+		Name: yr-capars07-tooltip-name
 	RevealsShroud:
 		Range: 8c0
 	Health:
@@ -1784,7 +1784,7 @@ capars10:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x3Shape
 	Tooltip:
-		Name: Bistro
+		Name: yr-capars10-tooltip-name
 	Building:
 		Dimensions: 4,3
 		Footprint: xxxx xxxx xxxx
@@ -1804,7 +1804,7 @@ capars11:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x4Shape
 	Tooltip:
-		Name: Arc de Triumphe
+		Name: yr-capars11-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -1830,7 +1830,7 @@ capars12:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x5Shape
 	Tooltip:
-		Name: Notre Dame
+		Name: yr-capars12-tooltip-name
 	Health:
 		HP: 1000
 	Building:
@@ -1852,7 +1852,7 @@ capars13:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x4Shape
 	Tooltip:
-		Name: Bistro
+		Name: yr-capars13-tooltip-name
 	Building:
 		Dimensions: 3,4
 		Footprint: xxx xxx xxx xxx
@@ -1872,7 +1872,7 @@ capars14:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x3Shape
 	Tooltip:
-		Name: Bistro
+		Name: yr-capars14-tooltip-name
 	Building:
 		Dimensions: 4,3
 		Footprint: xxxx xxxx xxxx
@@ -1892,7 +1892,7 @@ cafrma:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Farmhouse
+		Name: yr-cafrma-tooltip-name
 	Health:
 		HP: 400
 	Building:
@@ -1902,7 +1902,7 @@ cafrma:
 cafrmb:
 	Inherits: ^GarrisonableBuilding
 	Tooltip:
-		Name: Outhouse
+		Name: yr-cafrmb-tooltip-name
 	RevealsShroud:
 		Range: 8c0
 	Health:
@@ -1914,7 +1914,7 @@ caprs03:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^6x4Shape
 	Tooltip:
-		Name: Louvre
+		Name: yr-caprs03-tooltip-name
 	Health:
 		HP: 800
 	Building:
@@ -1935,7 +1935,7 @@ caprs03.rubble:
 cagard01:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Guard Shack
+		Name: yr-cagard01-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -1951,7 +1951,7 @@ carus01:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: St. Basil's Cathedral
+		Name: yr-carus01-tooltip-name
 	Health:
 		HP: 1000
 	Building:
@@ -2010,7 +2010,7 @@ carus02b.rubble:
 carus02g:
 	Inherits: ^GarrisonableBuilding
 	Tooltip:
-		Name: Kremlin Wall Clock Tower
+		Name: yr-carus02g-tooltip-name
 	Health:
 		HP: 1000
 	SpawnActorOnDeath:
@@ -2027,7 +2027,7 @@ carus03:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x5Shape
 	Tooltip:
-		Name: Kremlin Palace
+		Name: yr-carus03-tooltip-name
 	Health:
 		HP: 1000
 	Building:
@@ -2101,7 +2101,7 @@ carus06.rubble:
 
 carus08:
 	Inherits: ^GarrisonableBuilding
-	
+
 	SpawnActorOnDeath:
 		Actor: carus08.rubble
 
@@ -2116,7 +2116,7 @@ carus09:
 	Building:
 		Dimensions: 2,1
 		Footprint: xx
-	
+
 	SpawnActorOnDeath:
 		Actor: carus09.rubble
 
@@ -2135,7 +2135,7 @@ carus10:
 	Building:
 		Dimensions: 1,2
 		Footprint: x x
-	
+
 	SpawnActorOnDeath:
 		Actor: carus10.rubble
 
@@ -2154,7 +2154,7 @@ carus11:
 	Building:
 		Dimensions: 2,1
 		Footprint: xx
-	
+
 	SpawnActorOnDeath:
 		Actor: carus11.rubble
 
@@ -2224,7 +2224,7 @@ camiam03.rubble:
 camiam04:
 	Inherits: ^GarrisonableBuilding
 	Tooltip:
-		Name: Lifeguard Hut
+		Name: yr-camiam04-tooltip-name
 	Health:
 		HP: 200
 	MapEditorData:
@@ -2287,7 +2287,7 @@ camiam08:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x1Shape
 	Tooltip:
-		Name: Arizona Memorial
+		Name: yr-camiam08-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -2451,7 +2451,7 @@ camex01:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x2Shape
 	Tooltip:
-		Name: Mayan Pyramid
+		Name: yr-camex01-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -2477,7 +2477,7 @@ camex02:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^6x4Shape
 	Tooltip:
-		Name: Mayan Castillo
+		Name: yr-camex02-tooltip-name
 	Building:
 		Dimensions: 6,4
 		Footprint: xxxxxx xxxxxx xxxxxx xxxxxx
@@ -2497,7 +2497,7 @@ camex03:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Mayan Minor Temple
+		Name: yr-camex03-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -2523,7 +2523,7 @@ camex04:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Mayan Large Temple
+		Name: yr-camex04-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -2549,7 +2549,7 @@ camex05:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Mayan Platfrom
+		Name: yr-camex05-tooltip-name
 	Armor:
 		Type: Concrete
 	RevealsShroud:
@@ -2575,7 +2575,7 @@ caeur1:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Cottage
+		Name: yr-caeur1-tooltip-name
 	Health:
 		HP: 300
 	Building:
@@ -2597,7 +2597,7 @@ caeur2:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Cottage
+		Name: yr-caeur2-tooltip-name
 	Health:
 		HP: 300
 	Building:
@@ -2693,7 +2693,7 @@ cachig04:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Associates Center
+		Name: yr-cachig04-tooltip-name
 	Building:
 		Dimensions: 2,2
 		Footprint: xx xx
@@ -2713,7 +2713,7 @@ cachig05:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Sears Tower
+		Name: yr-cachig05-tooltip-name
 	RevealsShroud:
 		Range: 10c0
 	Health:
@@ -2737,7 +2737,7 @@ cachig06:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Water Tower
+		Name: yr-cachig06-tooltip-name
 	Armor:
 		Type: Concrete
 	Health:
@@ -2833,7 +2833,7 @@ castl05a:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Busch Stadium
+		Name: yr-castl05a-tooltip-name
 	Health:
 		HP: 600
 	Building:
@@ -2855,7 +2855,7 @@ castl05b:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Busch Stadium
+		Name: yr-castl05b-tooltip-name
 	Health:
 		HP: 600
 	Building:
@@ -2877,7 +2877,7 @@ castl05c:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Busch Stadium
+		Name: yr-castl05c-tooltip-name
 	Health:
 		HP: 600
 	Building:
@@ -2899,7 +2899,7 @@ castl05d:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Busch Stadium
+		Name: yr-castl05d-tooltip-name
 	Health:
 		HP: 600
 	Building:
@@ -2921,7 +2921,7 @@ castl05e:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Busch Stadium
+		Name: yr-castl05e-tooltip-name
 	Health:
 		HP: 600
 	Building:
@@ -2943,7 +2943,7 @@ castl05f:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Busch Stadium
+		Name: yr-castl05f-tooltip-name
 	Health:
 		HP: 600
 	Building:
@@ -2965,7 +2965,7 @@ castl05g:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Busch Stadium
+		Name: yr-castl05g-tooltip-name
 	Health:
 		HP: 600
 	Building:
@@ -2987,7 +2987,7 @@ castl05h:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Busch Stadium
+		Name: yr-castl05h-tooltip-name
 	Health:
 		HP: 600
 	Building:
@@ -3009,37 +3009,37 @@ camsc07:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Thatched Hut Chief
+		Name: yr-camsc07-tooltip-name
 	Health:
 		HP: 600
 	Building:
 		Dimensions: 2,2
 		Footprint: xx xx
-	
+
 
 camsc08:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Thatched Hut
+		Name: yr-camsc08-tooltip-name
 	Health:
 		HP: 200
-	
+
 
 camsc09:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Thatched Hut
+		Name: yr-camsc09-tooltip-name
 	Health:
 		HP: 200
-	
+
 
 camsc10:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: McBurger Kong
+		Name: yr-camsc10-tooltip-name
 	Building:
 		Dimensions: 4,4
 		Footprint: xxxx xxxx xxxx xxxx
@@ -3059,7 +3059,7 @@ cabunk01:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Concrete Bunker
+		Name: yr-cabunk01-tooltip-name
 	Armor:
 		Type: Concrete
 	Building:
@@ -3081,7 +3081,7 @@ cabunk02:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Concrete Bunker
+		Name: yr-cabunk02-tooltip-name
 	Armor:
 		Type: Concrete
 	Building:
@@ -3104,7 +3104,7 @@ cabunk03:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Concrete Bunker
+		Name: yr-cabunk03-tooltip-name
 	Armor:
 		Type: Concrete
 	Building:
@@ -3126,7 +3126,7 @@ cabunk04:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Concrete Bunker
+		Name: yr-cabunk04-tooltip-name
 	Armor:
 		Type: Concrete
 	Building:
@@ -3148,7 +3148,7 @@ camorr01:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-camorr01-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3168,7 +3168,7 @@ camorr02:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-camorr02-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3188,7 +3188,7 @@ camorr03:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-camorr03-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3208,7 +3208,7 @@ camorr04:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-camorr04-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3228,7 +3228,7 @@ camorr05:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-camorr05-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3248,7 +3248,7 @@ camorr06:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-camorr06-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3268,7 +3268,7 @@ camorr07:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-camorr07-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3288,7 +3288,7 @@ camorr08:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-camorr08-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3308,7 +3308,7 @@ camorr09:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-camorr09-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3328,7 +3328,7 @@ camorr10:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-camorr10-tooltip-name
 	Building:
 		Dimensions: 2,2
 		Footprint: xx xx
@@ -3348,7 +3348,7 @@ cala01:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-cala01-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3368,7 +3368,7 @@ cala03:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x1Shape
 	Tooltip:
-		Name: Hollywood Sign
+		Name: yr-cala03-tooltip-name
 	Building:
 		Dimensions: 3,1
 		Footprint: xxx
@@ -3388,7 +3388,7 @@ cala04:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Hollywood Bowl
+		Name: yr-cala04-tooltip-name
 	Building:
 		Dimensions: 4,4
 		Footprint: xxxx xxxx xxxx xxxx
@@ -3408,7 +3408,7 @@ cala05:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: LAX
+		Name: yr-cala05-tooltip-name
 	Building:
 		Dimensions: 4,4
 		Footprint: xxxx xxxx xxxx xxxx
@@ -3428,7 +3428,7 @@ cala06:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x3Shape
 	Tooltip:
-		Name: LAX Control Tower
+		Name: yr-cala06-tooltip-name
 	Building:
 		Dimensions: 2,3
 		Footprint: xx xx xx
@@ -3448,7 +3448,7 @@ cala07:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Movie Theater
+		Name: yr-cala07-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3468,7 +3468,7 @@ cala08:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x2Shape
 	Tooltip:
-		Name: Car Dealership
+		Name: yr-cala08-tooltip-name
 	Building:
 		Dimensions: 4,2
 		Footprint: xxxx xxxx
@@ -3488,7 +3488,7 @@ cala09:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Convenience Store
+		Name: yr-cala09-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3508,7 +3508,7 @@ cala10:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^1x3Shape
 	Tooltip:
-		Name: Billboard
+		Name: yr-cala10-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -3534,7 +3534,7 @@ cala11:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x4Shape
 	Tooltip:
-		Name: Hollywood Bowl
+		Name: yr-cala11-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -3560,7 +3560,7 @@ cala12:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x4Shape
 	Tooltip:
-		Name: Hollywood Bowl
+		Name: yr-cala12-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -3586,7 +3586,7 @@ cala13:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x1Shape
 	Tooltip:
-		Name: Hollywood Sign
+		Name: yr-cala13-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -3612,7 +3612,7 @@ cala14:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Mini Mall
+		Name: yr-cala14-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3632,7 +3632,7 @@ cala15:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Mini Mall
+		Name: yr-cala15-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3652,7 +3652,7 @@ caegyp01:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Pyramid
+		Name: yr-caegyp01-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -3678,7 +3678,7 @@ caegyp02:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Pyramid
+		Name: yr-caegyp02-tooltip-name
 	Building:
 		Dimensions: 4,4
 		Footprint: xxxx xxxx xxxx xxxx
@@ -3698,7 +3698,7 @@ caegyp03:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x2Shape
 	Tooltip:
-		Name: Sphinx
+		Name: yr-caegyp03-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -3724,7 +3724,7 @@ caegyp04:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Pyramid
+		Name: yr-caegyp04-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -3750,7 +3750,7 @@ caegyp05:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Pyramid
+		Name: yr-caegyp05-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -3776,7 +3776,7 @@ caegyp06:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Pyramid
+		Name: yr-caegyp06-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -3802,7 +3802,7 @@ calond01:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-calond01-tooltip-name
 	Building:
 		Dimensions: 2,3
 		Footprint: xx xx xx
@@ -3822,7 +3822,7 @@ calond03:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-calond03-tooltip-name
 	Building:
 		Dimensions: 2,3
 		Footprint: xx xx xx
@@ -3842,7 +3842,7 @@ calond04:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^6x4Shape
 	Tooltip:
-		Name: British Parlaiment
+		Name: yr-calond04-tooltip-name
 	Building:
 		Dimensions: 6,4
 		Footprint: xxxxxx xxxxxx xxxxxx xxxxxx
@@ -3861,7 +3861,7 @@ calond04.rubble:
 calond05:
 	Inherits: ^GarrisonableBuilding
 	Tooltip:
-		Name: Big Ben
+		Name: yr-calond05-tooltip-name
 	RevealsShroud:
 		Range: 10c0
 	Health:
@@ -3881,7 +3881,7 @@ calond06:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Tower of London
+		Name: yr-calond06-tooltip-name
 	Health:
 		HP: 1000
 	Building:
@@ -3905,7 +3905,7 @@ casanf01:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-casanf01-tooltip-name
 	Building:
 		Dimensions: 2,3
 		Footprint: xx xx xx
@@ -3925,7 +3925,7 @@ casanf02:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-casanf02-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -3945,7 +3945,7 @@ casanf03:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-casanf03-tooltip-name
 	Building:
 		Dimensions: 2,3
 		Footprint: xx xx xx
@@ -3965,7 +3965,7 @@ casanf05:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^6x4Shape
 	Tooltip:
-		Name: Alcatraz
+		Name: yr-casanf05-tooltip-name
 	Health:
 		HP: 1000
 	Building:
@@ -3987,7 +3987,7 @@ casanf06:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x2Shape
 	Tooltip:
-		Name: Building
+		Name: yr-casanf06-tooltip-name
 	Building:
 		Dimensions: 3,2
 		Footprint: xxx xxx
@@ -4007,7 +4007,7 @@ casanf07:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x2Shape
 	Tooltip:
-		Name: Building
+		Name: yr-casanf07-tooltip-name
 	Building:
 		Dimensions: 3,2
 		Footprint: xxx xxx
@@ -4027,7 +4027,7 @@ casanf08:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-casanf08-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -4046,7 +4046,7 @@ casanf08.rubble:
 casanf15:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Alcatraz Water Tower
+		Name: yr-casanf15-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -4067,7 +4067,7 @@ casanf15.rubble:
 casanf16:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: Light House
+		Name: yr-casanf16-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -4089,7 +4089,7 @@ casanf17:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: Building
+		Name: yr-casanf17-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -4108,7 +4108,7 @@ casanf18:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x5Shape
 	Tooltip:
-		Name: Building
+		Name: yr-casanf18-tooltip-name
 	Building:
 		Dimensions: 2,5
 		Footprint: xx xx xx xx xx
@@ -4128,7 +4128,7 @@ casydn02:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^3x3Shape
 	Tooltip:
-		Name: McRoo Burger
+		Name: yr-casydn02-tooltip-name
 	Building:
 		Dimensions: 3,3
 		Footprint: xxx xxx xxx
@@ -4147,7 +4147,7 @@ casydn03:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^6x4Shape
 	Tooltip:
-		Name: Sydney Opera House
+		Name: yr-casydn03-tooltip-name
 	Health:
 		HP: 1000
 	Building:
@@ -4168,7 +4168,7 @@ calunr01:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Lunar Lander
+		Name: yr-calunr01-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -4182,7 +4182,7 @@ calunr01:
 calunr02:
 	Inherits: ^CivBuilding
 	Tooltip:
-		Name: American Flag
+		Name: yr-calunr02-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -4194,7 +4194,7 @@ caseat01:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Seattle Space Needle
+		Name: yr-caseat01-tooltip-name
 	RevealsShroud:
 		Range: 10c0
 	Health:
@@ -4217,7 +4217,7 @@ caseat02:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: MassiveSoft Campus
+		Name: yr-caseat02-tooltip-name
 	Building:
 		Dimensions: 4,4
 		Footprint: xxxx xxxx xxxx xxxx
@@ -4238,7 +4238,7 @@ catran01:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Crypt
+		Name: yr-catran01-tooltip-name
 	Building:
 		Dimensions: 2,2
 		Footprint: xx xx
@@ -4257,7 +4257,7 @@ catran02:
 	Inherits: ^GarrisonableBuilding
 	Inherits@shape: ^2x2Shape
 	Tooltip:
-		Name: Crypt
+		Name: yr-catran02-tooltip-name
 	Building:
 		Dimensions: 2,2
 		Footprint: xx xx
@@ -4276,7 +4276,7 @@ catran03:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^4x4Shape
 	Tooltip:
-		Name: Yuri's Fortress
+		Name: yr-catran03-tooltip-name
 	Armor:
 		Type: Wood
 	RevealsShroud:
@@ -4301,7 +4301,7 @@ catime01:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x4Shape
 	Tooltip:
-		Name: Time Machine
+		Name: yr-catime01-tooltip-name
 	Armor:
 		Type: Steel
 	RevealsShroud:
@@ -4316,7 +4316,7 @@ catime02:
 	Inherits: ^CivBuilding
 	Inherits@shape: ^3x4Shape
 	Tooltip:
-		Name: Time Machine
+		Name: yr-catime02-tooltip-name
 	Armor:
 		Type: Steel
 	RevealsShroud:

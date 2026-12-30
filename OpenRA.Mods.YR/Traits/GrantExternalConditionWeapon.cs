@@ -45,7 +45,7 @@ namespace OpenRA.Mods.YR.Traits.Conditions
         public readonly int EffectDuration = 0;
 
         [Desc("The armament which weapon the grant will attack the target. (== \"Name:\" tag of Armament, not @tag!)")]
-        [WeaponReference]
+        // Matches ArmamentInfo.Name on this actor, not a global weapon ID.
         public readonly string ArmamentName = "primary";
 
         [Desc("Which type the armament is? Single - will effect one target, Range - will effect many targets")]

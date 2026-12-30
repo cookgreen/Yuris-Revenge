@@ -52,12 +52,12 @@ UnitExplodeSmall:
 		Explosions: medium_brnl
 		ImpactSounds: expnew13.wav
 		ValidTargets: Ground, Water, Air
-		
+
 V3AmmunitionExplode:
 	Inherits: UnitExplodeSmall
 	Warhead@1Eff: CreateEffect
 		Explosions: terrorist_explosion
-		
+
 BuildingExplode:
 	Inherits: UnitExplodeSmall
 	Warhead@1Eff: CreateEffect
@@ -80,7 +80,7 @@ PlaneExplode:
 	Inherits: KirovExplode
 	Warhead@2Dam: SpreadDamage
 		Damage: 20
-		
+
 IvanBomber:
 	ReloadDelay: 50
 	Range: 1c849
@@ -124,7 +124,7 @@ IvanBomberE:
 
 IvanDeath:
 	Inherits: IvanBomber
-	-Warhead@0Eff: CreateEffect
+	-Warhead@0Eff:
 	Warhead@1Dam: SpreadDamage
 		Delay: 0
 	Warhead@2Eff: CreateEffect
@@ -298,7 +298,7 @@ demobomb:
 		SmudgeType: LargeScorch
 		Size: 2
 		Delay: 15
-		
+
 
 MigDeath:
 	ReloadDelay: 0
@@ -328,7 +328,7 @@ MigDeath:
 		Delay: 0
 		Explosions: small_tumu
 		ValidTargets: Ground, Water
-		
+
 DominatorWH:
 	ReloadDelay: 0
 	Range: 5c0
@@ -362,44 +362,44 @@ DominatorWH:
 		Explosions: psychicdomloc
 		ValidTargets: Ground, Water
 		ImpactActors: false
-        
+
 LightningStormWeapon1:
 	Inherits: ^LightningStorm1
-        
+
 LightningStormWeapon2:
 	Inherits: ^LightningStorm2
-        
+
 LightningStormWeapon3:
 	Inherits: ^LightningStorm3
-        
+
 LightningStormWeapon4:
 	Inherits: ^LightningStorm1
-        
+
 LightningStormWeapon5:
 	Inherits: ^LightningStorm2
-        
+
 LightningStormWeapon6:
 	Inherits: ^LightningStorm3
-        
+
 LightningStormWeapon7:
 	Inherits: ^LightningStorm1
-        
+
 LightningStormWeapon8:
 	Inherits: ^LightningStorm2
-        
+
 LightningStormWeapon9:
 	Inherits: ^LightningStorm3
-        
+
 LightningStormWeapon10:
 	Inherits: ^LightningStorm3
-		
+
 Demolish:
 	Warhead@1Dam: SpreadDamage
 		DamageTypes: DefaultDeath
 	Warhead@2Eff: CreateEffect
 		Explosions: large_twlt
 		ImpactSounds: expnew09.wav
-		
+
 V3WH:
 	Inherits: UnitExplode
 	Warhead@1Dam: SpreadDamage
@@ -420,7 +420,7 @@ V3WH:
 		Explosions: medium_brnl
 		ImpactSounds: expnew13.wav
 		ValidTargets: Ground, Water
-		
+
 V3EWH:
 	Inherits: UnitExplode
 	Warhead@1Dam: SpreadDamage
@@ -441,7 +441,7 @@ V3EWH:
 		Explosions: medium_brnl
 		ImpactSounds: expnew13.wav
 		ValidTargets: Ground, Water
-		
+
 VirusCloudDamage:
 	ReloadDelay: 5
 	Projectile: InstantHit

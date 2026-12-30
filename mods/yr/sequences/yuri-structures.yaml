@@ -467,30 +467,7 @@ yaggun:
 	damaged-idle: yaggun
 		Start: 1
 		ShadowStart: 4
-	muzzle0: mgun-n
-		Length: *
-		UseTilesetCode: false
-	muzzle1: mgun-nw
-		Length: *
-		UseTilesetCode: false
-	muzzle2: mgun-w
-		Length: *
-		UseTilesetCode: false
-	muzzle3: mgun-sw
-		Length: *
-		UseTilesetCode: false
-	muzzle4: mgun-s
-		Length: *
-		UseTilesetCode: false
-	muzzle5: mgun-se
-		Length: *
-		UseTilesetCode: false
-	muzzle6: mgun-e
-		Length: *
-		UseTilesetCode: false
-	muzzle7: mgun-ne
-		Length: *
-		UseTilesetCode: false
+	Inherits@Muzzle: ^WithMachineGunMuzzle
 	muzzle-stage-2: gunfire
 		Length: *
 		UseTilesetCode: false

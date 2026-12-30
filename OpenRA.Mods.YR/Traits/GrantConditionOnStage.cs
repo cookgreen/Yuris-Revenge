@@ -26,7 +26,11 @@ namespace OpenRA.Mods.YR.Traits
         /// <summary>
         /// condition-delay dictionary
         /// </summary>
-        public Dictionary<string, int> Conditions;
+        public readonly Dictionary<string, int> Conditions;
+
+        [GrantedConditionReference]
+        public string[] GrantedStages => Conditions.Keys.ToArray();
+
         public override object Create(ActorInitializer init)
         {
             return new GrantConditionOnStage(init, this);

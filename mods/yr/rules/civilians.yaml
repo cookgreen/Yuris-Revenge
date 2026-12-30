@@ -12,97 +12,97 @@ civ3:
 civa:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Texan
+		Name: yr-civa-tooltip-name
 	Voiced:
 		VoiceSet: CivilianTexanVoice
 
 civb:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Texan
+		Name: yr-civb-tooltip-name
 	Voiced:
 		VoiceSet: CivilianTexanVoice
 
 civc:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Texan
+		Name: yr-civc-tooltip-name
 	Voiced:
 		VoiceSet: CivilianTexanVoice
 
 civbbp:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Baseball Player
+		Name: yr-civbbp-tooltip-name
 
 civbfm:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Beach Fat Male
+		Name: yr-civbfm-tooltip-name
 
 civbf:
 	Inherits: ^CivilianInfantry
 	Voiced:
 		VoiceSet: CivilianAlliedFemaleVoice
 	Tooltip:
-		Name: Beach Fat Female
+		Name: yr-civbf-tooltip-name
 
 civbtm:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Beach Thin Male
+		Name: yr-civbtm-tooltip-name
 
 civsfm:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Snow Fat Male
+		Name: yr-civsfm-tooltip-name
 	Voiced:
 		VoiceSet: CivilianSovietMaleVoice
 
 civsf:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Snow Fat Male
+		Name: yr-civsf-tooltip-name
 	Voiced:
 		VoiceSet: CivilianSovietFemaleVoice
 
 civstm:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Snow Thin Male
+		Name: yr-civstm-tooltip-name
 	Voiced:
 		VoiceSet: CivilianSovietMaleVoice
 
 vladimir:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Vladimir
+		Name: yr-vladimir-tooltip-name
 	WithInfantryBody:
 		IdleSequences: idle1, idle2
 
 pentgen:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Pentagon General
+		Name: yr-pentgen-tooltip-name
 	Voiced:
 		VoiceSet: GIVoice
 
 ssrv:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Secret Service
+		Name: yr-ssrv-tooltip-name
 
 pres:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: President
-		
+		Name: yr-pres-tooltip-name
+
 mumy:
 	Inherits: ^CivilianInfantry
 	Valued:
 		Cost: 100
 	Tooltip:
-		Name: Evil Mummy
+		Name: yr-mumy-tooltip-name
 	Mobile:
 		Speed: 45
 	Health:
@@ -115,12 +115,14 @@ mumy:
 		Weapon: Mummysmash
 	Voiced:
 		VoiceSet: MummyVoice
-	
+
 eins:
 	Inherits: ^CivilianInfantry
 	Tooltip:
-		Name: Albert Einstein
+		Name: yr-eins-tooltip-name
 	Mobile:
 		Speed: 60
 	Voiced:
 		VoiceSet: EinsteinVoice
+	WithInfantryBody:
+		DefaultAttackSequence: stand

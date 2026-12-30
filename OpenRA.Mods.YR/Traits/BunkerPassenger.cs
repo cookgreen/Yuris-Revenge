@@ -30,6 +30,7 @@ namespace OpenRA.Mods.YR.Traits
 		public readonly PipType PipType = PipType.Green;
 		public readonly int Weight = 1;
         [Desc("Grant a condition when actor is bunkered")]
+        [GrantedConditionReference]
         public readonly string GrantBunkerCondition = null;
 
 		[Desc("Number of retries using alternate transports.")]

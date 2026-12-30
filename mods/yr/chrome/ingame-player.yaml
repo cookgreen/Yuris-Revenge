@@ -1,7 +1,5 @@
 Container@PLAYER_WIDGETS:
 	Children:
-		LogicKeyListener@CONTROLGROUP_KEYHANDLER:
-			Logic: ControlGroupLogic
 		LogicTicker@SIDEBAR_TICKER:
 		Container@SUPPORT_POWERS:
 			Logic: SupportPowerBinLogic
@@ -12,8 +10,8 @@ Container@PLAYER_WIDGETS:
 					IconSize: 60, 48
 					IconSpriteOffset: -1, -1
 					TooltipContainer: TOOLTIP_CONTAINER
-					ReadyText: READY
-					HoldText: ON HOLD
+					ReadyText: yr-ingame-player-supportpowers-support-palette-readytext
+					HoldText: yr-ingame-player-supportpowers-support-palette-holdtext
 					HotkeyPrefix: SupportPower
 					HotkeyCount: 6
 				Container@PALETTE_FOREGROUND:
@@ -56,8 +54,8 @@ Container@PLAYER_WIDGETS:
 					Background:
 					Key: AttackMove
 					DisableKeySound: true
-					TooltipText: Attack Move
-					TooltipDesc: Selected units will move to the desired location\nand attack any enemies they encounter en route.\n\nHold {(Ctrl)} while targeting to order an Assault Move\nthat attacks any units or structures encountered en route.\n\nLeft-click icon then right-click on target location.
+					TooltipText: yr-ingame-player-button-attack-move-tooltiptext
+					TooltipDesc: yr-ingame-player-button-attack-move-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
 					Children:
@@ -74,8 +72,8 @@ Container@PLAYER_WIDGETS:
 					VisualHeight: 0
 					Background:
 					DisableKeySound: true
-					TooltipText: Force Move
-					TooltipDesc: Selected units will move to the desired location\n - Default activity for the target is suppressed\n - Vehicles will attempt to crush enemies at the target location\n\nLeft-click icon then right-click on target.\nHold {(Alt)} to activate temporarily while commanding units.
+					TooltipText: yr-ingame-player-button-force-move-tooltiptext
+					TooltipDesc: yr-ingame-player-button-force-move-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
 					Children:
@@ -92,8 +90,8 @@ Container@PLAYER_WIDGETS:
 					VisualHeight: 0
 					Background:
 					DisableKeySound: true
-					TooltipText: Force Attack
-					TooltipDesc: Selected units will attack the targeted unit or location\nignoring their default activity for the target.\n\nLeft-click icon then right-click on target.\nHold {(Ctrl)} to activate temporarily while commanding units.
+					TooltipText: yr-ingame-player-button-force-attack-tooltiptext
+					TooltipDesc: yr-ingame-player-button-force-attack-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
 					Children:
@@ -111,8 +109,8 @@ Container@PLAYER_WIDGETS:
 					Background:
 					Key: Guard
 					DisableKeySound: true
-					TooltipText: Guard
-					TooltipDesc: Selected units will follow the targeted unit.\n\nLeft-click icon then right-click on target unit.
+					TooltipText: yr-ingame-player-button-guard-tooltiptext
+					TooltipDesc: yr-ingame-player-button-guard-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -130,8 +128,8 @@ Container@PLAYER_WIDGETS:
 					Key: Deploy
 					DisableKeyRepeat: true
 					DisableKeySound: true
-					TooltipText: Deploy
-					TooltipDesc: Selected units will perform their default deploy activity\n - MCVs will unpack into a Construction Yard\n - Construction Yards will re-pack into a MCV\n - Transports will unload their passengers\n - Demolition Trucks and MAD Tanks will self-destruct\n - Aircraft will return to base\n\nActs immediately on selected units.
+					TooltipText: yr-ingame-player-button-deploy-tooltiptext
+					TooltipDesc: yr-ingame-player-button-deploy-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -149,8 +147,8 @@ Container@PLAYER_WIDGETS:
 					Key: Scatter
 					DisableKeyRepeat: true
 					DisableKeySound: true
-					TooltipText: Scatter
-					TooltipDesc: Selected units will stop their current activity\nand move to a nearby location.\n\nActs immediately on selected units.
+					TooltipText: yr-ingame-player-button-scatter-tooltiptext
+					TooltipDesc: yr-ingame-player-button-scatter-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -168,8 +166,8 @@ Container@PLAYER_WIDGETS:
 					Key: Stop
 					DisableKeyRepeat: true
 					DisableKeySound: true
-					TooltipText: Stop
-					TooltipDesc: Selected units will stop their current activity.\n\nActs immediately on selected units.
+					TooltipText: yr-ingame-player-button-stop-tooltiptext
+					TooltipDesc: yr-ingame-player-button-stop-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -185,8 +183,8 @@ Container@PLAYER_WIDGETS:
 					VisualHeight: 0
 					Background:
 					DisableKeySound: true
-					TooltipText: Waypoint Mode
-					TooltipDesc: Use Waypoint Mode to give multiple linking commands\nto the selected units. Units will execute the commands\nimmediately upon receiving them.\n\nLeft-click icon then give commands in the game world.\nHold {(Shift)} to activate temporarily while commanding units.
+					TooltipText: yr-ingame-player-button-queue-orders-tooltiptext
+					TooltipDesc: yr-ingame-player-button-queue-orders-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: BUTTON_WITH_DESC_HIGHLIGHT_TOOLTIP
 					Children:
@@ -211,8 +209,8 @@ Container@PLAYER_WIDGETS:
 					Key: StanceAttackAnything
 					DisableKeyRepeat: true
 					DisableKeySound: true
-					TooltipText: Attack Anything Stance
-					TooltipDesc: Set the selected units to Attack Anything stance:\n - Units will attack enemy units and structures on sight\n - Units will pursue attackers across the battlefield
+					TooltipText: yr-ingame-player-button-stance-attackanything-tooltiptext
+					TooltipDesc: yr-ingame-player-button-stance-attackanything-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -230,8 +228,8 @@ Container@PLAYER_WIDGETS:
 					Key: StanceDefend
 					DisableKeyRepeat: true
 					DisableKeySound: true
-					TooltipText: Defend Stance
-					TooltipDesc: Set the selected units to Defend stance:\n - Units will attack enemy units on sight\n - Units will not move or pursue enemies
+					TooltipText: yr-ingame-player-button-stance-defend-tooltiptext
+					TooltipDesc: yr-ingame-player-button-stance-defend-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -249,8 +247,8 @@ Container@PLAYER_WIDGETS:
 					Key: StanceReturnFire
 					DisableKeyRepeat: true
 					DisableKeySound: true
-					TooltipText: Return Fire Stance
-					TooltipDesc: Set the selected units to Return Fire stance:\n - Units will retaliate against enemies that attack them\n - Units will not move or pursue enemies
+					TooltipText: yr-ingame-player-button-stance-returnfire-tooltiptext
+					TooltipDesc: yr-ingame-player-button-stance-returnfire-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -268,8 +266,8 @@ Container@PLAYER_WIDGETS:
 					Key: StanceHoldFire
 					DisableKeyRepeat: true
 					DisableKeySound: true
-					TooltipText: Hold Fire Stance
-					TooltipDesc: Set the selected units to Hold Fire stance:\n - Units will not fire upon enemies\n - Units will not move or pursue enemies
+					TooltipText: yr-ingame-player-button-stance-holdfire-tooltiptext
+					TooltipDesc: yr-ingame-player-button-stance-holdfire-tooltipdesc
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -301,7 +299,7 @@ Container@PLAYER_WIDGETS:
 							Width: 62
 							Height: 23
 							Background: debug-button
-							TooltipText: Debug Menu
+							TooltipText: yr-ingame-player-menubutton-debug-button-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							VisualHeight: 0
 						MenuButton@OPTIONS_BUTTON:
@@ -312,7 +310,7 @@ Container@PLAYER_WIDGETS:
 							Width: 69
 							Height: 23
 							Background: options-button
-							TooltipText: Options
+							TooltipText: yr-ingame-player-menubutton-options-button-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							VisualHeight: 0
 						Button@REPAIR_BUTTON:
@@ -323,7 +321,7 @@ Container@PLAYER_WIDGETS:
 							Height: 34
 							Background: repair-button
 							Key: Repair
-							TooltipText: Repair
+							TooltipText: yr-ingame-player-button-repair-button-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							VisualHeight: 0
 							Children:
@@ -339,7 +337,7 @@ Container@PLAYER_WIDGETS:
 							Height: 34
 							Background: beacon-button
 							Key: PlaceBeacon
-							TooltipText: Place Beacon
+							TooltipText: yr-ingame-player-button-beacon-button-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							VisualHeight: 0
 							Children:
@@ -355,7 +353,7 @@ Container@PLAYER_WIDGETS:
 							Height: 34
 							Background: sell-button
 							Key: Sell
-							TooltipText: Sell
+							TooltipText: yr-ingame-player-button-sell-button-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							VisualHeight: 0
 							Children:
@@ -408,7 +406,7 @@ Container@PLAYER_WIDGETS:
 					Width: 50
 					Height: 23
 					Font: Bold
-					Text: {0}
+					Text: yr-ingame-player-labelwithtooltip-cash-text
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: SIMPLE_TOOLTIP
 					Children:
@@ -426,7 +424,7 @@ Container@PLAYER_WIDGETS:
 					Height: 23
 					Align: Right
 					Font: Bold
-					Text: {0}
+					Text: yr-ingame-player-labelwithtooltip-power-text
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: SIMPLE_TOOLTIP
 					Children:
@@ -478,8 +476,8 @@ Container@PLAYER_WIDGETS:
 					X: 24
 					Y: 2
 					TooltipContainer: TOOLTIP_CONTAINER
-					ReadyText: READY
-					HoldText: ON HOLD
+					ReadyText: yr-ingame-player-productionpalette-production-palette-readytext
+					HoldText: yr-ingame-player-productionpalette-production-palette-holdtext
 					IconSize: 60, 48
 					IconMargin: 2, 2
 					IconSpriteOffset: -1, -1
@@ -509,7 +507,7 @@ Container@PLAYER_WIDGETS:
 							Height: 32
 							VisualHeight: 0
 							Background: buildings-button
-							TooltipText: Buildings
+							TooltipText: yr-ingame-player-productiontypebutton-building-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							ProductionGroup: Building
 							Key: ProductionTypeBuilding
@@ -526,7 +524,7 @@ Container@PLAYER_WIDGETS:
 							Height: 32
 							VisualHeight: 0
 							Background: support-button
-							TooltipText: Support
+							TooltipText: yr-ingame-player-productiontypebutton-support-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							ProductionGroup: Support
 							Key: ProductionTypeDefense
@@ -543,7 +541,7 @@ Container@PLAYER_WIDGETS:
 							Height: 32
 							VisualHeight: 0
 							Background: infantry-button
-							TooltipText: Infantry
+							TooltipText: yr-ingame-player-productiontypebutton-infantry-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							ProductionGroup: Infantry
 							Key: ProductionTypeInfantry
@@ -560,7 +558,7 @@ Container@PLAYER_WIDGETS:
 							Height: 32
 							VisualHeight: 0
 							Background: vehicles-button
-							TooltipText: Vehicles
+							TooltipText: yr-ingame-player-productiontypebutton-vehicle-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							ProductionGroup: Vehicle
 							Key: ProductionTypeVehicle
@@ -577,7 +575,7 @@ Container@PLAYER_WIDGETS:
 							Height: 32
 							VisualHeight: 0
 							Background: aircrafts-button
-							TooltipText: Aircraft
+							TooltipText: yr-ingame-player-productiontypebutton-aircraft-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							ProductionGroup: Aircraft
 							Key: ProductionTypeAircraft
@@ -594,7 +592,7 @@ Container@PLAYER_WIDGETS:
 							Height: 32
 							VisualHeight: 0
 							Background: ships-button
-							TooltipText: Naval
+							TooltipText: yr-ingame-player-productiontypebutton-naval-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 							ProductionGroup: Ship
 							Key: ProductionTypeNaval
@@ -612,7 +610,7 @@ Container@PLAYER_WIDGETS:
 							Height: 27
 							VisualHeight: 0
 							Background: scrollup-buttons
-							TooltipText: Scroll up
+							TooltipText: yr-ingame-player-button-scroll-up-button-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER
 						Button@SCROLL_DOWN_BUTTON:
 							Logic: AddFactionSuffixLogic
@@ -622,5 +620,5 @@ Container@PLAYER_WIDGETS:
 							Height: 27
 							VisualHeight: 0
 							Background: scrolldown-buttons
-							TooltipText: Scroll down
+							TooltipText: yr-ingame-player-button-scroll-down-button-tooltiptext
 							TooltipContainer: TOOLTIP_CONTAINER

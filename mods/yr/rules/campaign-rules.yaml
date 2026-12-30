@@ -11,15 +11,15 @@ Player:
 		DefaultCashDropdownLocked: True
 		DefaultCash: 0
 	ModularBot@CampaignAI:
-		Name: Campaign Player AI
+		Name: yr-campaign-ai
 		Type: campaign
 
 World:
 	CrateSpawner:
 		CheckboxEnabled: False
 		CheckboxLocked: True
-	-SpawnMPUnits:
-	-MPStartLocations:
+	-SpawnStartingUnits:
+	-MapStartingLocations:
 	ObjectivesPanel:
 		PanelName: MISSION_OBJECTIVES
 	MapBuildRadius:

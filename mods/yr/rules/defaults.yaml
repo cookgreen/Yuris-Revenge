@@ -6,7 +6,6 @@
 	GivesExperience:
 		PlayerExperienceModifier: 1
 	ScriptTriggers:
-	ConditionManager:
 	Huntable:
 
 ^SpriteActor:
@@ -204,13 +203,12 @@
 	ReloadDelayMultiplier@ELITE:
 		RequiresCondition: rank-elite
 		Modifier: 75
-	SelfHealing@ELITE:
+	ChangesHealth@ELITE:
 		Step: 2
 		Delay: 100
-		HealIfBelow: 100
+		StartIfBelow: 100
 		DamageCooldown: 125
 		RequiresCondition: rank-veteran && !rank-elite
-		Modifier: 90
 	InaccuracyMultiplier@ELITE:
 		RequiresCondition: rank-elite
 		Modifier: 50
@@ -218,17 +216,15 @@
 		Image: rank
 		Sequence: veteran
 		Palette: pips
-		ReferencePoint: Bottom, Right
+		Position: BottomRight
 		RequiresCondition: rank-veteran && !rank-elite
-		ZOffset: 256
 	WithDecoration@ELITE:
 		Image: rank
 		Sequence: elite
 		Palette: pips
-		ReferencePoint: Bottom, Right
+		Position: BottomRight
 		RequiresCondition: rank-elite
-		ZOffset: 256
-        
+
 ^AffectedByIndustrialPlant:
 	ProductionCostMultiplier@INDUSTRAL_PLANT:
 		Multiplier: 75
@@ -265,7 +261,7 @@
 
 ^ForceShieldable:
 	WithColoredOverlay@forceshield:
-		Palette: forceshield
+		Color: 0000E180
 		RequiresCondition: forceshieldability
 	DamageMultiplier@forceshield:
 		RequiresCondition: forceshieldability
@@ -277,7 +273,7 @@
 
 ^Chaosgasable:
 	WithColoredOverlay@chaosgas:
-		Palette: chaosgas
+		Color: 80000080
 		RequiresCondition: chaosgasability
 	TimedConditionBar:
 		Condition: chaosgasability
@@ -285,14 +281,14 @@
 		Condition: chaosgasability
 	Berserkable:
 		RequiresCondition: chaosgasability
-		
+
 ^Diskdrainshutdownpowerable:
 	ExternalCondition@diskdrainability:
 		Condition: diskdrainability
 	ShutdownPower:
 		Duration: 10
 		RequiresCondition: diskdrainability
-		
+
 ^Diskdraintransfercashable:
 	ExternalCondition@diskdrainability:
 		Condition: diskdrainability
@@ -306,7 +302,7 @@
 	Targetable@REFIMERY:
 		TargetTypes: refinery
 		RequiresCondition: normalcash
-	
+
 ^Tractable:
 	Tractable:
 		TractingCondition: tracting
@@ -322,10 +318,10 @@
 		Offset: 43, 128, 0
 		ZOffset: -129
 		RequiresCondition: tracting
-		
+
 ^Markerable:
 	WithColoredOverlay@marker:
-		Palette: marker
+		Color: 78000080
 		RequiresCondition: markerability
 	ExternalCondition@MARKERABILITY:
 		Condition: markerability
@@ -335,7 +331,7 @@
 		Condition: chronodisable
 		Color: FFFFFF
 	Mobile:
-		PauseOnCondition: !(!chronodisable)
+		PauseOnCondition: chronodisable
 	ExternalCondition@CHRONODISABLE:
 		Condition: chronodisable
 
@@ -380,16 +376,16 @@
 	AttackMove:
 		AssaultMoveCondition: assault-move
 		Voice: Attack
-		
+
 ^AutoTargetRobotTankGroundAssaultMove:
 	AutoTarget:
-		AttackAnythingCondition: stance-attackanything && robotcenter
+		AttackAnythingCondition: stance-attackanything
 	AutoTargetPriority@DEFAULT:
 		RequiresCondition: !stance-attackanything && !assault-move && robotcenter
 	AutoTargetPriority@ATTACKANYTHING:
 		RequiresCondition: (stance-attackanything || assault-move) && robotcenter
 	AttackMove:
-		AssaultMoveCondition: assault-move && robotcenter
+		AssaultMoveCondition: assault-move
 		Voice: Attack
 
 ^AutoTargetAir:
@@ -431,7 +427,6 @@
 	OwnerLostAction:
 		Action: Kill
 	SelectionDecorations:
-		Palette: pips
 	Selectable:
 		Priority: 3
 	Targetable:
@@ -452,14 +447,11 @@
 		DamagedSounds: gdamag1a.wav, gdamag1b.wav, gdamag1c.wav, gdamag1d.wav, gdamag1e.wav
 		DestroyedSounds: bgendiea.wav, bgendieb.wav, bgendiec.wav, bgendied.wav, bgendiee.wav, bgendief.wav
 	WithSpriteBody:
-	Explodes:
+	FireWarheadsOnDeath:
 		Type: Footprint
 		Weapon: UnitExplodeSmall
-		Sequences: building, large_bang, large_brnl, verylarge_clsn, large_tumu
 	RepairableBuilding:
-		IndicatorPalette: mouse
-	EngineerRepairable:
-		Voice: Attack
+	InstantlyRepairable:
 	SpawnActorsOnSell@allies:
 		ActorTypes: e1, e1, e1
 		Factions: america, germany, england, france, korea
@@ -492,7 +484,7 @@
 	WithBuildingRepairDecoration:
 		Image: allyrepair
 		Sequence: repair
-		ReferencePoint: Center
+		Position: Center
 		Palette: mouse
 	ActorPreviewPlaceBuildingPreview:
 
@@ -522,10 +514,10 @@
 	RevealsShroud:
 		Range: 4c0
 	Tooltip:
-		Name: Civilian Building
+		Name: yr-civbuilding-tooltip-name
 	MapEditorData:
 		Categories: Civilian building
-		
+
 ^GarrisonableBuilding:
 	Inherits: ^CivBuilding
 	Inherits@AUTOTARGET: ^AutoTargetGround
@@ -589,12 +581,12 @@
 	OwnerLostAction:
 		Action: ChangeOwner
 	Selectable:
-		Bounds: 50, 228, 0, 0
+		Bounds: 1206, 11004, 0, 0
 	Building:
 		Footprint: x
 		Dimensions: 1, 1
 	Tooltip:
-		Name: Flag
+		Name: yr-flag-tooltip-name
 	Health:
 		HP: 20
 	Armor:
@@ -625,7 +617,6 @@
 	FrozenUnderFog:
 	-CombatDebugOverlay:
 	-DrawLineToTarget:
-	-ConditionManager:
 	Building:
 		Dimensions: 1,1
 		Footprint: x
@@ -692,12 +683,9 @@
 		Range: 4c0
 	Mobile:
 		Voice: Move
-		Crushes: crate
-		SharesCell: true
 		Locomotor: foot
 	WithTextControlGroupDecoration:
 	SelectionDecorations:
-		Palette: pips
 	Selectable:
 	Targetable:
 		TargetTypes: Ground, Infantry, DetonateAttack, Disguise
@@ -769,6 +757,7 @@
 		RepairActors: cahosp
 		Voice: Move
 	ChronoshiftableWithSpriteEffect:
+		Image: chrono
 		ExplodeInstead: true
 	MapEditorData:
 		Categories: Infantry
@@ -793,7 +782,7 @@
 		ClosingSequence: close
 	ExternalCondition@PARACHUTE:
 		Condition: parachute
-		
+
 ^WithSwimSuit:
 	WithInfantryBody:
 		RequiresCondition: !swimming
@@ -829,7 +818,7 @@
 	Inherits@MC: ^MindControllable
 	Inherits@SMC: ^SuperMindControllable
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Valued:
 		Cost: 10
 	DeliversCash:
@@ -837,7 +826,8 @@
 		PlayerExperience: 2
 		Voice: Move
 	Tooltip:
-		GenericName: Civilian
+		Name: yr-civilianinfantry-tooltip-name
+		GenericName: yr-civilianinfantry-tooltip-genericname
 	Health:
 		HP: 50
 	Mobile:
@@ -847,6 +837,7 @@
 		Range: 2c0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	ProximityCaptor:
 		Types: CivilianInfantry
 	ScaredyCat:
@@ -880,9 +871,10 @@
 	Mobile:
 		Speed: 40
 	Selectable:
-		Bounds: 45, 25, 0, -8
+		Bounds: 1086, 1206, 0, -386
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	DeathSounds@burned:
 		Voice: Die
 	DeathSounds@zapped:
@@ -904,6 +896,13 @@
 	MapEditorData:
 		Categories: Animal
 
+^MachineShopRepair:
+	ChangesHealth@MACHSHOP:
+		RequiresCondition: machshop
+	GrantConditionOnPrerequisite@MACHINE_SHOP:
+		Condition: machshop
+		Prerequisites: machshop
+
 ^Vehicle:
 	Inherits@1: ^ExistsInWorld
 	Inherits@2: ^GainsExperience
@@ -916,13 +915,12 @@
 		Action: Kill
 	Mobile:
 		Voice: Move
-		TurnSpeed: 5
-		PauseOnCondition: !(!bunkered)
+		TurnSpeed: 20
+		PauseOnCondition: bunkered || chronodisable
 		Locomotor: wheeled
 	SelectionDecorations:
-		Palette: pips
 	Selectable:
-		Bounds: 32,32
+		Bounds: 772, 1544
 	Targetable:
 		TargetTypes: Ground, Vehicle, Repair, DetonateAttack
 	Repairable:
@@ -950,7 +948,7 @@
 		QuantizedFacings: 0
 		CameraPitch: 85
 		UseClassicPerspectiveFudge: false
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplodeSmall
 		EmptyWeapon: UnitExplodeSmall
 	RenderVoxels:
@@ -979,7 +977,8 @@
 	OwnerLostAction:
 		Action: ChangeOwner
 	Tooltip:
-		GenericName: Civilian Vehicle
+		Name: yr-civvehicle-tooltip-name
+		GenericName: yr-civvehicle-tooltip-genericname
 	Valued:
 		Cost: 800
 	Mobile:
@@ -992,7 +991,7 @@
 	RevealsShroud:
 		Range: 5c0
 	Selectable:
-		Bounds: 64, 52, 0, -6
+		Bounds: 1544, 2509, 0, -289
 	WithVoxelBody:
 	Voiced:
 		VoiceSet: CarVoice
@@ -1007,7 +1006,6 @@
 		TargetTypes: Air
 		RequiresCondition: airborne
 	SelectionDecorations:
-		Palette: pips
 	Selectable:
 	Aircraft:
 		Voice: Move
@@ -1045,13 +1043,6 @@
 	Inherits@1: ^NeutralAircraft
 	Inherits@2: ^GainsExperience
 	WithTextControlGroupDecoration:
-	ChronoshiftableWithSpriteEffect:
-		Image: chrono
-		WarpInSequence: warpin
-		WarpOutSequence: warpout
-		ChronoshiftSound: schrmov.wav
-		ReturnToOrigin: false
-		RequiresCondition: !airborne
 
 ^Plane:
 	Inherits@1: ^Aircraft
@@ -1081,7 +1072,8 @@
 		Type: CenterPosition
 	ScriptTriggers:
 	Tooltip:
-		GenericName: Destroyed Aircraft
+		Name: yr-husk-tooltip-name
+		GenericName: yr-husk-tooltip-genericname
 	Health:
 		HP: 1
 	FallsToEarth:
@@ -1095,7 +1087,7 @@
 	Inherits: ^Husk
 	FallsToEarth:
 		Explosion: PlaneExplode
-		Spins: false
+		MaximumSpinSpeed: 0
 		Moves: true
 
 ^HelicopterHusk:
@@ -1114,7 +1106,7 @@
 	Inherits@6: ^Chaosgasable
 	Mobile:
 		Voice: Move
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Locomotor: naval
 	LeavesTrails:
 		Image: wake
@@ -1123,9 +1115,8 @@
 		StationaryInterval: 18
 		MovingInterval: 6
 	SelectionDecorations:
-		Palette: pips
 	Selectable:
-		Bounds: 32,32
+		Bounds: 772, 1544
 	Targetable:
 		TargetTypes: Ground, Repair
 	Repairable:
@@ -1143,8 +1134,9 @@
 		CameraPitch: 85
 		UseClassicPerspectiveFudge: false
 	Tooltip:
-		GenericName: Ship
-	Explodes:
+		Name: yr-ship-tooltip-name
+		GenericName: yr-ship-tooltip-genericname
+	FireWarheadsOnDeath:
 		Weapon: UnitExplodeSmall
 		EmptyWeapon: UnitExplodeSmall
 	RenderVoxels:
@@ -1165,11 +1157,11 @@
 		ReturnToOrigin: false
 	MapEditorData:
 		Categories: Naval
-        
+
 ^OreDrill:
 	Inherits@1: ^SpriteActor
 	Tooltip:
-		Name: Ore Drill
+		Name: yr-oredrill-tooltip-name
 	WithSpriteBody:
 	Building:
 		Footprint: x
@@ -1203,7 +1195,7 @@
 	AppearsOnRadar:
 	BodyOrientation:
 	Tooltip:
-		Name: Tree
+		Name: yr-tree-tooltip-name
 	QuantizeFacingsFromSequence:
 	RenderSprites:
 		Palette: terrain
@@ -1221,21 +1213,21 @@
 ^StreetSign:
 	Inherits: ^Tree
 	Tooltip:
-		Name: Street Sign
+		Name: yr-streetsign-tooltip-name
 	MapEditorData:
 		Categories: Decoration
 
 ^TrafficLight:
 	Inherits: ^Tree
 	Tooltip:
-		Name: Traffic Light
+		Name: yr-trafficlight-tooltip-name
 	MapEditorData:
 		Categories: Decoration
 
 ^StreetLight:
 	Inherits: ^Tree
 	Tooltip:
-		Name: Street Light
+		Name: yr-streetlight-tooltip-name
 	Armor:
 		Type: steel
 	Health:
@@ -1246,7 +1238,7 @@
 ^TelephonePole:
 	Inherits: ^Tree
 	Tooltip:
-		Name: Utility Pole
+		Name: yr-telephonepole-tooltip-name
 	Health:
 		HP: 20
 	Armor:
@@ -1264,7 +1256,7 @@
 	AppearsOnRadar:
 	BodyOrientation:
 	Tooltip:
-		Name: Rock
+		Name: yr-rock-tooltip-name
 	QuantizeFacingsFromSequence:
 	RenderSprites:
 		Palette: terrain
@@ -1278,8 +1270,8 @@
 	Inherits@1: ^SpriteActor
 	HiddenUnderFog:
 	Tooltip:
-		Name: Crate
-		GenericName: Crate
+		Name: yr-crate-tooltip-name
+		GenericName: yr-crate-tooltip-genericname
 	Crate:
 		TerrainTypes: Clear, Rough, Road, Ore, Gems
 	RenderSprites:
@@ -1291,7 +1283,7 @@
 	MapEditorData:
 		Categories: System
 	Interactable:
-	
+
 ^ShootableMissile:
 	Inherits@1: ^ExistsInWorld
 	Inherits@4: ^SpriteActor
@@ -1299,38 +1291,40 @@
 		LaunchAngle: 128
 		Speed: 170
 		AirborneCondition: airborne
-	AutoTarget@GROUND:
+	Targetable@GROUND:
 		TargetTypes: Ground, Repair, Vehicle
 		RequiresCondition: !airborne
-	AutoTarget@AIRBORNE:
+	Targetable@AIRBORNE:
 		TargetTypes: Air
 		RequiresCondition: airborne
 	HiddenUnderFog:
 		Type: GroundPosition
 	Tooltip:
-		GenericName: Missile
+		Name: yr-shootablemissile-tooltip-name
+		GenericName: yr-shootablemissile-tooltip-genericname
 	WithShadow:
 		Offset: 43, 128, 0
 		ZOffset: -129
 	WithFacingSpriteBody:
 	HitShape:
-	
+
 ^ShootableMissileVoxel:
 	Inherits@1: ^ExistsInWorld
 	ShootableBallisticMissile:
 		LaunchAngle: 128
 		Speed: 170
 		AirborneCondition: airborne
-	AutoTarget@GROUND:
+	Targetable@GROUND:
 		TargetTypes: Ground, Repair, Vehicle
 		RequiresCondition: !airborne
-	AutoTarget@AIRBORNE:
+	Targetable@AIRBORNE:
 		TargetTypes: Air
 		RequiresCondition: airborne
 	HiddenUnderFog:
 		Type: GroundPosition
 	Tooltip:
-		GenericName: Missile
+		Name: yr-shootablemissilevoxel-tooltip-name
+		GenericName: yr-shootablemissilevoxel-tooltip-genericname
 	WithShadow:
 		Offset: 43, 128, 0
 		ZOffset: -129

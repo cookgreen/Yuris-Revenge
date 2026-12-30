@@ -438,9 +438,9 @@ gagate_a:
 		Length: 10
 		ShadowStart: 21
 	make: gagate_a
-		Start: 10
-		Length: -10
-		ShadowStart: 30
+		Frames: 9, 8, 7, 6, 5, 4, 3, 2, 1, 0
+		Length: 10
+		ShadowStart: 20
 
 spkr01:
 	Defaults:

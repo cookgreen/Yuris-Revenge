@@ -33,7 +33,7 @@ namespace OpenRA.Mods.YR.Traits.SupportPowers
         public readonly int Range = 10;
 
         public readonly string EffectImage = null;
-        [SequenceReference("EffectImage")]
+        [SequenceReference("EffectImage", allowNullImage: true)]
         public readonly string EffectSequence = "idle";
 
         [PaletteReference]
@@ -101,7 +101,7 @@ namespace OpenRA.Mods.YR.Traits.SupportPowers
                                     {
                                         palette = info.EffectPalette;
                                     }
-                                    w.Add(new SpriteEffect(victimPos, w, victimActor.Info.Name, info.EffectSequence, palette));
+                                    w.Add(new SpriteEffect(victimPos, w, info.EffectImage ?? victimActor.Info.Name, info.EffectSequence, palette));
                                 }
                                 CPos pos = victimActor.World.Map.CellContaining(victimActor.CenterPosition);
                                 dics.Add(new TypeDictionary

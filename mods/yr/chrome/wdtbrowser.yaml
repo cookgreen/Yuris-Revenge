@@ -11,7 +11,7 @@ Background@WDT_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Center
-			Text: World Domination Tour
+			Text: yr-wdtbrowser-label-wdtbrowser-title-text
 		Background@SPRITE_BG:
 			X: 20
 			Y: 20
@@ -24,13 +24,13 @@ Background@WDT_PANEL:
 					ImageCollection: wdt-america
 					ImageName: background
 		Button@START_BUTTON:
-			Key: enter
+			Key: return
 			X: 20
 			Y: PARENT_BOTTOM - 45
 			Width: 160
 			Height: 25
 			Font: Bold
-			Text: Start
+			Text: yr-wdtbrowser-button-start-button-text
 		Button@CLOSE_BUTTON:
 			Key: escape
 			X: PARENT_RIGHT - 180
@@ -38,5 +38,5 @@ Background@WDT_PANEL:
 			Width: 160
 			Height: 25
 			Font: Bold
-			Text: Close
+			Text: yr-wdtbrowser-button-close-button-text
 		TooltipContainer@TOOLTIP_CONTAINER:

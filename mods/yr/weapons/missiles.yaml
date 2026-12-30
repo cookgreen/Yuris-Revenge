@@ -47,7 +47,7 @@ Maverick:
 		Inaccuracy: 128
 		HorizontalRateOfTurn: 8
 		RangeLimit: 10c204
-		ContrailColor: D8D8FF
+		ContrailStartColor: D8D8FF
 	Warhead@1Dam: SpreadDamage
 		Spread: 128
 		Damage: 200
@@ -94,7 +94,7 @@ HoverMissile:
 		Inaccuracy: 128
 		HorizontalRateOfTurn: 8
 		RangeLimit: 14c512
-		ContrailColor: D8D8FF
+		ContrailStartColor: D8D8FF
 	Warhead@1Dam: SpreadDamage
 		Spread: 128
 		Damage: 25
@@ -226,7 +226,7 @@ MissileLauncher:
 		Speed: 512
 		Arm: 2
 		RangeLimit: 14c512
-		ContrailColor: D8D8FF
+		ContrailStartColor: D8D8FF
 		MinimumLaunchAngle: 255
 		MaximumLaunchAngle: 255
 		MaximumLaunchSpeed: 384
@@ -260,7 +260,7 @@ MissileLauncher:
 		ValidTargets: Water
 	Warhead@4Smu: LeaveSmudge
 		SmudgeType: SmallCrater
-		
+
 MissileLauncherE:
 	Inherits: MissileLauncher
 	ReloadDelay: 20
@@ -281,7 +281,7 @@ HornetBomb:
 		Inaccuracy: 128
 		HorizontalRateOfTurn: 8
 		RangeLimit: 7c204
-		ContrailColor: D8D8FF
+		ContrailStartColor: D8D8FF
 	Warhead@1Dam: SpreadDamage
 		Spread: 128
 		Damage: 40
@@ -322,7 +322,7 @@ ASWBomb:
 		Inaccuracy: 128
 		HorizontalRateOfTurn: 8
 		RangeLimit: 7c204
-		ContrailColor: D8D8FF
+		ContrailStartColor: D8D8FF
 	Warhead@1Dam: SpreadDamage
 		Spread: 128
 		Damage: 40

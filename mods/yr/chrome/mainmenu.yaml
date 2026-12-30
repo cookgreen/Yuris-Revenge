@@ -43,7 +43,7 @@ Container@MAINMENU:
 							Y: 20
 							Width: 200
 							Height: 30
-							Text: Red Alert 2 Yuri's Revenge
+							Text: yr-mainmenu-label-mainmenu-label-title-text
 							Align: Center
 							Font: Bold
 						Button@SINGLEPLAYER_BUTTON:
@@ -51,42 +51,42 @@ Container@MAINMENU:
 							Y: 60
 							Width: 140
 							Height: 30
-							Text: Singleplayer
+							Text: yr-mainmenu-button-singleplayer-button-text
 							Font: Bold
 						Button@MULTIPLAYER_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 100
 							Width: 140
 							Height: 30
-							Text: Multiplayer
+							Text: yr-mainmenu-button-multiplayer-button-text
 							Font: Bold
 						Button@SETTINGS_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 140
 							Width: 140
 							Height: 30
-							Text: Settings
+							Text: yr-mainmenu-button-settings-button-text
 							Font: Bold
 						Button@EXTRAS_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 180
 							Width: 140
 							Height: 30
-							Text: Extras
+							Text: yr-mainmenu-button-extras-button-text
 							Font: Bold
 						Button@CONTENT_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 220
 							Width: 140
 							Height: 30
-							Text: Manage Content
+							Text: yr-mainmenu-button-content-button-text
 							Font: Bold
 						Button@QUIT_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 260
 							Width: 140
 							Height: 30
-							Text: Quit
+							Text: yr-mainmenu-button-quit-button-text
 							Font: Bold
 				Background@SINGLEPLAYER_MENU:
 					Width: PARENT_RIGHT
@@ -97,7 +97,7 @@ Container@MAINMENU:
 							Y: 20
 							Width: 200
 							Height: 30
-							Text: Singleplayer
+							Text: yr-mainmenu-label-singleplayer-menu-title-text
 							Align: Center
 							Font: Bold
 						Button@SKIRMISH_BUTTON:
@@ -105,21 +105,21 @@ Container@MAINMENU:
 							Y: 60
 							Width: 140
 							Height: 30
-							Text: Skirmish
+							Text: yr-mainmenu-button-skirmish-button-text
 							Font: Bold
 						Button@MISSIONS_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 100
 							Width: 140
 							Height: 30
-							Text: Missions
+							Text: yr-mainmenu-button-missions-button-text
 							Font: Bold
 						Button@LOAD_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 140
 							Width: 140
 							Height: 30
-							Text: Load
+							Text: yr-mainmenu-button-load-button-text
 							Font: Bold
 						Button@BACK_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
@@ -127,7 +127,7 @@ Container@MAINMENU:
 							Y: 260
 							Width: 140
 							Height: 30
-							Text: Back
+							Text: yr-mainmenu-button-back-button-text
 							Font: Bold
 				Background@MULTIPLAYER_MENU:
 					Width: PARENT_RIGHT
@@ -138,7 +138,7 @@ Container@MAINMENU:
 							Y: 20
 							Width: 200
 							Height: 30
-							Text: Multiplayer
+							Text: yr-mainmenu-label-multiplayer-menu-title-text
 							Align: Center
 							Font: Bold
 						Button@ONLINEGAME_BUTTON:
@@ -146,14 +146,14 @@ Container@MAINMENU:
 							Y: 60
 							Width: 140
 							Height: 30
-							Text: Online Game
+							Text: yr-mainmenu-button-onlinegame-button-text
 							Font: Bold
 						Button@WD_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 100
 							Width: 140
 							Height: 30
-							Text: World Domination
+							Text: yr-mainmenu-button-wd-button-text
 							Font: Bold
 						Button@BACK_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
@@ -161,7 +161,7 @@ Container@MAINMENU:
 							Y: 260
 							Width: 140
 							Height: 30
-							Text: Back
+							Text: yr-mainmenu-button-back-button-text
 							Font: Bold
 				Background@EXTRAS_MENU:
 					Width: PARENT_RIGHT
@@ -172,7 +172,7 @@ Container@MAINMENU:
 							Y: 20
 							Width: 200
 							Height: 30
-							Text: Extras
+							Text: yr-mainmenu-label-extras-menu-title-text
 							Align: Center
 							Font: Bold
 						Button@REPLAYS_BUTTON:
@@ -180,35 +180,35 @@ Container@MAINMENU:
 							Y: 60
 							Width: 140
 							Height: 30
-							Text: Replays
+							Text: yr-mainmenu-button-replays-button-text
 							Font: Bold
 						Button@MUSIC_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 100
 							Width: 140
 							Height: 30
-							Text: Music
+							Text: yr-mainmenu-button-music-button-text
 							Font: Bold
 						Button@MAP_EDITOR_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 140
 							Width: 140
 							Height: 30
-							Text: Map Editor
+							Text: yr-mainmenu-button-map-editor-button-text
 							Font: Bold
 						Button@ASSETBROWSER_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 180
 							Width: 140
 							Height: 30
-							Text: Asset Browser
+							Text: yr-mainmenu-button-assetbrowser-button-text
 							Font: Bold
 						Button@OTHER_TOOLS_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 220
 							Width: 140
 							Height: 30
-							Text: Other Tools
+							Text: yr-mainmenu-button-other-tools-button-text
 							Font: Bold
 						Button@BACK_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
@@ -216,7 +216,7 @@ Container@MAINMENU:
 							Y: 260
 							Width: 140
 							Height: 30
-							Text: Back
+							Text: yr-mainmenu-button-back-button-text
 							Font: Bold
 				Background@OTHER_TOOLS_MENU:
 					Width: PARENT_RIGHT
@@ -227,7 +227,7 @@ Container@MAINMENU:
 							Y: 20
 							Width: 200
 							Height: 30
-							Text: Other Tools
+							Text: yr-mainmenu-label-other-tools-menu-title-text
 							Align: Center
 							Font: Bold
 						Button@VOXELBROWSER_BUTTON:
@@ -235,14 +235,14 @@ Container@MAINMENU:
 							Y: 60
 							Width: 140
 							Height: 30
-							Text: Voxel Browser
+							Text: yr-mainmenu-button-voxelbrowser-button-text
 							Font: Bold
 						Button@SOUNDPLAYER_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 100
 							Width: 140
 							Height: 30
-							Text: Sound Player
+							Text: yr-mainmenu-button-soundplayer-button-text
 							Font: Bold
 						Button@BACK_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
@@ -250,7 +250,7 @@ Container@MAINMENU:
 							Y: 260
 							Width: 140
 							Height: 30
-							Text: Back
+							Text: yr-mainmenu-button-back-button-text
 							Font: Bold
 				Background@MAP_EDITOR_MENU:
 					Width: PARENT_RIGHT
@@ -261,7 +261,7 @@ Container@MAINMENU:
 							Y: 20
 							Width: 200
 							Height: 30
-							Text: Map Editor
+							Text: yr-mainmenu-label-map-editor-menu-title-text
 							Align: Center
 							Font: Bold
 						Button@NEW_MAP_BUTTON:
@@ -269,14 +269,14 @@ Container@MAINMENU:
 							Y: 60
 							Width: 140
 							Height: 30
-							Text: New Map
+							Text: yr-mainmenu-button-new-map-button-text
 							Font: Bold
 						Button@LOAD_MAP_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
 							Y: 100
 							Width: 140
 							Height: 30
-							Text: Load Map
+							Text: yr-mainmenu-button-load-map-button-text
 							Font: Bold
 						Button@BACK_BUTTON:
 							X: PARENT_RIGHT / 2 - WIDTH / 2
@@ -284,7 +284,7 @@ Container@MAINMENU:
 							Y: 260
 							Width: 140
 							Height: 30
-							Text: Back
+							Text: yr-mainmenu-button-back-button-text
 							Font: Bold
 		Background@SYSTEM_INFO_PROMPT:
 			X: (WINDOW_RIGHT - WIDTH) / 2
@@ -298,21 +298,21 @@ Container@MAINMENU:
 					Height: 25
 					Font: Bold
 					Align: Center
-					Text: System Information
+					Text: yr-mainmenu-label-prompt-title-text
 				Label@PROMPT_TEXT_A:
 					X: 15
 					Y: 50
 					Width: PARENT_RIGHT - 30
 					Height: 16
 					Align: Center
-					Text: We would like to collect some details that will help us optimize OpenRA.
+					Text: yr-mainmenu-label-prompt-text-a-text
 				Label@PROMPT_TEXT_B:
 					X: 15
 					Y: 68
 					Width: PARENT_RIGHT - 30
 					Height: 16
 					Align: Center
-					Text: With your permission, the following anonymous system data will be sent:
+					Text: yr-mainmenu-label-prompt-text-b-text
 				ScrollPanel@SYSINFO_DATA:
 					X: 20
 					Y: 98
@@ -332,13 +332,13 @@ Container@MAINMENU:
 					Width: 200
 					Height: 20
 					Font: Regular
-					Text: Send System Information
+					Text: yr-mainmenu-checkbox-sysinfo-checkbox-text
 				Button@BACK_BUTTON:
 					X: PARENT_RIGHT - WIDTH - 20
 					Y: PARENT_BOTTOM - 45
 					Width: 120
 					Height: 25
-					Text: Continue
+					Text: yr-mainmenu-button-back-button-text-continue
 					Font: Bold
 					Key: return
 		Container@PERFORMANCE_INFO:
@@ -375,7 +375,7 @@ Container@MAINMENU:
 					Y: 15
 					Width: 400
 					Height: 25
-					Text: Battlefield News
+					Text: yr-mainmenu-dropdownbutton-news-button-text
 					Font: Bold
 		Container@UPDATE_NOTICE:
 			X: (WINDOW_RIGHT - WIDTH) / 2
@@ -387,14 +387,14 @@ Container@MAINMENU:
 					Height: 25
 					Align: Center
 					Shadow: true
-					Text: You are running an outdated version of OpenRA.
+					Text: yr-mainmenu-label-a-text
 				Label@B:
 					Y: 20
 					Width: PARENT_RIGHT
 					Height: 25
 					Align: Center
 					Shadow: true
-					Text: Download the latest version from www.openra.net
+					Text: yr-mainmenu-label-b-text
 		Container@PLAYER_PROFILE_CONTAINER:
 			X: 25
 			Y: 25

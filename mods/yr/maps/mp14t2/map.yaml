@@ -1219,7 +1219,7 @@ Actors:
 		Owner: Neutral
 Rules:
 	World:
-		GlobalLightingPaletteEffect:
+		TintPostProcessEffect:
 			Ambient: 0.73
 			Green: 0.92
 			Blue: 0.8

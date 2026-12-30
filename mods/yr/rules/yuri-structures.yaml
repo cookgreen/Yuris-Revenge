@@ -6,7 +6,7 @@ yacnst:
 		Footprint: xxxx xxxx xxxx xxxx
 		Dimensions: 4,4
 	Selectable:
-		Bounds: 220, 155, 0, -20
+		Bounds: 5309, 7481, 0, -965
 	Health:
 		HP: 1000
 	Armor:
@@ -18,11 +18,11 @@ yacnst:
 	Production:
 		Produces: Building,Support
 	Tooltip:
-		Name: Yuri Construction Yard
+		Name: yr-yacnst-tooltip-name
 	Transforms:
 		IntoActor: pcv
 		Offset: 1,1
-		Facing: 96
+		Facing: 384
 		DeployCursor: undeploy
 		RequiresCondition: factundeploy && !build-incomplete
 	TransformsIntoMobile:
@@ -68,18 +68,18 @@ yapowr:
 		Queue: Building
 		BuildPaletteOrder: 10
 		Prerequisites: ~structures.yuris
-		Description: Provides power for other structures.
+		Description: yr-yapowr-buildable-description
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
 	Valued:
 		Cost: 600
 	Tooltip:
-		Name: Bio Reactor
+		Name: yr-yapowr-tooltip-name
 	ProvidesPrerequisite:
 		Prerequisite: power
 	Selectable:
-		Bounds: 96, 98, -2, -24
+		Bounds: 2316, 4730, -48, -1158
 	Health:
 		HP: 700
 	Armor:
@@ -110,8 +110,17 @@ yapowr:
 	Cargo:
 		Types: Infantry
 		MaxWeight: 5
-		PipCount: 5
 		LoadedCondition: loaded
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 5
+		CustomPipSequences:
+			Green: pip-green
+			Yellow: pip-yellow
+			Blue: pip-blue
+			Red: pip-red
 	InfiltrateForPowerOutage:
 		Types: SpyInfiltrate
 	AffectedByPowerOutage:
@@ -129,15 +138,15 @@ yabrck:
 		Queue: Building
 		BuildPaletteOrder: 20
 		Prerequisites: power, ~structures.yuris
-		Description: Train Yuri's soldiers
+		Description: yr-yabrck-buildable-description
 	Selectable:
-		Bounds: 132, 134, -28, -28
+		Bounds: 3185, 6467, -675, -1351
 	Health:
 		HP: 500
 	Valued:
 		Cost: 500
 	Tooltip:
-		Name: Yuri Barracks
+		Name: yr-yabrck-tooltip-name
 	ProvidesPrerequisite:
 		Prerequisite: yabrck
 	ProvidesPrerequisite@default:
@@ -149,8 +158,7 @@ yabrck:
 	WithTextDecoration@primary:
 		RequiresSelection: true
 		Text: PRIMARY
-		ReferencePoint: Top
-		ZOffset: 256
+		Position: Top
 		RequiresCondition: primary
 	Production:
 		Produces: Infantry
@@ -163,7 +171,7 @@ yabrck:
 	RevealsShroud:
 		Range: 5c0
 	RallyPoint:
-		Offset: 2,3
+		Path: 2,3
 		Palette: mouse
 		IsPlayerPalette: false
 	Exit@0_n1:
@@ -197,13 +205,13 @@ yarefn:
 		Queue: Building
 		BuildPaletteOrder: 30
 		Prerequisites: power, ~structures.yuris
-		Description: Provides credits for Yuri
+		Description: yr-yarefn-buildable-description
 	Selectable:
-		Bounds: 90, 60, 0, -20
+		Bounds: 2172, 2896, 0, -965
 	Valued:
 		Cost: 1500
 	Tooltip:
-		Name: Slave Miner
+		Name: yr-yarefn-tooltip-name
 	Health:
 		HP: 2000
 	Armor:
@@ -216,17 +224,13 @@ yarefn:
 		Footprint: xx xx
 		Dimensions: 2,2
 	Refinery:
-		DockOffset: 3,0
 		ShowTicks: True
-		TickLifetime: 30
-		TickVelocity: 1
 		TickRate: 10
-		DockAngle: 160
 		UseStorage: false
 	Transforms:
 		IntoActor: smin
 		Offset: 1,1
-		Facing: 96
+		Facing: 384
 		DeployCursor: undeploy
 	CustomSellValue:
 		Value: 300
@@ -237,7 +241,7 @@ yarefn:
 	InfiltrateForCash:
 		Types: SpyInfiltrate
 		Percentage: 50
-		Notification: CreditsStolen
+		InfiltratedNotification: CreditsStolen
 		Minimum: 500
 	WithIdleOverlay@processing:
 		Sequence: idle-processing
@@ -250,6 +254,10 @@ yarefn:
 		DeployedCondition: deploy
 		UndeployedCondition: undeploy
 	-Capturable:
+	DockHost:
+		Type: Unload
+		DockAngle: 640
+		DockOffset: 2172,1448,0
 
 yaweap:
 	Inherits: ^Building
@@ -259,13 +267,13 @@ yaweap:
 		Queue: Building
 		BuildPaletteOrder: 50
 		Prerequisites: power, yarefn, ~structures.yuris
-		Description: Produces Yuri Vehicles
+		Description: yr-yaweap-buildable-description
 	Selectable:
-		Bounds: 196, 178, -6, -48
+		Bounds: 4730, 8591, -144, -2316
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Yuri War Factory
+		Name: yr-yaweap-tooltip-name
 	ProvidesPrerequisite@default:
 	Health:
 		HP: 1000
@@ -279,7 +287,7 @@ yaweap:
 		Footprint: xxxx= xxxx= xxxx=
 		Dimensions: 5,3
 	RallyPoint:
-		Offset: 6,1
+		Path: 6,1
 		Palette: mouse
 		IsPlayerPalette: false
 	Exit@1:
@@ -293,8 +301,7 @@ yaweap:
 	WithTextDecoration@primary:
 		RequiresSelection: true
 		Text: PRIMARY
-		ReferencePoint: Top
-		ZOffset: 256
+		Position: Top
 		RequiresCondition: primary
 	WithExitOverlay@door:
 		Sequence: build-door
@@ -336,9 +343,9 @@ yayard:
 		Queue: Building
 		BuildPaletteOrder: 50
 		Prerequisites: power, yarefn, ~structures.yuris
-		Description: Build Yuri's Navy Force
+		Description: yr-yayard-buildable-description
 	Selectable:
-		Bounds: 162, 173, 0, -20
+		Bounds: 3909, 8350, 0, -965
 	Health:
 		HP: 1500
 	Armor:
@@ -348,7 +355,7 @@ yayard:
 	Valued:
 		Cost: 1000
 	Tooltip:
-		Name: Yuri Naval Yard
+		Name: yr-yayard-tooltip-name
 	ProvidesPrerequisite:
 		Prerequisite: yayard
 	Power:
@@ -359,8 +366,9 @@ yayard:
 	Building:
 		Footprint: xxxx xxxx xxxx xxxx
 		Dimensions: 4,4
-		Adjacent: 13
 		TerrainTypes: Water
+	RequiresBuildableArea:
+		Adjacent: 13
 	-GivesBuildableArea:
 	Health:
 		HP: 1500
@@ -415,7 +423,7 @@ yayard:
 		ExitCell: 4,-2
 	Exit@4_5:
 		SpawnOffset: 0,-113,0
-		Facing: 160
+		Facing: 640
 		ExitCell: 4,5
 	# X 5 column
 	Exit@5_n2:
@@ -432,7 +440,7 @@ yayard:
 		ExitCell: 5,3
 	Exit@5_4:
 		SpawnOffset: 0,-113,0
-		Facing: 96
+		Facing: 384
 		ExitCell: 5,4
 	Exit@5_5:
 		ExitCell: 5,5
@@ -445,11 +453,10 @@ yayard:
 	WithTextDecoration@primary:
 		RequiresSelection: true
 		Text: PRIMARY
-		ReferencePoint: Top
-		ZOffset: 256
+		Position: Top
 		RequiresCondition: primary
 	RallyPoint:
-		Offset: 5,1
+		Path: 5,1
 		Palette: mouse
 		IsPlayerPalette: false
 	RepairsUnitsConditional:
@@ -482,9 +489,9 @@ yagrnd:
 		Queue: Building
 		BuildPaletteOrder: 1000
 		Prerequisites: yaweap, ~structures.yuris
-		Description: Convert Soldiers and Vehicle to credits which provides for Yuri
+		Description: yr-yagrnd-buildable-description
 	Selectable:
-		Bounds: 154, 127, 0, -20
+		Bounds: 3716, 6129, 0, -965
 	Health:
 		HP: 900
 	Armor:
@@ -494,7 +501,7 @@ yagrnd:
 	Valued:
 		Cost: 600
 	Tooltip:
-		Name: Grinder
+		Name: yr-yagrnd-tooltip-name
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
@@ -516,9 +523,9 @@ yatech:
 		Queue: Building
 		BuildPaletteOrder: 1000
 		Prerequisites: yaweap, ~structures.yuris
-		Description: Provides newest technology for Yuri
+		Description: yr-yatech-buildable-description
 	Selectable:
-		Bounds: 128, 215, 0, -80
+		Bounds: 3089, 10377, 0, -3861
 	Health:
 		HP: 500
 	Armor:
@@ -528,7 +535,7 @@ yatech:
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Yuri Battle Lab
+		Name: yr-yatech-tooltip-name
 	Building:
 		Footprint: xxx xxx
 		Dimensions: 3,2
@@ -545,10 +552,11 @@ yatech:
 	Targetable:
 		TargetTypes: Ground, C4, DetonateAttack, Structure, SpyInfiltrate
 	GrantExternalConditionPowerEx@FORCESHIELD:
+		Sequence: idle
 		Icon: forceshield
 		ChargeInterval: 7500
-		Description: Force Shield
-		LongDesc: Makes a force shield for the structures to protect them\nfor 20 seconds.
+		Name: yr-yatech-grantexternalconditionpowerex-forceshield-name
+		Description: yr-yatech-grantexternalconditionpowerex-forceshield-description
 		Duration: 500
 		OnFireSound: sforceon.wav
 		DisplayRadarPing: True
@@ -559,6 +567,9 @@ yatech:
 		BlockedCursor: forceshield-blocked
 		LowPower: true
 		LowPowerDuration: 625
+	GrantConditionOnPowerState@LOWPOWER:
+		Condition: lowpower
+		ValidPowerStates: Low, Critical
 
 gafwll:
 	Inherits: ^Wall
@@ -566,28 +577,28 @@ gafwll:
 		Queue: Support
 		BuildPaletteOrder: 10
 		Prerequisites: yabrck, ~structures.yuris
-		Description: Protect Yuri Base
+		Description: yr-gafwll-buildable-description
 	Tooltip:
-		Name: Citadel Walls
+		Name: yr-gafwll-tooltip-name
 
 natbnk:
 	Inherits: ^SupportBuilding
 	Inherits@shape: ^2x2Shape
 	Inherits@SMC: ^SuperMindControllable
 	Tooltip:
-		Name: Tank Bunker
+		Name: yr-natbnk-tooltip-name
 	Valued:
 		Cost: 400
 	Buildable:
 		Queue: Support
 		BuildPaletteOrder: 20
 		Prerequisites: yabrck, ~structures.yuris
-		Description: Make the Yuri tank more powerful
+		Description: yr-natbnk-buildable-description
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
 	Selectable:
-		Bounds: 120, 53, 0, -5
+		Bounds: 2896, 2558, 0, -241
 	Health:
 		HP: 1000
 	Armor:
@@ -605,7 +616,6 @@ natbnk:
 		SequenceOnCargo: build
 		BunkerNotSequence: idle
 		BunkeredSequence: idle-bunkered
-		RequiresCondition: !build-incomplete
 	AttackBunkered:
 		Armaments: primary
 		PortOffsets: 384,0,128, 224,-341,128, -224,-341,128, -384,0,128, -224,341,128, 224,341,128
@@ -616,13 +626,14 @@ natbnk:
 
 yaggun:
 	Inherits: ^VoxelLighting
+	Inherits@XP: ^GainsExperience
 	Inherits@AUTOTARGET: ^AutoTargetAll
 	Inherits@SMC: ^SuperMindControllable
 	Buildable:
 		Queue: Support
 		BuildPaletteOrder: 30
 		Prerequisites: yabrck, ~structures.yuris
-		Description: Powerful Anti-Infantry and Anti-Aircraft Cannon
+		Description: yr-yaggun-buildable-description
 	Health:
 		HP: 810
 	Armor:
@@ -630,19 +641,19 @@ yaggun:
 	RevealsShroud:
 		Range: 8c0
 	Selectable:
-		Bounds: 53, 56, 0, -30
+		Bounds: 1279, 2702, 0, -1448
 	Building:
 		Footprint: x
 		Dimensions: 1, 1
+	RequiresBuildableArea:
 		Adjacent: 5
 	Valued:
 		Cost: 1000
 	Tooltip:
-		Name: Gattling Cannon
+		Name: yr-yaggun-tooltip-name
 	Turreted:
-		TurnSpeed: 10
-		InitialFacing: 224
-		PreviewFacing: 224
+		TurnSpeed: 40
+		InitialFacing: 896
 		Offset: -512,20,600
 	AttackTurreted:
 		Voice: Attack
@@ -650,13 +661,11 @@ yaggun:
 		Weapon: AGGattling
 		LocalOffset: 700,300,10, 700,-300,10
 		MuzzleSequence: muzzle
-		MuzzleSplitFacings: 8
 		RequiresCondition: !rank-elite && stage-1
 	Armament@primary-elite:
 		Weapon: AGGattling
 		LocalOffset: 700,300,10, 700,-300,10
 		MuzzleSequence: muzzle
-		MuzzleSplitFacings: 8
 		RequiresCondition: rank-elite && stage-1
 	Armament@primary-stage-2:
 		Weapon: AGGattling2
@@ -682,13 +691,11 @@ yaggun:
 		Weapon: AAGattling
 		LocalOffset: 700,300,10, 700,-300,10
 		MuzzleSequence: muzzle
-		MuzzleSplitFacings: 8
 		RequiresCondition: !rank-elite && stage-1
 	Armament@second-elite-stage-1:
 		Weapon: AAGattlingE
 		LocalOffset: 700,300,10, 700,-300,10
 		MuzzleSequence: muzzle
-		MuzzleSplitFacings: 8
 		RequiresCondition: rank-elite && stage-1
 	Armament@second-stage-2:
 		Weapon: AAGattling2
@@ -742,9 +749,9 @@ yapsyt:
 		Queue: Support
 		BuildPaletteOrder: 40
 		Prerequisites: napsis, ~structures.yuris, ~techlevel.unrestricted
-		Description: Mind Control Tower
+		Description: yr-yapsyt-buildable-description
 	Selectable:
-		Bounds: 69, 150, 0, -70
+		Bounds: 1665, 7240, 0, -3378
 	Health:
 		HP: 455
 	Armor:
@@ -754,11 +761,11 @@ yapsyt:
 	Valued:
 		Cost: 1500
 	Tooltip:
-		Name: Psychic Tower
+		Name: yr-yapsyt-tooltip-name
 	AttackTurreted:
 		Voice: Attack
 	Turreted:
-		TurnSpeed: 255
+		TurnSpeed: 1020
 	WithIdleOverlay@top:
 		Sequence: idle-top
 		PauseOnCondition: lowpower
@@ -785,7 +792,7 @@ yapsyt:
 		ValidPowerStates: Low, Critical
 	AutoTarget:
 	AutoTargetPriority@DEFAULT:
-		Types: MindControl
+		ValidTargets: MindControl
 		RequiresCondition: !controlling
 	Targetable:
 		TargetTypes: Ground, C4, DetonateAttack, Structure
@@ -798,9 +805,9 @@ yagntc:
 		BuildPaletteOrder: 50
 		Prerequisites: yatech, ~structures.yuris, ~techlevel.unrestricted
 		BuildLimit: 1
-		Description: Convert soldiers to powerful brute
+		Description: yr-yagntc-buildable-description
 	Selectable:
-		Bounds: 160, 142, 0, -20
+		Bounds: 3861, 6853, 0, -965
 	Health:
 		HP: 1000
 	Armor:
@@ -810,7 +817,7 @@ yagntc:
 	Valued:
 		Cost: 2500
 	Tooltip:
-		Name: Genetic Mutator
+		Name: yr-yagntc-tooltip-name
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
@@ -822,11 +829,11 @@ yagntc:
 		OrderName: Geneticconverter
 		ChargeInterval: 15000
 		Icon: geneticmute
-		Description: Genetic Converter
-		LongDesc: Transform the soldiers to the powerful brute which will obey Yuri forever!
+		Name: yr-yagntc-transformactorspower-geneticconverter-name
+		Description: yr-yagntc-transformactorspower-geneticconverter-description
 		EndChargeSound: sgenlo1a.wav,sgenlo2a.wav,sgenlo2b.wav,sgenlo2c.wav,sgenlo3a.wav
 		LaunchSound: sgenon.wav
-		DisplayTimerStances: Ally, Neutral, Enemy
+		DisplayTimerRelationships: Ally, Neutral, Enemy
 		DisplayBeacon: True
 		DisplayRadarPing: True
 		Actor: brute
@@ -857,9 +864,9 @@ yappet:
 		BuildPaletteOrder: 60
 		Prerequisites: yatech, ~structures.yuris
 		BuildLimit: 1
-		Description: Release powerful energy to destroy enemy structures and control their soldiers
+		Description: yr-yappet-buildable-description
 	Selectable:
-		Bounds: 131, 152, 0, -20
+		Bounds: 3161, 7336, 0, -965
 	Health:
 		HP: 1000
 	Armor:
@@ -869,7 +876,7 @@ yappet:
 	Valued:
 		Cost: 5000
 	Tooltip:
-		Name: Psychic Dominator
+		Name: yr-yappet-tooltip-name
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
@@ -882,11 +889,11 @@ yappet:
 		OrderName: Psychicdominator
 		ChargeInterval: 15000
 		Icon: psychicdom
-		Description: Psychic Dominator
-		LongDesc: Make the enemy feel the anger from the Yuri!
+		Name: yr-yappet-particlesupportpower-psychicdominator-name
+		Description: yr-yappet-particlesupportpower-psychicdominator-description
 		EndChargeSound: spsylo1a.wav,spsylo2a.wav,spsylo2b.wav,spsylo2c.wav,spsylo3a.wav
 		LaunchSound: spsydom.wav
-		DisplayTimerStances: Ally, Neutral, Enemy
+		DisplayTimerRelationships: Ally, Neutral, Enemy
 		DisplayBeacon: True
 		DisplayRadarPing: True
 		Weapons:
@@ -907,7 +914,7 @@ yappet:
 		Condition: build-incomplete
 	Targetable:
 		TargetTypes: Ground, C4, DetonateAttack, Structure
-		
+
 naclon:
 	Inherits: ^Building
 	Inherits@shape: ^2x2Shape
@@ -917,16 +924,16 @@ naclon:
 		BuildPaletteOrder: 100
 		Prerequisites: yatech, ~structures.yuris
 		BuildLimit: 1
-		Description: Clones most trained infantry.
+		Description: yr-naclon-buildable-description
 	Valued:
 		Cost: 2500
 	Tooltip:
-		Name: Cloning Vats
+		Name: yr-naclon-tooltip-name
 	Building:
 		Footprint: xx xx
 		Dimensions: 2, 2
 	Selectable:
-		Bounds: 108, 134, 0, -48
+		Bounds: 2606, 6467, 0, -2316
 	Health:
 		HP: 1000
 	Armor:
@@ -974,7 +981,7 @@ naclon:
 	Production:
 		Produces: Infantry
 	RallyPoint:
-		Offset: 3,3
+		Path: 3,3
 		Palette: mouse
 		IsPlayerPalette: false
 	ClonesProducedUnits:
@@ -993,11 +1000,11 @@ napsis:
 		Queue: Building
 		BuildPaletteOrder: 60
 		Prerequisites: yarefn, ~structures.yuris
-		Description: Detects enemy units and strikepoints
+		Description: yr-napsis-buildable-description
 	Valued:
 		Cost: 1000
 	Tooltip:
-		Name: Psychic Radar
+		Name: yr-napsis-tooltip-name
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -1005,13 +1012,13 @@ napsis:
 		Prerequisite: radar
 	ProvidesPrerequisite@default:
 	Selectable:
-		Bounds: 82, 150, -1, -55
+		Bounds: 1978, 7240, -24, -2654
 	Health:
 		HP: 750
 	Armor:
 		Type: Wood
 	ProvidesRadar:
-		RequiresCondition: !disabled
+		RequiresCondition: !lowpower
 	RevealsShroud:
 		Range: 10c0
 	RenderDetectionCircle:
@@ -1030,8 +1037,8 @@ napsis:
 	ExploreMapSupportPower@Psychicreveal:
 		ChargeInterval: 6000
 		Icon: psychicrev
-		Description: Psychic Reveal
-		LongDesc: Use psychic technology to explore the enemy action
+		Name: yr-napsis-exploremapsupportpower-psychicreveal-name
+		Description: yr-napsis-exploremapsupportpower-psychicreveal-description
 		LaunchSound: spsyreve.wav
 		DisplayBeacon: False
 		DisplayRadarPing: False
@@ -1042,7 +1049,7 @@ napsis:
 yarock:
 	Inherits: ^Building
 	Selectable:
-		Bounds: 220, 155, 0, -20
+		Bounds: 5309, 7481, 0, -965
 	Health:
 		HP: 700
 	Armor:
@@ -1052,14 +1059,16 @@ yarock:
 	Valued:
 		Cost: 600
 	Tooltip:
-		Name: Unknown Building
+		Name: yr-yarock-tooltip-name
 	Power:
 		Amount: 0
+	WithMakeAnimation:
+		Sequence: idle
 
 yacomd:
 	Inherits: ^Building
 	Selectable:
-		Bounds: 220, 155, 0, -20
+		Bounds: 5309, 7481, 0, -965
 	Health:
 		HP: 1000
 	Armor:
@@ -1069,11 +1078,13 @@ yacomd:
 	Valued:
 		Cost: 3000
 	Tooltip:
-		Name: Yuri Command Center
+		Name: yr-yacomd-tooltip-name
 	Power:
 		Amount: 0
 	SpawnActorOnDeath:
 		Actor: yacomd.rubble
+	WithMakeAnimation:
+		Sequence: idle
 
 yacomd.rubble:
 	Inherits: ^Rubble
@@ -1087,7 +1098,7 @@ yacomd.rubble:
 yapppt:
 	Inherits: ^Building
 	Selectable:
-		Bounds: 220, 155, 0, -20
+		Bounds: 5309, 7481, 0, -965
 	Health:
 		HP: 1000
 	Armor:
@@ -1097,6 +1108,8 @@ yapppt:
 	Valued:
 		Cost: 0
 	Tooltip:
-		Name: Partially Built Psychic Dominator
+		Name: yr-yapppt-tooltip-name
 	Power:
 		Amount: 0
+	WithMakeAnimation:
+		Sequence: idle

@@ -6,19 +6,19 @@ lcrf:
 		Queue: Ship
 		BuildPaletteOrder: 10
 		Prerequisites: ~gayard
-		Description: General-purpose naval transport.\nCan carry infantry and vehicles.\n  Unarmed
+		Description: yr-lcrf-buildable-description
 	Valued:
 		Cost: 900
 	Tooltip:
-		Name: Amphibious Transport
+		Name: yr-lcrf-tooltip-name
 	Selectable:
-		Bounds: 60, 80, 0, -6
+		Bounds: 1448, 3861, 0, -289
 	Health:
 		HP: 300
 	Armor:
 		Type: Light
 	Mobile:
-		TurnSpeed: 10
+		TurnSpeed: 40
 		Speed: 75
 		Locomotor: lcraft
 		PauseOnCondition: !(!notmobile && !chronodisable)
@@ -27,12 +27,21 @@ lcrf:
 	Cargo:
 		Types: Infantry, Vehicle
 		MaxWeight: 12
-		PipCount: 12
-		PassengerFacing: 96
+		PassengerFacing: 384
 		UnloadTerrainTypes: Clear, Rough, Rail, Road, DirtRoad, Beach, Ore, Gems
 		UnloadVoice: Move
 		LoadingCondition: notmobile
-	Explodes:
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		PipCount: 12
+		CustomPipSequences:
+			Green: pip-green
+			Yellow: pip-yellow
+			Blue: pip-blue
+			Red: pip-red
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		EmptyWeapon: UnitExplode
 	WithVoxelBody:
@@ -52,22 +61,22 @@ dest:
 		Queue: Ship
 		BuildPaletteOrder: 20
 		Prerequisites: ~gayard
-		Description: Allied Main Battle Ship armed with cannons and\n an Osprey helicopter.\nCan detect submarines and sea animals.\n  Strong vs Naval units\n  Weak vs Ground units, Aircraft
+		Description: yr-dest-buildable-description
 	Valued:
 		Cost: 1000
 	Tooltip:
-		Name: Destroyer
+		Name: yr-dest-tooltip-name
 	Health:
 		HP: 600
 	Armor:
 		Type: Heavy
 	Mobile:
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 105
 	RevealsShroud:
 		Range: 7c0
 	Selectable:
-		Bounds: 80, 67, 0, -6
+		Bounds: 1930, 3233, 0, -289
 	Armament@primary:
 		Weapon: 155mm
 		FireDelay: 2
@@ -87,11 +96,12 @@ dest:
 		RequiresCondition: !rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	DetectCloaked:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		Range: 4c0
 	RenderDetectionCircle:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		EmptyWeapon: UnitExplode
 	RenderSprites:
@@ -123,19 +133,19 @@ aegis:
 		Queue: Ship
 		BuildPaletteOrder: 30
 		Prerequisites: radar, ~gayard
-		Description: Anti-Air naval unit.\n  Strong vs Aircraft\n  Grounds units, Ships
+		Description: yr-aegis-buildable-description
 	Valued:
 		Cost: 1200
 	Tooltip:
-		Name: Aegis Cruiser
+		Name: yr-aegis-tooltip-name
 	Selectable:
-		Bounds: 88, 58, 0, -6
+		Bounds: 2123, 2799, 0, -289
 	Health:
 		HP: 800
 	Armor:
 		Type: Light
 	Mobile:
-		TurnSpeed: 5
+		TurnSpeed: 20
 		Speed: 45
 	RevealsShroud:
 		Range: 8c0
@@ -143,8 +153,9 @@ aegis:
 		Weapon: Medusa
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AutoTarget:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		EmptyWeapon: UnitExplode
 	WithVoxelBody:
@@ -163,35 +174,35 @@ dlph:
 		Queue: Ship
 		BuildPaletteOrder: 40
 		Prerequisites: gatech, ~gayard
-		Description: Trained dolphin\narmed with sonic beams.\n  Strong vs Ships
+		Description: yr-dlph-buildable-description
 	Valued:
 		Cost: 500
 	Tooltip:
-		Name: Dolphin
+		Name: yr-dlph-tooltip-name
 	Armor:
 		Type: Light
 	Health:
 		HP: 200
 	Mobile:
-		TurnSpeed: 6
+		TurnSpeed: 24
 		Speed: 90
 		Locomotor: naval
 		Voice: Move
 	SelectionDecorations:
-		Palette: pips
 	Selectable:
-		Bounds: 50, 30, 0, -6
+		Bounds: 1206, 1448, 0, -289
 	Voiced:
 		VoiceSet: DolphinVoice
 	Armament:
 		Weapon: SonicZap
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	AutoTarget:
 	RevealsShroud:
 		Range: 4c0
 	Cloak:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		InitialDelay: 50
 		CloakDelay: 75
 		CloakSound: vnavupa.wav
@@ -199,6 +210,8 @@ dlph:
 		CloakedCondition: underwater
 		UncloakOn: Damage
 		IsPlayerPalette: true
+		CloakedPalette: cloak
+		CloakStyle: Palette
 	Targetable:
 		TargetTypes: Ground, Water
 		RequiresCondition: underwater
@@ -206,7 +219,7 @@ dlph:
 		TargetTypes: Underwater
 		RequiresCondition: underwater
 	DetectCloaked:
-		CloakTypes: Underwater
+		DetectionTypes: Underwater
 		Range: 4c0
 	HiddenUnderFog:
 	ActorLostNotification:
@@ -231,7 +244,7 @@ dlph:
 		Voice: Attack
 		RepairActors: gayard, nayard
 	HitShape:
-	
+
 carrier:
 	Inherits: ^Ship
 	Inherits@MC: ^MindControllable
@@ -240,11 +253,11 @@ carrier:
 		Queue: Ship
 		BuildPaletteOrder: 60
 		Prerequisites: gatech, ~gayard
-		Description: Aircraft carrier ship.\n  Strong vs Tanks, Structures\n  Weak vs Infantry
+		Description: yr-carrier-buildable-description
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Aircraft Carrier
+		Name: yr-carrier-tooltip-name
 	Health:
 		HP: 800
 	Armor:
@@ -253,18 +266,18 @@ carrier:
 		Range: 7c0
 		Type: CenterPosition
 	Selectable:
-		Bounds: 112,76,0,-6
+		Bounds: 2702, 3668, 0, -289
 	Mobile:
-		TurnSpeed: 1
+		TurnSpeed: 4
 		Speed: 60
 	RevealsShroud:
 		Range: 7c0
 	Turreted:
-		TurnSpeed: 255
+		TurnSpeed: 1020
 	AttackTurreted:
 		Voice: Attack
 	AutoTarget:
-	Explodes:
+	FireWarheadsOnDeath:
 		Weapon: UnitExplode
 		EmptyWeapon: UnitExplode
 	WithVoxelBody:

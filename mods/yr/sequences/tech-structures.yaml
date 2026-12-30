@@ -41,6 +41,10 @@ caairp:
 	flag: caairp_f
 		Length: 16
 		ZOffset: 128
+	rubble:
+		Start: 3
+		ShadowStart: 7
+		ZOffset: -3c0
 
 cahosp:
 	Defaults:
@@ -65,6 +69,11 @@ cahosp:
 		Length: 16
 		ZOffset: 128
 		Offset: -9,-23
+	rubble:
+		Start: 3
+		ShadowStart: 7
+		ZOffset: -3c0
+		Offset: -30, -75
 
 caoutp:
 	Inherits: ^TechStructure
@@ -105,14 +114,12 @@ caoutp:
 		ZOffset: -1c511
 		Offset: -15, -50, 15
 		ZRamp: 1
-		-DepthSprite:
 	damaged-bib: caoutpbb
 		UseTilesetCode: false
 		Start: 1
 		ZOffset: -1c511
 		Offset: -15, -50, 15
 		ZRamp: 1
-		-DepthSprite:
 	flag: caoutp_f
 	rubble:
 		UseTilesetCode: false
@@ -130,7 +137,7 @@ camach:
 		Length: 16
 		Offset: 0, -9
 
-        
+
 capowr:
 	Defaults:
 		Offset: 0, -30

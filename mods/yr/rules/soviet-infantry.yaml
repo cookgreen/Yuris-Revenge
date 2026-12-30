@@ -9,7 +9,7 @@ e2:
 		Queue: Infantry
 		Prerequisites: ~nahand
 		BuildPaletteOrder: 20
-		Description: Cheap rifle infantry.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+		Description: yr-e2-buildable-description
 	Valued:
 		Cost: 100
 	DeliversCash:
@@ -17,19 +17,20 @@ e2:
 		PlayerExperience: 5
 		Voice: Move
 	Tooltip:
-		Name: Conscript
+		Name: yr-e2-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 125
 	Mobile:
 		Speed: 34
 	Passenger:
-		PipType: Green
+		CustomPipType: Green
 	RevealsShroud:
 		Range: 5c0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament@primary:
 		Weapon: M1Carbine
 		RequiresCondition: !rank-elite
@@ -41,6 +42,9 @@ e2:
 	Voiced:
 		VoiceSet: ConscriptVoice
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
@@ -62,7 +66,7 @@ flakt:
 		Queue: Infantry
 		Prerequisites: naradr, ~nahand
 		BuildPaletteOrder: 70
-		Description: Anti-Air/Anti-Infantry unit.\n  Strong vs Aircraft, Infantry\n  Weak vs Vehicles
+		Description: yr-flakt-buildable-description
 	Valued:
 		Cost: 100
 	DeliversCash:
@@ -70,19 +74,20 @@ flakt:
 		PlayerExperience: 5
 		Voice: Move
 	Tooltip:
-		Name: Flak Trooper
+		Name: yr-flakt-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 100
 	Mobile:
 		Speed: 34
 	Passenger:
-		PipType: Green
+		CustomPipType: Green
 	RevealsShroud:
 		Range: 5c0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament@primary:
 		Weapon: FlakGuyGun
 		LocalOffset: 256,0,1024
@@ -110,6 +115,9 @@ flakt:
 		VoiceSet: FlakTrooperVoice
 	ProducibleWithLevel:
 		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
+		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
 	BunkerPassenger:
@@ -130,7 +138,7 @@ shk:
 		BuildAtProductionType: Infantry
 		Prerequisites: ~nahand
 		BuildPaletteOrder: 50
-		Description: Special armored unit using electricity.\n  Strong vs Infantry, Light armor\n  Weak vs Tanks, Aircraft\nSpecial ability: Charge tesla coils
+		Description: yr-shk-buildable-description
 	Valued:
 		Cost: 500
 	DeliversCash:
@@ -138,9 +146,9 @@ shk:
 		PlayerExperience: 25
 		Voice: Move
 	Tooltip:
-		Name: Tesla Trooper
+		Name: yr-shk-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 130
 	Mobile:
@@ -150,9 +158,10 @@ shk:
 	Armor:
 		Type: Plate
 	Passenger:
-		PipType: Red
+		CustomPipType: Red
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament@primary:
 		Weapon: ElectricBolt
 		RequiresCondition: !rank-elite
@@ -162,12 +171,11 @@ shk:
 	Armament@charge:
 		Weapon: AssaultBolt
 		LocalOffset: 427,0,341
-		TargetStances: Ally
-		ForceTargetStances: None
+		TargetRelationships: Ally
+		ForceTargetRelationships: None
 		Cursor: ability
 		OutsideRangeCursor: ability
 	AmmoPool:
-		PipCount: 0
 	ReloadAmmoPool:
 		Delay: 70
 	WithInfantryBody:
@@ -178,6 +186,9 @@ shk:
 	Voiced:
 		VoiceSet: TeslaTrooperVoice
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
@@ -196,7 +207,7 @@ terror:
 		BuildAtProductionType: Infantry
 		BuildPaletteOrder: 90
 		Prerequisites: naradr, ~infantry.cuba
-		Description: Carries C4 charges taped to his body and kamikazes enemies\nblowing them up quickly and efficiently.\n  Strong vs Ground units\n  Weak vs Aircraft
+		Description: yr-terror-buildable-description
 	Valued:
 		Cost: 200
 	DeliversCash:
@@ -204,9 +215,9 @@ terror:
 		PlayerExperience: 10
 		Voice: Move
 	Tooltip:
-		Name: Terrorist
+		Name: yr-terror-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 75
 	Mobile:
@@ -216,12 +227,13 @@ terror:
 	Armor:
 		Type: Flak
 	Passenger:
-		PipType: Red
-	Explodes:
+		CustomPipType: Red
+	FireWarheadsOnDeath:
 		Weapon: TerrorBomb
 		EmptyWeapon: TerrorBomb
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	GrantConditionOnAttack:
 		Condition: triggered
 	KillsSelf:
@@ -245,7 +257,7 @@ deso:
 		BuildAtProductionType: Infantry
 		BuildPaletteOrder: 120
 		Prerequisites: naradr, ~infantry.iraq
-		Description: Carries a radiation-emitting weapon.\nCan deploy for area-of-effect damage.\n  Strong vs Infantry, Light armor\n  Weak vs Tanks, Aircraft
+		Description: yr-deso-buildable-description
 	Valued:
 		Cost: 200
 	DeliversCash:
@@ -253,9 +265,9 @@ deso:
 		PlayerExperience: 10
 		Voice: Move
 	Tooltip:
-		Name: Desolator
+		Name: yr-deso-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 150
 	Mobile:
@@ -265,7 +277,7 @@ deso:
 	Armor:
 		Type: Plate
 	Passenger:
-		PipType: Red
+		CustomPipType: Red
 	Armament@primary:
 		Weapon: RadBeamWeapon
 		RequiresCondition: !rank-elite
@@ -274,11 +286,15 @@ deso:
 		RequiresCondition: rank-elite
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
 	Voiced:
 		VoiceSet: DesolatorVoice
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
@@ -301,7 +317,7 @@ ivan:
 		BuildAtProductionType: Infantry
 		BuildPaletteOrder: 110
 		Prerequisites: naradr, ~nahand
-		Description: Specialist for explosives. Can plant a Bomb on anything, even Cows.
+		Description: yr-ivan-buildable-description
 	Valued:
 		Cost: 600
 	DeliversCash:
@@ -309,9 +325,9 @@ ivan:
 		PlayerExperience: 30
 		Voice: Move
 	Tooltip:
-		Name: Crazy Ivan
+		Name: yr-ivan-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Voiced:
 		VoiceSet: CrazyIvanVoice
 	Health:
@@ -323,8 +339,8 @@ ivan:
 	Armor:
 		Type: None
 	Passenger:
-		PipType: Red
-	Explodes:
+		CustomPipType: Red
+	FireWarheadsOnDeath:
 		Weapon: IvanDeath
 		EmptyWeapon: IvanDeath
 	Armament@primary:
@@ -337,6 +353,7 @@ ivan:
 		Voice: Attack
 		Cursor: bomb
 		OutsideRangeCursor: bomb
+		FacingTolerance: 0
 	TakeCover:
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
@@ -345,7 +362,7 @@ ivan:
 		Sequence: stand
 	-Crushable:
 	-BunkerPassenger:
-		
+
 boris:
 	Inherits@1: ^Infantry
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
@@ -354,7 +371,7 @@ boris:
 		Prerequisites: natech, ~nahand
 		BuildPaletteOrder: 140
 		BuildLimit: 1
-		Description: Elite Soviet commando Infantry\n  Strong vs Infantry, Buildings, Vehicles\n  Weak with Aircraft
+		Description: yr-boris-buildable-description
 	Valued:
 		Cost: 1500
 	DeliversCash:
@@ -362,19 +379,20 @@ boris:
 		PlayerExperience: 5
 		Voice: Move
 	Tooltip:
-		Name: Boris
+		Name: yr-boris-tooltip-name
 	Selectable:
-		Bounds: 20, 30, 0, -11
+		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 200
 	Mobile:
 		Speed: 75
 	Passenger:
-		PipType: Red
+		CustomPipType: Red
 	RevealsShroud:
 		Range: 9c0
 	AttackFrontal:
 		Voice: Attack
+		FacingTolerance: 0
 	Armament@primary:
 		Weapon: AKM
 		RequiresCondition: !rank-elite
@@ -394,6 +412,9 @@ boris:
 	Voiced:
 		VoiceSet: BorisVoice
 	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	WithProductionIconOverlay:
+		Types: Veterancy
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand

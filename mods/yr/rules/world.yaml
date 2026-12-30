@@ -5,6 +5,8 @@
 		VictoryMusic: score
 		DefeatMusic: score
 	ActorMap:
+	VoxelCache:
+	ModelRenderer:
 	ScreenMap:
 	TerrainGeometryOverlay:
 	DebugVisualizations:
@@ -73,6 +75,19 @@
 			Beach: 100
 			Ore: 70
 			Gems: 70
+	Locomotor@FENCECRUSHER:
+		Name: fencecrusher
+		Crushes: fence, crate, infantry
+		TerrainSpeeds:
+			Clear: 100
+			Rough: 100
+			Rail: 50
+			Road: 100
+			Bridge: 100
+			DirtRoad: 100
+			Beach: 100
+			Ore: 70
+			Gems: 70
 	Locomotor@HEAVYTRACKED:
 		Name: heavytracked
 		Crushes: wall, crate, infantry
@@ -110,101 +125,85 @@
 		FogPalette: shroud
 		ShroudPalette: shroud
 	Faction@random:
-		Name: Random
+		Name: yr-baseworld-faction-random-name
 		InternalName: Random
 		RandomFactionMembers: random-allies, random-soviets
 		Side: Randoms
 	Faction@allies:
-		Name: Allies
+		Name: yr-baseworld-faction-allies-name
 		InternalName: random-allies
 		RandomFactionMembers: america, germany, england, france, korea
 		Side: Randoms
 	Faction@soviets:
-		Name: Soviets
+		Name: yr-baseworld-faction-soviets-name
 		InternalName: random-soviets
 		RandomFactionMembers: cuba, libya, iraq, russia
 		Side: Randoms
 	Faction@yuris:
-		Name: Yuris
+		Name: yr-baseworld-faction-yuris-name
 		InternalName: random-yuri
 		RandomFactionMembers: yuri
 		Side: Randoms
 	Faction@1:
-		Name: America
+		Name: yr-baseworld-faction-1-name
 		InternalName: america
 		Side: Allies
-		Description: America\nSpecial Ability: Paratroopers
+		Description: yr-baseworld-faction-1-description
 	Faction@2:
-		Name: Germany
+		Name: yr-baseworld-faction-2-name
 		InternalName: germany
 		Side: Allies
-		Description: Germany\nSpecial Vehicle: Tank Destroyer
+		Description: yr-baseworld-faction-2-description
 	Faction@3:
-		Name: England
+		Name: yr-baseworld-faction-3-name
 		InternalName: england
 		Side: Allies
-		Description: England\nSpecial Infantry: Sniper
+		Description: yr-baseworld-faction-3-description
 	Faction@4:
-		Name: France
+		Name: yr-baseworld-faction-4-name
 		InternalName: france
 		Side: Allies
-		Description: France\nSpecial Building: Grand Cannon
+		Description: yr-baseworld-faction-4-description
 	Faction@5:
-		Name: Korea
+		Name: yr-baseworld-faction-5-name
 		InternalName: korea
 		Side: Allies
-		Description: Korea\nSpecial Aircraft: Black Eagle
+		Description: yr-baseworld-faction-5-description
 	Faction@6:
-		Name: Cuba
+		Name: yr-baseworld-faction-6-name
 		InternalName: cuba
 		Side: Soviets
-		Description: Cuba\nSpecial Infantry: Terrorist
+		Description: yr-baseworld-faction-6-description
 	Faction@7:
-		Name: Libya
+		Name: yr-baseworld-faction-7-name
 		InternalName: libya
 		Side: Soviets
-		Description: Libya\nSpecial Vehicle: Demolition Truck
+		Description: yr-baseworld-faction-7-description
 	Faction@8:
-		Name: Iraq
+		Name: yr-baseworld-faction-8-name
 		InternalName: iraq
 		Side: Soviets
-		Description: Iraq\nSpecial Infantry: Desolator
+		Description: yr-baseworld-faction-8-description
 	Faction@9:
-		Name: Russia
+		Name: yr-baseworld-faction-9-name
 		InternalName: russia
 		Side: Soviets
-		Description: Russia\nSpecial Vehicle: Tesla Tank
+		Description: yr-baseworld-faction-9-description
 	Faction@10:
-		Name: Yuri Country
+		Name: yr-baseworld-faction-10-name
 		InternalName: yuri
 		Side: Yuris
-		Description: Yuri\nSpecial Vehicle: Mind Control Technology
-	ResourceType@Ore:
-		ResourceType: 1
-		Palette: resource
-		Sequences: tib01, tib02, tib03, tib04, tib05, tib06, tib07, tib08, tib09, tib10, tib11, tib12, tib13, tib14, tib15, tib16, tib17, tib18, tib19, tib20
-		MaxDensity: 12
-		ValuePerUnit: 25
-		Type: Ore
-		Name: Valuable Minerals
-		PipColor: Yellow
-		AllowedTerrainTypes: Clear, Rough, Road
-		AllowUnderActors: false
-		TerrainType: Ore
-	ResourceType@Gems:
-		ResourceType: 2
-		Palette: resource
-		Sequences: gem01, gem02, gem03, gem04, gem05, gem06, gem07, gem08, gem09, gem10, gem11, gem12
-		MaxDensity: 12
-		ValuePerUnit: 50
-		Type: Gems
-		Name: Valuable Minerals
-		PipColor: Red
-		AllowedTerrainTypes: Clear, Rough, Road
-		AllowUnderActors: false
-		TerrainType: Gems
+		Description: yr-baseworld-faction-10-description
 	ResourceRenderer:
-        RenderTypes: Ore, Gems
+		ResourceTypes:
+			Ore:
+				Sequences: tib01, tib02, tib03, tib04, tib05, tib06, tib07, tib08, tib09, tib10, tib11, tib12, tib13, tib14, tib15, tib16, tib17, tib18, tib19, tib20
+				Palette: resource
+				Name: yr-minerals
+			Gems:
+				Sequences: gem01, gem02, gem03, gem04, gem05, gem06, gem07, gem08, gem09, gem10, gem11, gem12
+				Palette: resource
+				Name: yr-minerals
 	TerrainRenderer:
 
 World:
@@ -218,35 +217,37 @@ World:
 	BuildingInfluence:
 	ProductionQueueFromSelection:
 		ProductionPaletteWidget: PRODUCTION_PALETTE
-	DomainIndex:
 	SmudgeLayer@smallscorch:
 		Type: SmallScorch
 		Sequence: smallscorches
-		SmokeType: smallfire
-		SmokePercentage: 50
 	SmudgeLayer@mediumscorch:
 		Type: MediumScorch
 		Sequence: mediumscorches
-		SmokeType: mediumfire
-		SmokePercentage: 75
 	SmudgeLayer@largescorch:
 		Type: LargeScorch
 		Sequence: largescorches
-		SmokeType: largefire
-		SmokePercentage: 100
 	SmudgeLayer@smallcrater:
 		Type: SmallCrater
-		SmokeType: smallsmoke
 		Sequence: smallcraters
 	SmudgeLayer@mediumcrater:
 		Type: MediumCrater
-		SmokeType: smallsmoke
 		Sequence: mediumcraters
 	SmudgeLayer@largecrater:
 		Type: LargeCrater
-		SmokeType: largesmoke
 		Sequence: largecraters
 	ResourceLayer:
+		RecalculateResourceDensity: true
+		ResourceTypes:
+			Ore:
+				ResourceIndex: 1
+				TerrainType: Ore
+				AllowedTerrainTypes: Clear, Rough, Road
+				MaxDensity: 12
+			Gems:
+				ResourceIndex: 2
+				TerrainType: Gems
+				AllowedTerrainTypes: Clear, Rough, Road
+				MaxDensity: 12
 	ResourceClaimLayer:
 	BridgeLayer:
 	WarheadDebugOverlay:
@@ -258,89 +259,89 @@ World:
 		ShortGameCheckboxDisplayOrder: 2
 		TechLevelDropdownDisplayOrder: 3
 		GameSpeedDropdownDisplayOrder: 4
-	CreateMPPlayers:
-	MPStartUnits@amcv:
+	CreateMapPlayers:
+	StartingUnits@amcv:
 		Class: none
-		ClassName: MCV Only
+		ClassName: yr-world-startingunits-amcv-classname
 		Factions: allies, america, germany, england, france, korea
 		BaseActor: amcv
-	MPStartUnits@lightallies:
+	StartingUnits@lightallies:
 		Class: light
-		ClassName: Light Support
+		ClassName: yr-world-startingunits-lightallies-classname
 		Factions: allies, america, germany, england, france, korea
 		BaseActor: amcv
 		SupportActors: dog,e1,e1
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
-	MPStartUnits@mediumallies:
+	StartingUnits@mediumallies:
 		Class: medium
-		ClassName: Medium Support
+		ClassName: yr-world-startingunits-mediumallies-classname
 		Factions: allies, america, germany, england, france, korea
 		BaseActor: amcv
 		SupportActors: dog,e1,e1,e1,mtnk,engineer
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
-	MPStartUnits@heavyallies:
+	StartingUnits@heavyallies:
 		Class: heavy
-		ClassName: Heavy Support
+		ClassName: yr-world-startingunits-heavyallies-classname
 		Factions: allies, america, germany, england, france, korea
 		BaseActor: amcv
 		SupportActors: dog,e1,e1,e1,e1,mtnk,mtnk,fv,engineer
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
-	MPStartUnits@smcv:
+	StartingUnits@smcv:
 		Class: none
-		ClassName: MCV Only
+		ClassName: yr-world-startingunits-smcv-classname
 		Factions: soviets, cuba, libya, iraq, russia
 		BaseActor: smcv
-	MPStartUnits@lightsoviets:
+	StartingUnits@lightsoviets:
 		Class: light
-		ClassName: Light Support
+		ClassName: yr-world-startingunits-lightsoviets-classname
 		Factions: soviets, cuba, libya, iraq, russia
 		BaseActor: smcv
 		SupportActors: dog,e2,e2,e2
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
-	MPStartUnits@mediumsoviets:
+	StartingUnits@mediumsoviets:
 		Class: medium
-		ClassName: Medium Support
+		ClassName: yr-world-startingunits-mediumsoviets-classname
 		Factions: soviets, cuba, libya, iraq, russia
 		BaseActor: smcv
 		SupportActors: dog,e2,e2,e2,e2,htnk,engineer
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
-	MPStartUnits@heavysoviets:
+	StartingUnits@heavysoviets:
 		Class: heavy
-		ClassName: Heavy Support
+		ClassName: yr-world-startingunits-heavysoviets-classname
 		Factions: soviets, cuba, libya, iraq, russia
 		BaseActor: smcv
 		SupportActors: dog,e2,e2,e2,e2,e2,htnk,htnk,htk,engineer
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
-	MPStartUnits@pcv:
+	StartingUnits@pcv:
 		Class: none
-		ClassName: MCV Only
+		ClassName: yr-world-startingunits-pcv-classname
 		Factions: yuris, yuri
 		BaseActor: pcv
-	MPStartUnits@lightyuris:
+	StartingUnits@lightyuris:
 		Class: light
-		ClassName: Light Support
+		ClassName: yr-world-startingunits-lightyuris-classname
 		Factions: yuris, yuri
 		BaseActor: pcv
 		SupportActors: brute,init,init,init
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
-	MPStartUnits@mediumyuris:
+	StartingUnits@mediumyuris:
 		Class: medium
-		ClassName: Medium Support
+		ClassName: yr-world-startingunits-mediumyuris-classname
 		Factions: yuris, yuri
 		BaseActor: pcv
 		SupportActors: brute,init,init,init,init,htnk,engineer
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
-	MPStartUnits@heavyyuris:
+	StartingUnits@heavyyuris:
 		Class: heavy
-		ClassName: Heavy Support
+		ClassName: yr-world-startingunits-heavyyuris-classname
 		Factions: yuri
 		BaseActor: pcv
 		SupportActors: brute,init,init,init,init,init,htnk,htnk,htk,engineer
@@ -353,9 +354,9 @@ World:
 		WaterChance: 25
 		InitialSpawnDelay: 1000
 		CheckboxDisplayOrder: 1
-	MPStartLocations:
+	MapStartingLocations:
 		SeparateTeamSpawnsCheckboxDisplayOrder: 6
-	SpawnMPUnits:
+	SpawnStartingUnits:
 		DropdownDisplayOrder: 2
 	PathFinder:
 	ValidateOrder:
@@ -377,14 +378,29 @@ World:
 			10: TenMinutesRemaining
 			20: TwentyMinutesRemaining
 	Selection:
+	PathFinderOverlay:
+	HierarchicalPathFinderOverlay:
+	ControlGroups:
 
 EditorWorld:
 	Inherits: ^BaseWorld
 	EditorActorLayer:
 	EditorResourceLayer:
-	EditorSelectionLayer:
-		Palette: pips
+		RecalculateResourceDensity: true
+		ResourceTypes:
+			Ore:
+				ResourceIndex: 1
+				TerrainType: Ore
+				AllowedTerrainTypes: Clear, Rough, Road
+				MaxDensity: 12
+			Gems:
+				ResourceIndex: 2
+				TerrainType: Gems
+				AllowedTerrainTypes: Clear, Rough, Road
+				MaxDensity: 12
 	LoadWidgetAtGameStart:
 	Selection:
 	EditorCursorLayer:
 	EditorActionManager:
+	ControlGroups:
+	MarkerLayerOverlay:

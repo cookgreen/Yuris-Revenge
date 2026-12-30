@@ -27,13 +27,14 @@ namespace OpenRA.Mods.YR.Traits
     public class GrantConditionOnProductionToSelfInfo : ConditionalTraitInfo
     {
         [Desc("The condition will be granted when these units were produced")]
-        public string[] UnitNames;
+        public readonly string[] UnitNames;
 
         [Desc("Condition will be granted")]
-        public string Condition = null;
+        [GrantedConditionReference]
+        public readonly string Condition = null;
 
         [Desc("Condition will be revoked when passed the delay")]
-        public int ConditionDelay = 100;
+        public readonly int ConditionDelay = 100;
         public override object Create(ActorInitializer init)
         {
             return new GrantConditionOnProductionToSelf(init, this);

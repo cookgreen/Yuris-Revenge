@@ -1,4 +1,5 @@
 ﻿using OpenRA.Mods.Common.Traits;
+using OpenRA.Traits;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,7 @@ namespace OpenRA.Mods.YR.Traits
 	public class RepairsUnitsConditionalInfo : RepairsUnitsInfo
 	{
 		[Desc("Grant a condition when repairing")]
+		[GrantedConditionReference]
 		public readonly string RepairingCondition;
 		public override object Create(ActorInitializer init)
 		{
