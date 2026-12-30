@@ -18,20 +18,9 @@ jobs:
       - run: |
           make all
           ./utility.sh --yr-check-startup
-          runtime=$(dotnet --list-runtimes | awk '/^Microsoft.NETCore.App 6\./ { gsub(/[][]/,"",$3); print $3 "/" $2; exit }')
-          test -d "$runtime"
-          mkdir -p test-runtime/host/fxr test-runtime/shared/Microsoft.NETCore.App
-          root=$(dirname "$(dirname "$(dirname "$runtime")")")
-          cp "$root/dotnet" "$root/LICENSE.txt" "$root/ThirdPartyNotices.txt" test-runtime/
-          cp -r "$runtime" test-runtime/shared/Microsoft.NETCore.App/
-          cp -r "$root/host/fxr/$(basename "$runtime")" test-runtime/host/fxr/
-          tar czf runtime.tgz test-runtime
-          tar czf yr.tgz --exclude='*.mp3' --exclude='*.ogg' --exclude='*.mix' --exclude='*.wav' --exclude='*.aud' engine/bin engine/VERSION engine/mods/common engine/glsl mods/yr mods/yr-content launch-game.sh utility.sh mod.config
-          du -h *.tgz
-          sha256sum *.tgz
+          sha256sum engine/bin/OpenRA.Mods.YR.dll
       - uses: actions/upload-artifact@v4
         with:
-          name: yr-linux
-          path: '*.tgz'
+          name: yr-check
+          path: engine/bin/OpenRA.Mods.YR.dll
           retention-days: 1
-          compression-level: 0
