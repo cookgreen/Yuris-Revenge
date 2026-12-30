@@ -8,13 +8,22 @@ namespace OpenRA.Mods.YR
 	public class YrLocalProbeInfo : TraitInfo<YrLocalProbe> { }
 	public class YrLocalProbe : ITick
 	{
+		static void Inspect(OpenRA.Widgets.Widget widget, int depth = 0)
+		{
+			if (depth < 5 || widget.Id == "SIDEBAR_BACKGROUND_TOP" || widget.Id == "PRODUCTION_PALETTE" || widget.Id == "MAIN_MENU")
+				Console.WriteLine($"UI{depth} {widget.Id} visible={widget.IsVisible()} children={widget.Children.Count} bounds={widget.RenderBounds}");
+			foreach (var child in widget.Children)
+				Inspect(child, depth + 1);
+		}
+
 		int last = -100;
 		int stage;
 		public void Tick(Actor self)
 		{
 			var w = self.World;
 			int t = w.WorldTick;
-			if (t == 6 || t == 160 || t == 600) Game.TakeScreenshot();
+			if (t == 12 || t == 120) Inspect(OpenRA.Widgets.Ui.Root);
+			if (t == 25 || t == 140 || t == 600) Game.TakeScreenshot();
 			if (t == 5 || t % 100 == 0) Console.WriteLine($"LOCAL {w.Type} tick {t}");
 			if (w.Type != WorldType.Regular)
 			{
