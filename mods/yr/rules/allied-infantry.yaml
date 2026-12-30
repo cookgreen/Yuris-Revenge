@@ -176,6 +176,7 @@ e1:
 		RequiresCondition: !editorhack
 	WithInfantryBody:
 		RequiresCondition: undeployed
+		DefaultAttackSequence: shoot
 	WithMakeAnimation:
 		Sequence: deploy
 		BodyNames: dot
@@ -208,8 +209,6 @@ e1:
 		Reject: Move, EnterTransport, EnterTransports
 		RequiresCondition: deployed
 	-TakeCover: # TODO: needs to be conditional so we can disable when deployed
-	WithInfantryBody:
-		DefaultAttackSequence: shoot
 	Voiced:
 		VoiceSet: GIVoice
 	ProducibleWithLevel:

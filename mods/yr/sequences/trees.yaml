@@ -174,42 +174,36 @@ tree28:
 		ShadowStart: 1
 		UseTilesetExtension: true
 
-tree29:
+# These eight trees only ship with the expansion terrain sets.
+^ExpansionTree:
 	idle:
 		ShadowStart: 1
 		UseTilesetExtension: true
+		TilesetOverrides:
+			TEMPERATE: NEWURBAN
+			SNOW: NEWURBAN
+			URBAN: NEWURBAN
+
+tree29:
+	Inherits: ^ExpansionTree
 
 tree30:
-	idle:
-		ShadowStart: 1
-		UseTilesetExtension: true
+	Inherits: ^ExpansionTree
 
 tree31:
-	idle:
-		ShadowStart: 1
-		UseTilesetExtension: true
+	Inherits: ^ExpansionTree
 
 tree32:
-	idle:
-		ShadowStart: 1
-		UseTilesetExtension: true
+	Inherits: ^ExpansionTree
 
 tree33:
-	idle:
-		ShadowStart: 1
-		UseTilesetExtension: true
+	Inherits: ^ExpansionTree
 
 tree34:
-	idle:
-		ShadowStart: 1
-		UseTilesetExtension: true
+	Inherits: ^ExpansionTree
 
 tree35:
-	idle:
-		ShadowStart: 1
-		UseTilesetExtension: true
+	Inherits: ^ExpansionTree
 
 tree36:
-	idle:
-		ShadowStart: 1
-		UseTilesetExtension: true
+	Inherits: ^ExpansionTree

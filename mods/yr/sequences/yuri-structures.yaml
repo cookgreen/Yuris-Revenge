@@ -688,6 +688,7 @@ yacomd:
 		Length: 1
 		ShadowStart: 7
 	icon: xxicon
+		UseTilesetCode: false
 
 yarock:
 	Defaults:
@@ -714,6 +715,7 @@ yarock:
 		Length: 1
 		ShadowStart: 5
 	icon: xxicon
+		UseTilesetCode: false
 
 yapppt:
 	Defaults:

@@ -438,9 +438,10 @@ gagate_a:
 		Length: 10
 		ShadowStart: 21
 	make: gagate_a
-		Frames: 9, 8, 7, 6, 5, 4, 3, 2, 1, 0
+		# Keep the shadow bank at index 21 when reversing the ten gate frames.
+		Frames: 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21
 		Length: 10
-		ShadowStart: 20
+		ShadowStart: 21
 
 spkr01:
 	Defaults:

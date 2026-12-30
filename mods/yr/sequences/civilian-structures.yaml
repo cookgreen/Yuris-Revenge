@@ -1206,11 +1206,12 @@ castl04:
 	Inherits: ^GarrisonableBuilding
 	Defaults:
 		Offset: 60,-60
+	garrisoned: cgstl04
 	idle: cgstl04
-		ShadowStart: 3
+		ShadowStart: 4
 	damaged-idle: cgstl04
 		Start: 1
-		ShadowStart: 4
+		ShadowStart: 5
 	rubble: cgstl04
 		Start: 3
 		ShadowStart: 7
@@ -2739,6 +2740,7 @@ cala06:
 		Offset: 15,-37
 		UseTilesetCode: true
 		TilesetOverrides:
+			SNOW: GENERIC
 			TEMPERATE: GENERIC
 			URBAN: GENERIC
 			NEWURBAN: GENERIC
@@ -2840,6 +2842,7 @@ cala11:
 		Offset: 15,-52
 		UseTilesetCode: true
 		TilesetOverrides:
+			SNOW: GENERIC
 			TEMPERATE: GENERIC
 			URBAN: GENERIC
 			DESERT: GENERIC
@@ -2859,6 +2862,7 @@ cala12:
 		Offset: 15,-52
 		UseTilesetCode: true
 		TilesetOverrides:
+			SNOW: GENERIC
 			TEMPERATE: GENERIC
 			URBAN: GENERIC
 			DESERT: GENERIC
@@ -3146,6 +3150,7 @@ calond06:
 		Offset: 15,-37
 		UseTilesetCode: true
 		TilesetOverrides:
+			NEWURBAN: GENERIC
 			TEMPERATE: GENERIC
 			SNOW: GENERIC
 			URBAN: GENERIC
@@ -3173,6 +3178,8 @@ casanf01:
 	Defaults:
 		Offset: 15,-37
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: GENERIC
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3188,6 +3195,8 @@ casanf02:
 	Defaults:
 		Offset: 0,-45
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: GENERIC
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3203,6 +3212,8 @@ casanf03:
 	Defaults:
 		Offset: 15,-37
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: GENERIC
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3218,6 +3229,9 @@ casanf05:
 	Defaults:
 		Offset: -30,-75
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: NEWURBAN
+			LUNAR: NEWURBAN
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3233,6 +3247,8 @@ casanf06:
 	Defaults:
 		Offset: -15,-37
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: GENERIC
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3248,6 +3264,8 @@ casanf07:
 	Defaults:
 		Offset: -15,-37
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: GENERIC
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3263,6 +3281,8 @@ casanf08:
 	Defaults:
 		Offset: 0,-45
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: GENERIC
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3277,6 +3297,9 @@ casanf15:
 	Defaults:
 		Offset: 0,-15
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: NEWURBAN
+			LUNAR: NEWURBAN
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3291,6 +3314,9 @@ casanf16:
 	Defaults:
 		Offset: 0,-15
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: NEWURBAN
+			LUNAR: NEWURBAN
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3306,6 +3332,9 @@ casanf17:
 	Defaults:
 		Offset: 0,-45
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: NEWURBAN
+			LUNAR: NEWURBAN
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3321,6 +3350,9 @@ casanf18:
 	Defaults:
 		Offset: 45,-52
 		UseTilesetCode: true
+		TilesetOverrides:
+			DESERT: NEWURBAN
+			LUNAR: NEWURBAN
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3391,6 +3423,10 @@ caseat02:
 	Defaults:
 		Offset: 0,-60
 		UseTilesetCode: true
+		TilesetOverrides:
+			URBAN: NEWURBAN
+			DESERT: NEWURBAN
+			LUNAR: NEWURBAN
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3413,6 +3449,10 @@ catran01:
 	Defaults:
 		Offset: 0,-30
 		UseTilesetCode: true
+		TilesetOverrides:
+			URBAN: NEWURBAN
+			DESERT: NEWURBAN
+			LUNAR: NEWURBAN
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3428,6 +3468,10 @@ catran02:
 	Defaults:
 		Offset: 0,-30
 		UseTilesetCode: true
+		TilesetOverrides:
+			URBAN: NEWURBAN
+			DESERT: NEWURBAN
+			LUNAR: NEWURBAN
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3442,6 +3486,8 @@ catran03:
 	Defaults:
 		Offset: 0,-60
 		UseTilesetCode: true
+		TilesetOverrides:
+			URBAN: NEWURBAN
 	idle:
 		ShadowStart: 4
 	damaged-idle:
@@ -3472,77 +3518,77 @@ catime02:
 		Start: 1
 		ShadowStart: 4
 
-caeifgl:
+# Standard archives include only the pole for these flags and no extra fence colors.
+^FlagPole:
 	Inherits: ^Flag
-	flag: caeifgl_a
+	-flag:
+
+caeifgl:
+	Inherits: ^FlagPole
 
 caesfgl:
-	Inherits: ^Flag
-	flag: caesfgl_a
+	Inherits: ^FlagPole
 
 cafifgl:
-	Inherits: ^Flag
-	flag: cafifgl_a
+	Inherits: ^FlagPole
 
 cafncg:
 	Inherits: ^Fence
 	Defaults:
 		UseTilesetCode: true
+	idle: ctfncb
+	damaged-idle: ctfncb
 
 cafnck:
 	Inherits: ^Fence
 	Defaults:
 		UseTilesetCode: true
+	idle: ctfncb
+	damaged-idle: ctfncb
 
 cafncm:
 	Inherits: ^Fence
 	Defaults:
 		UseTilesetCode: true
+	idle: ctfncb
+	damaged-idle: ctfncb
 
 cafncy:
 	Inherits: ^Fence
 	Defaults:
 		UseTilesetCode: true
+	idle: ctfncb
+	damaged-idle: ctfncb
 
 caicfgl:
-	Inherits: ^Flag
-	flag: caicfgl_a
+	Inherits: ^FlagPole
 
 cajpfgl:
-	Inherits: ^Flag
-	flag: cajpfgl_a
+	Inherits: ^FlagPole
 
 calafgl:
-	Inherits: ^Flag
-	flag: calafgl_a
+	Inherits: ^FlagPole
 
 califgl:
-	Inherits: ^Flag
-	flag: califgl_a
+	Inherits: ^FlagPole
 
 cangfgl:
-	Inherits: ^Flag
-	flag: cangfgl_a
+	Inherits: ^FlagPole
 
 canlfgl:
-	Inherits: ^Flag
-	flag: canlfgl_a
+	Inherits: ^FlagPole
 
 canwfgl:
-	Inherits: ^Flag
-	flag: canwfgl_a
+	Inherits: ^FlagPole
 
 caspfgl:
-	Inherits: ^Flag
-	flag: caspfgl_a
+	Inherits: ^FlagPole
 
 caswfgl:
-	Inherits: ^Flag
-	flag: caswfgl_a
+	Inherits: ^FlagPole
 
 cavnfgl:
-	Inherits: ^Flag
-	flag: cavnfgl_a
+	Inherits: ^FlagPole
 
 ^UrbanCivilianStructure:
 	Inherits: ^GarrisonableBuilding
@@ -3576,6 +3622,9 @@ camorr03:
 
 camorr04:
 	Inherits: ^UrbanCivilianStructure
+	Defaults:
+		TilesetOverrides:
+			SNOW: GENERIC
 
 camorr05:
 	Inherits: ^UrbanCivilianStructure
@@ -3585,15 +3634,27 @@ camorr06:
 
 camorr07:
 	Inherits: ^UrbanCivilianStructure
+	Defaults:
+		TilesetOverrides:
+			SNOW: GENERIC
 
 camorr08:
 	Inherits: ^UrbanCivilianStructure
+	Defaults:
+		TilesetOverrides:
+			SNOW: GENERIC
 
 camorr09:
 	Inherits: ^UrbanCivilianStructure
+	Defaults:
+		TilesetOverrides:
+			SNOW: GENERIC
 
 camorr10:
 	Inherits: ^UrbanCivilianStructure
+	Defaults:
+		TilesetOverrides:
+			SNOW: GENERIC
 
 cala10:
 	Inherits: ^UrbanCivilianStructure

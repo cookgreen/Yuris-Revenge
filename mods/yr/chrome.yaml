@@ -2962,3 +2962,28 @@ power-meter:
 		power-meter-used: 274,522,12,2
 		power-meter-danger: 286,522,12,2
 		power-meter-disabled: 298,522,12,2
+
+scrollpanel-decorations:
+	Inherits: ^Chrome
+	Regions:
+		down: 116,140,16,16
+		up: 132,140,16,16
+
+dropdown-decorations:
+	Inherits: ^Chrome
+	Regions:
+		marker: 116,140,16,16
+
+checkmark-tick:
+	Inherits: ^Buttons
+	Regions:
+		checked: 100,157,16,16
+		checked-disabled: 100,173,16,16
+		unchecked: 0,0,0,0
+
+checkmark-mute:
+	Inherits: ^Buttons
+	Regions:
+		checked: 116,157,16,16
+		checked-disabled: 116,173,16,16
+		unchecked: 0,0,0,0
