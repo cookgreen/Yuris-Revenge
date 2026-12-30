@@ -1,0 +1,26 @@
+name: YR first launch
+on:
+  push:
+    branches: [m05-startup]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.428'
+      - uses: actions/cache/restore@v4
+        id: engine
+        with:
+          path: engine
+          key: yr-rules-${{ hashFiles('mod.config', 'OpenRA.Mods.YR/**', 'Makefile', 'fetch-engine.sh', 'global.json', '*.sln') }}
+      - if: steps.engine.outputs.cache-hit != 'true'
+        run: make all
+      - name: Open the content prompt and quit
+        run: xvfb-run -a -s "-screen 0 1280x900x24" bash tests/first-launch.sh
