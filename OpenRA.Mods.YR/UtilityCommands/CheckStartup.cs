@@ -7,6 +7,8 @@ using System.Threading;
 using OpenRA.Graphics;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Network;
+using OpenRA.Primitives;
+using OpenRA.Mods.Common.Server;
 using OpenRA.Server;
 using OpenRA.Traits;
 using OpenRA.Widgets;
@@ -29,6 +31,9 @@ namespace OpenRA.Mods.YR.UtilityCommands
 
 			data.MapCache.LoadPreviewImages = false;
 			data.MapCache.LoadMaps();
+			foreach (var m in data.MapCache.Where(m => m.Class == MapClassification.System && m.Status != MapStatus.Available))
+				Console.WriteLine($"Unavailable: {m.PackageName} ({m.Title})");
+
 			var maps = data.MapCache.Where(m => m.Status == MapStatus.Available &&
 				m.Class == MapClassification.System).ToArray();
 			var arena = maps.Single(m => m.Title == "Arena" && m.Visibility.HasFlag(MapVisibility.Lobby));
@@ -62,6 +67,8 @@ namespace OpenRA.Mods.YR.UtilityCommands
 				lock (lobby)
 				{
 					var gs = lobby.GlobalSettings;
+					var color = LobbyCommands.SanitizePlayerColor(server, Color.FromArgb(210, 48, 48), 0);
+					Console.WriteLine($"Player color validated: {color}");
 					if (gs.Map != arena.Uid || !gs.MapStatus.HasFlag(Session.MapStatus.Playable) ||
 						lobby.Slots.Count != arena.PlayerCount || arena.SpawnPoints.Length < arena.PlayerCount ||
 						gs.OptionOrDefault("startingunits", "") != "none")
