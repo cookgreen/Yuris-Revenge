@@ -1,0 +1,25 @@
+name: M06 local simulation assembly
+on:
+  push:
+    branches: [m06-local-probe]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.428'
+      - run: |
+          make all
+          sha256sum engine/bin/OpenRA.Mods.YR.dll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yr-simulation
+          path: engine/bin/OpenRA.Mods.YR.dll
+          retention-days: 1
