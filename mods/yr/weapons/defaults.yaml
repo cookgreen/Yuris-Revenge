@@ -70,7 +70,7 @@
 	MinRange: 4c0
 	Range: 10c0
 	ReloadDelay: 30
-	Report: ra_tank5.aud
+	Report: vgriatta.wav, vgriattb.wav
 	TargetActorCenter: true
 	Projectile: Bullet
 		ContrailStartWidth: 20
@@ -102,7 +102,7 @@
 	Warhead@3Eff: CreateEffect
 		Explosions: medium_explosion
 		ValidTargets: Ground, Ship, Trees
-		ImpactSounds: ra_kaboom15.aud
+		ImpactSounds: gexp14a.wav
 	Warhead@4EffWater: CreateEffect
 		Explosions: small_watersplash
 		ValidTargets: Water, Underwater
@@ -150,7 +150,7 @@
 		DamageTypes: BulletDeath
 	Warhead@2Eff: CreateEffect
 		Explosions: small_bang
-		ImpactSounds: gexp10a.wav
+		ImpactSounds: gexp07a.wav
 		ValidTargets: Ground, Air
 	Warhead@3EffWater: CreateEffect
 		Explosions: small_watersplash

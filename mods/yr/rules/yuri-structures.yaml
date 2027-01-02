@@ -830,7 +830,7 @@ yagntc:
 		Icon: geneticmute
 		Name: yr-yagntc-transformactorspower-geneticconverter-name
 		Description: yr-yagntc-transformactorspower-geneticconverter-description
-		EndChargeSound: sgenlo1a.wav,sgenlo2a.wav,sgenlo2b.wav,sgenlo2c.wav,sgenlo3a.wav
+		EndChargeSound: sgenopen.wav
 		LaunchSound: sgenon.wav
 		DisplayTimerRelationships: Ally, Neutral, Enemy
 		DisplayBeacon: True
@@ -890,7 +890,7 @@ yappet:
 		Icon: psychicdom
 		Name: yr-yappet-particlesupportpower-psychicdominator-name
 		Description: yr-yappet-particlesupportpower-psychicdominator-description
-		EndChargeSound: spsylo1a.wav,spsylo2a.wav,spsylo2b.wav,spsylo2c.wav,spsylo3a.wav
+		EndChargeSound: spsyopen.wav
 		LaunchSound: spsydom.wav
 		DisplayTimerRelationships: Ally, Neutral, Enemy
 		DisplayBeacon: True
