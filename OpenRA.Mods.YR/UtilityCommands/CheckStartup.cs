@@ -38,6 +38,7 @@ namespace OpenRA.Mods.YR.UtilityCommands
 			CheckLayoutDimensions(data);
 			ChromeMetrics.Initialize(data);
 			ChromeProvider.Initialize(data);
+			CheckChromeRegions();
 			Console.WriteLine($"Loaded {ChromeProvider.Collections.Count} chrome collections.");
 
 			data.MapCache.LoadPreviewImages = false;
@@ -111,6 +112,33 @@ namespace OpenRA.Mods.YR.UtilityCommands
 					line++;
 					if (legacy.IsMatch(value))
 						throw new InvalidDataException($"{path}:{line} uses a legacy widget dimension: {value.Trim()}");
+				}
+			}
+		}
+
+		static void CheckChromeRegions()
+		{
+			// GetImage throws for missing keys before the map preview can fall back.
+			static void Require(string name, string key)
+			{
+				if (!ChromeProvider.Collections.TryGetValue(name, out var collection) || !collection.Regions.ContainsKey(key))
+					throw new InvalidDataException($"Missing UI sprite {name}/{key}.");
+			}
+
+			foreach (var key in new[] { "spawn-claimed", "spawn-unclaimed", "spawn-disabled" })
+				Require("lobby-bits", key);
+
+			Require("dropdown-separators", "separator");
+			Require("dropdown-decorations", "marker");
+			foreach (var side in new[] { "allies", "soviets", "yuris" })
+			{
+				foreach (var state in new[] { "", "-highlighted" })
+				{
+					foreach (var key in new[] { "attack-move", "force-move", "force-attack", "guard", "deploy", "scatter", "stop", "queue-orders" })
+						Require("command-icons-" + side + state, key);
+
+					foreach (var key in new[] { "attack-anything", "defend", "return-fire", "hold-fire" })
+						Require("stance-icons-" + side + state, key);
 				}
 			}
 		}

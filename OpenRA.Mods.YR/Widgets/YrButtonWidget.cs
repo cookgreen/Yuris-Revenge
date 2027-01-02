@@ -28,9 +28,9 @@ namespace OpenRA.Mods.YR.Widgets
 			if (IconOnly)
 			{
 				// The faction glyphs are dark, including their disabled variants.
-				var top = disabled ? Color.FromArgb(148, 146, 163) :
+				var top = disabled ? Color.FromArgb(108, 103, 126) :
 					active ? Color.FromArgb(255, 216, 128) : focus ? Color.White : Color.FromArgb(225, 222, 240);
-				var bottom = disabled ? Color.FromArgb(90, 88, 106) :
+				var bottom = disabled ? Color.FromArgb(50, 46, 68) :
 					active ? Color.FromArgb(231, 155, 62) : Color.FromArgb(157, 151, 184);
 				WidgetUtils.FillRectWithColor(rect, top, top, bottom, bottom);
 				return;
