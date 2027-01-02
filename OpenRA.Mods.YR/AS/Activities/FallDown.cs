@@ -17,54 +17,36 @@ namespace OpenRA.Mods.AS.Activities
 	public class FallDown : Activity
 	{
 		readonly IPositionable pos;
-		readonly WVec fallVector;
-
-		WPos dropPosition;
-		WPos currentPosition;
-		bool triggered = false;
+		readonly WPos dropPosition;
+		readonly int fallRate;
 
 		public FallDown(Actor self, WPos dropPosition, int fallRate, Actor ignoreActor = null)
 		{
-			pos = self.TraitOrDefault<IPositionable>();
+			pos = self.Trait<IPositionable>();
 			IsInterruptible = false;
-			fallVector = new WVec(0, 0, fallRate);
 			this.dropPosition = dropPosition;
+			this.fallRate = fallRate;
 		}
 
-		Activity FirstTick(Actor self)
+		protected override void OnFirstRun(Actor self)
 		{
-			triggered = true;
-
-			// Place the actor and retrieve its visual position (CenterPosition)
 			pos.SetPosition(self, dropPosition);
-			currentPosition = self.CenterPosition;
-
-			return this;
-		}
-
-		Activity LastTick(Actor self)
-		{
-			var dat = self.World.Map.DistanceAboveTerrain(currentPosition);
-			pos.SetPosition(self, currentPosition - new WVec(WDist.Zero, WDist.Zero, dat));
-
-			return NextActivity;
 		}
 
 		public override bool Tick(Actor self)
 		{
-            // If this is the first tick
-            if (!triggered)
-                Queue(FirstTick(self));
+			var position = self.CenterPosition;
+			var height = self.World.Map.DistanceAboveTerrain(position).Length;
+			if (height > fallRate && fallRate > 0)
+			{
+				pos.SetCenterPosition(self, position - new WVec(0, 0, fallRate));
+				return false;
+			}
 
-			currentPosition -= fallVector;
-
-            // If the unit has landed, this will be the last tick
-            if (self.World.Map.DistanceAboveTerrain(currentPosition).Length <= 0)
-                Queue(LastTick(self));
-
-			pos.SetCenterPosition(self, currentPosition);
-
-			return false;
+			// OpenRA advances to the next activity when Tick returns true.
+			// Queuing this activity again creates a cycle on the first landing.
+			pos.SetPosition(self, position - new WVec(0, 0, height));
+			return true;
 		}
 	}
 }
