@@ -18,7 +18,7 @@ namespace OpenRA.Mods.YR
 			if (t == 55 || t == 180) Game.TakeScreenshot();
 			if (w.Type == WorldType.Shellmap)
 			{
-				if (t == 88 && Game.Renderer.Resolution.Width == 1280)
+				if (t == 88 && (Game.Renderer.Resolution.Width == 1280 || Game.Renderer.Resolution.Width == 1440))
 				{
 					Console.WriteLine("CLICK Skirmish");
 					Ui.Root.Get<ButtonWidget>("QUICK_SKIRMISH_BUTTON").OnClick();
@@ -29,6 +29,17 @@ namespace OpenRA.Mods.YR
 				{
 					Console.WriteLine("MENU "+t+" lobby="+(Ui.Root.GetOrNull<Widget>("SERVER_LOBBY") != null)+" chooser="+(Ui.Root.GetOrNull<Widget>("MAPCHOOSER_PANEL") != null));
 					Game.TakeScreenshot();
+				}
+				if (t == 178 && Game.Renderer.Resolution.Width == 1440)
+				{
+					var start = Ui.Root.Get<ButtonWidget>("START_GAME_BUTTON");
+					Console.WriteLine("START enabled=" + !start.IsDisabled());
+					if (!start.IsDisabled())
+					{
+						start.OnClick();
+						Game.RunAfterDelay(8500, () => { Console.WriteLine("WORLD player=" + (Ui.Root.GetOrNull<Widget>("PLAYER_WIDGETS") != null)); Game.TakeScreenshot(); });
+						Game.RunAfterDelay(12500, Game.Exit);
+					}
 				}
 				if (t == 193 && Game.Renderer.Resolution.Width == 1280)
 					Ui.Root.Get<ButtonWidget>("CHANGEMAP_BUTTON").OnClick();

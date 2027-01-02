@@ -85,6 +85,10 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			rootMenu = widget;
 			rootMenu.Get<LabelWidget>("VERSION_LABEL").Text = modData.Manifest.Metadata.Version;
 
+			// Keep branding and navigation out of modal panels and the initial privacy prompt.
+			foreach (var id in new[] { "MENU_PANEL", "MENU_EDGE", "MENU_SHADOW", "LOGO", "VERSION_LABEL", "MENUS" })
+				widget.Get(id).IsVisible = () => menuType != MenuType.None && menuType != MenuType.SystemInfoPrompt;
+
 			// Menu buttons
 			var mainMenu = widget.Get("MAIN_MENU");
 			mainMenu.IsVisible = () => menuType == MenuType.Main;
