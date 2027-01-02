@@ -2684,7 +2684,7 @@ textfield-focused:
 scrollpanel-bg: 
 	Inherits: ^Dialog
 	Regions:
-		background: 641,1,126,126
+		background: 769,257,126,126
 		border-r: 767,1,1,126
 		border-l: 640,1,1,126
 		border-b: 641,127,126,1
@@ -2965,13 +2965,13 @@ power-meter:
 		power-meter-disabled: 298,522,12,2
 
 scrollpanel-decorations:
-	Inherits: ^Chrome
+	Inherits: ^Buttons
 	Regions:
 		down: 116,140,16,16
 		up: 132,140,16,16
 
 dropdown-decorations:
-	Inherits: ^Chrome
+	Inherits: ^Buttons
 	Regions:
 		marker: 116,140,16,16
 
