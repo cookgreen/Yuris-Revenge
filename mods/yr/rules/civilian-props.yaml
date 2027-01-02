@@ -212,7 +212,7 @@ caeuro05:
 	Tooltip:
 		Name: yr-caeuro05-tooltip-name
 	Armor:
-		Type: concrete
+		Type: Concrete
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -269,7 +269,7 @@ castrt01:
 	Tooltip:
 		Name: yr-castrt01-tooltip-name
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -282,7 +282,7 @@ castrt02:
 	Tooltip:
 		Name: yr-castrt02-tooltip-name
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -295,7 +295,7 @@ castrt03:
 	Tooltip:
 		Name: yr-castrt03-tooltip-name
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -308,7 +308,7 @@ castrt04:
 	Tooltip:
 		Name: yr-castrt04-tooltip-name
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -321,7 +321,7 @@ castrt05:
 	Tooltip:
 		Name: yr-castrt05-tooltip-name
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -335,7 +335,7 @@ camov01:
 	Tooltip:
 		Name: yr-camov01-tooltip-name
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -351,7 +351,7 @@ camov02:
 	Tooltip:
 		Name: yr-camov02-tooltip-name
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 6c0
 	Health:
@@ -448,7 +448,7 @@ spkr01:
 carus02c:
 	Inherits: ^CivBuilding
 	Armor:
-		Type: concrete
+		Type: Concrete
 	Health:
 		HP: 1000
 	MapEditorData:
@@ -457,7 +457,7 @@ carus02c:
 carus02d:
 	Inherits: ^CivBuilding
 	Armor:
-		Type: concrete
+		Type: Concrete
 	Health:
 		HP: 1000
 	MapEditorData:
@@ -466,7 +466,7 @@ carus02d:
 carus02e:
 	Inherits: ^CivBuilding
 	Armor:
-		Type: concrete
+		Type: Concrete
 	Health:
 		HP: 1000
 	MapEditorData:
@@ -475,7 +475,7 @@ carus02e:
 carus02f:
 	Inherits: ^CivBuilding
 	Armor:
-		Type: concrete
+		Type: Concrete
 	Health:
 		HP: 1000
 	MapEditorData:
@@ -484,7 +484,7 @@ carus02f:
 carus07:
 	Inherits: ^CivBuilding
 	Armor:
-		Type: concrete
+		Type: Concrete
 	RevealsShroud:
 		Range: 6c0
 	Health:

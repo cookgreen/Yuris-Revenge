@@ -22,7 +22,7 @@ init:
     
 
 yengineer:
-	Inherits: ^BasicInfantry
+	Inherits: ^Infantry
 	Defaults: engineer
 	run:
 		Tick: 120

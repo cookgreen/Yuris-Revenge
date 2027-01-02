@@ -970,7 +970,7 @@ nabnkr:
 	Health:
 		HP: 810
 	Armor:
-		Type: steel
+		Type: Steel
 	WithYRPipsDecoration:
 		Position: BottomLeft
 		RequiresSelection: true
@@ -1013,7 +1013,7 @@ naindp:
 	Health:
 		HP: 1000
 	Armor:
-		Type: wood
+		Type: Wood
 	RevealsShroud:
 		Range: 8c0
 	Valued:

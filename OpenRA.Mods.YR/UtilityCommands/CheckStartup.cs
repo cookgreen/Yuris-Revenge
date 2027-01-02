@@ -87,7 +87,9 @@ namespace OpenRA.Mods.YR.UtilityCommands
 					Console.WriteLine($"Arena skirmish ready: {lobby.Slots.Count} slots, {gs.LobbyOptions.Count} options.");
 				}
 
-				CheckStarts(arena.LoadRuleset());
+				var rules = arena.LoadRuleset();
+				CheckStarts(rules);
+				CheckSkirmishBot(rules);
 			}
 			finally
 			{
@@ -150,6 +152,32 @@ namespace OpenRA.Mods.YR.UtilityCommands
 
 			Console.WriteLine($"Loaded {provider.Cursors.Count} cursor sequences.");
 			return true;
+		}
+
+		static void CheckSkirmishBot(Ruleset rules)
+		{
+			var player = rules.Actors[SystemActors.Player];
+			var builders = player.TraitInfo<BaseBuilderBotModuleInfo>();
+			var harvesters = player.TraitInfo<HarvesterBotModuleInfo>();
+			var units = player.TraitInfo<UnitBuilderBotModuleInfo>();
+			var squads = player.TraitInfo<SquadManagerBotModuleInfo>();
+			if (builders.AdditionalMinimumRefineryCount != 0 || !builders.ProductionTypes.Contains("yabrck") ||
+				!harvesters.RefineryTypes.Contains("yarefn") || !harvesters.HarvesterTypes.Contains("slav") ||
+				!units.UnitsToBuild.TryGetValue("slav", out var share) || share <= 0)
+				throw new InvalidDataException("Yuri AI must be able to train a worker with one refinery and a barracks.");
+
+			foreach (var miner in new[] { "slav", "cmin", "harv" })
+				if (!squads.ExcludeFromSquadsTypes.Contains(miner))
+					throw new InvalidDataException($"Harvester {miner} must not be assigned to attack squads.");
+
+			var powers = rules.Actors.Values.SelectMany(a => a.TraitInfos<SupportPowerInfo>())
+				.Select(p => p.OrderName).ToHashSet(StringComparer.Ordinal);
+			var decisions = player.TraitInfo<SupportPowerBotModuleInfo>().Decisions;
+			foreach (var decision in decisions)
+				if (!powers.Contains(decision.OrderName))
+					throw new InvalidDataException($"Unknown AI support power order: {decision.OrderName}");
+
+			Console.WriteLine($"Checked skirmish AI economy and {decisions.Count} support power orders.");
 		}
 
 		static void CheckStarts(Ruleset rules)

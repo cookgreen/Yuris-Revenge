@@ -14,14 +14,10 @@
 using OpenRA.GameRules;
 using OpenRA.Mods.Common.Effects;
 using OpenRA.Mods.Common.Traits;
-using OpenRA.Mods.Common.Warheads;
 using OpenRA.Primitives;
 using OpenRA.Traits;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRA.Mods.YR.Traits.SupportPowers
 {
@@ -155,60 +151,33 @@ namespace OpenRA.Mods.YR.Traits.SupportPowers
                     }
                 }
 
-                for (int i = 0; i < info.WeaponInfos.Count; i++)
+                foreach (var strike in info.WeaponInfos)
                 {
-                    WeaponInfo weaponInfo = info.WeaponInfos[i].Weapon;
-                    if (weaponInfo.Report != null && weaponInfo.Report.Any())
-                        Game.Sound.Play(SoundType.World, weaponInfo.Report.Random(self.World.SharedRandom), order.Target.CenterPosition);
+                    var weapon = strike.Weapon;
+                    var position = targetPos + new WVec(strike.OffsetX, strike.OffsetY, strike.OffsetZ);
+                    var target = Target.FromPos(position);
+                    if (weapon.Report != null && weapon.Report.Any())
+                        Game.Sound.Play(SoundType.World, weapon.Report.Random(w.SharedRandom), position);
 
-                    //Boooooom......
-                    WVec offset = new WVec(
-                        info.WeaponInfos[i].OffsetX,
-                        info.WeaponInfos[i].OffsetY,
-                        info.WeaponInfos[i].OffsetZ
-                    );
-                    WPos newPos = targetPos + offset;
-                    weaponInfo.Impact(Target.FromPos(newPos), new WarheadArgs { SourceActor = self, DamageModifiers = new int[0] });
-
-                    var victimActors = w.FindActorsInCircle(targetPos, weaponInfo.Range);
-                    foreach(Actor actor in victimActors)
+                    // The warheads own delays, falloff, armor modifiers and target filtering.
+                    weapon.Impact(target, new WarheadArgs
                     {
-                        foreach(IWarhead warhead in weaponInfo.Warheads)
-                        {
-                            if(warhead is SpreadDamageWarhead)
-                            {
-                                actor.InflictDamage(self, new Damage(((SpreadDamageWarhead)warhead).Damage));
-                            }
-                        }
-                    }
+                        Weapon = weapon,
+                        SourceActor = self,
+                        Source = self.CenterPosition,
+                        WeaponTarget = target,
+                        ImpactPosition = position
+                    });
                 }
 
-                if (info.ChangeOwner)
+                if (!info.ChangeOwner)
+                    return;
+
+                foreach (var actor in w.FindActorsInCircle(targetPos, WDist.FromCells(info.ChangeRange)))
                 {
-                    var aliveActors = w.FindActorsInCircle(targetPos, WDist.FromCells(info.ChangeRange));
-                    foreach (Actor aliveActor in aliveActors)
-                    {
-                        try
-                        {
-                            TargetableInfo ti = aliveActor.Info.TraitInfo<TargetableInfo>();
-                            if (ti == null)
-                            {
-                                continue;
-                            }
-                            foreach (var tti in ti.GetTargetTypes())
-                            {
-                                if (info.ChangeTargets.Contains(tti) && aliveActor.Owner.RelationshipWith(self.Owner) == PlayerRelationship.Enemy)
-                                {
-                                    aliveActor.ChangeOwner(self.Owner);
-                                    break;
-                                }
-                            }
-                        }
-                        catch
-                        {
-                            continue;
-                        }
-                    }
+                    if (actor.IsInWorld && !actor.IsDead && actor.Owner.RelationshipWith(self.Owner) == PlayerRelationship.Enemy &&
+                        actor.GetEnabledTargetTypes().Overlaps(info.ChangeTargets))
+                        actor.ChangeOwner(self.Owner);
                 }
             });
         }
