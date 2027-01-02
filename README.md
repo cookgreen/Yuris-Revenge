@@ -11,20 +11,21 @@ A Red Alert 2 Yuri's Revenge mod for OpenRA Engine
 
 ## OpenRA migration / 引擎迁移
 
-**M05 · Startup and skirmish checks.** This development build targets one OpenRA release.
+**M05 · Installed content and skirmish startup.** This development build targets one OpenRA release.
 CI checks the M04 rules, six tilesets and bundled maps, opens an offline Arena lobby
 on loopback and validates player color selection, starting units and early build
 requirements for ten factions. On Linux it also opens and dismisses the installer
 with an empty support directory under Xvfb.
 
 M05 已加入首次启动和遭遇战大厅测试。自动检查覆盖十个国家、四档开局配置、
-基地车展开目标、基础生产条件和采矿卸货接口。测试尚未进入有原版素材的实际对局。
+基地车展开目标、基础生产条件和采矿卸货接口。本地已使用原版资源加载主菜单和 Arena 遭遇战。
 
-The next test needs a local game installation. Check sprite filenames and frame
-ranges, construction and muzzle animations, harvesting and docking, garrison
-orders, support powers, and campaign scripts in a live match. Some structures
-currently use their idle sequence during construction. Aircraft no longer
-inherit ground-only chronoshift behavior.
+Local checks with installed content cover the six tilesets, sprite frames and shadows.
+The main menu and Arena have been tested on Linux with software OpenGL.
+Verify harvesting, docking, combat and missions in a full playthrough. Some structures
+use idle frames during construction. Thirteen extra flags use bare poles and four
+extra fence colors share the black fence art because their sprites are absent from
+the base archives.
 
 - Engine [release-20250330](https://github.com/OpenRA/OpenRA/tree/b4f3d8ae02b6bd6f4a3a5441e6d0daf7c5073787)
 - Build and packaging scripts adapted from [OpenRAModSDK](https://github.com/OpenRA/OpenRAModSDK/tree/df103939c7e472e715b9fce7cbaf7e35b54dc037)
@@ -41,8 +42,10 @@ inherit ground-only chronoshift behavior.
 | Load the YR assembly | `utility.cmd yr --display-content-path` | `./utility.sh --display-content-path` |
 | Full game rules lint (M04) | `make.cmd test` | `make test` |
 | Check lobby and build paths | `utility.cmd yr --yr-check-startup` | `./utility.sh --yr-check-startup` |
-| Also verify installed packages and cursors | `utility.cmd yr --yr-check-startup --content` | `./utility.sh --yr-check-startup --content` |
+| Also verify installed packages, cursors and deployment audio | `utility.cmd yr --yr-check-startup --content` | `./utility.sh --yr-check-startup --content` |
 | Check installed sprites | `utility.cmd yr --check-missing-sprites` | `./utility.sh --check-missing-sprites` |
+| Resolve sprite and shadow frames | `utility.cmd yr --yr-check-sequences` | `./utility.sh --yr-check-sequences` |
+| Start Arena directly | `launch-game.cmd Launch.Map=arena` | `./launch-game.sh Launch.Map=arena` |
 | Launch | `launch-game.cmd` | `./launch-game.sh` |
 
 To verify installer package and source mappings after building the engine, run
@@ -74,6 +77,14 @@ and music archives are excluded from the startup check.
 
 https://github.com/cookgreen/Yuris-Revenge/wiki/安装资源 (Simplified Chinese)  
 https://github.com/cookgreen/Yuris-Revenge/wiki/Install-the-content (English)   
+
+For an installed build, run the content, missing sprite and frame checks in order.
+Pass a single tileset ID such as `URBAN` to `--yr-check-sequences` for a quicker retest.
+Keep the pinned engine's `global mix database.dat` in the engine directory.
+The filename index is needed to find assets inside the MIX archives.
+
+装好资源后，依次运行上表的资源、图片和动画帧检查。可用 `--yr-check-sequences URBAN`
+单独检查城市地形。请保留引擎目录中的 `global mix database.dat` 文件名索引。
 
 ## Contribution / 参与提交  
 You can post a pull request:  

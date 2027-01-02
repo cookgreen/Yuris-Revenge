@@ -1,7 +1,7 @@
 Background@SOUND_PANEL:
 	Logic: SoundPlayerLogic
-	X: (WINDOW_RIGHT - WIDTH) / 2
-	Y: (WINDOW_BOTTOM - 400) / 2
+	X: (WINDOW_WIDTH - WIDTH) / 2
+	Y: (WINDOW_HEIGHT - 400) / 2
 	Width: 360
 	Height: 450
 	Children:
@@ -13,7 +13,7 @@ Background@SOUND_PANEL:
 			Height: 275
 			Children:
 				ScrollItem@SOUND_TEMPLATE:
-					Width: PARENT_RIGHT - 27
+					Width: PARENT_WIDTH - 27
 					Height: 25
 					X: 2
 					Y: 0
@@ -22,13 +22,13 @@ Background@SOUND_PANEL:
 					Children:
 						LabelWithTooltip@TITLE:
 							X: 10
-							Width: PARENT_RIGHT - 50
+							Width: PARENT_WIDTH - 50
 							Height: 25
 							TooltipContainer: MUSIC_TOOLTIP_CONTAINER
 							TooltipTemplate: SIMPLE_TOOLTIP
 						Label@LENGTH:
 							Width: 50
-							X: PARENT_RIGHT - 60
+							X: PARENT_WIDTH - 60
 							Align: Right
 							Height: 25
 		Container@LABEL_CONTAINER:
@@ -43,7 +43,7 @@ Background@SOUND_PANEL:
 					Align: Center
 					Font: Bold
 				Label@TYPE:
-					X: PARENT_RIGHT - 85
+					X: PARENT_WIDTH - 85
 					Height: 25
 					Width: 50
 					Text: yr-soundplayer-label-type-text
@@ -51,7 +51,7 @@ Background@SOUND_PANEL:
 					Font: Bold
 		Container@BUTTONS:
 			X: 15
-			Y: PARENT_BOTTOM - HEIGHT - 85
+			Y: PARENT_HEIGHT - HEIGHT - 85
 			Width: 170
 			Children:
 				Button@BUTTON_PREV:
@@ -126,7 +126,7 @@ Background@SOUND_PANEL:
 					Height: 20
 					Ticks: 7
 		Label@TIME_LABEL:
-			X: (PARENT_RIGHT - WIDTH) / 2
+			X: (PARENT_WIDTH - WIDTH) / 2
 			Y: 332
 			Width: 140
 			Height: 25
@@ -139,7 +139,7 @@ Background@SOUND_PANEL:
 			Height: 20
 			Text: yr-soundplayer-checkbox-shuffle-text
 		Checkbox@REPEAT:
-			X: PARENT_RIGHT - 15 - WIDTH
+			X: PARENT_WIDTH - 15 - WIDTH
 			Y: 335
 			Width: 70
 			Height: 20
@@ -152,14 +152,14 @@ Background@SOUND_PANEL:
 			Visible: false
 			Children:
 				Label@TITLE:
-					Width: PARENT_RIGHT - 24
+					Width: PARENT_WIDTH - 24
 					Height: 25
 					Font: Bold
 					Align: Center
 					Text: yr-soundplayer-label-title-text
 		Button@BACK_BUTTON:
-			X: PARENT_RIGHT - 140
-			Y: PARENT_BOTTOM - 45
+			X: PARENT_WIDTH - 140
+			Y: PARENT_HEIGHT - 45
 			Width: 120
 			Height: 25
 			Text: yr-soundplayer-button-back-button-text
@@ -167,7 +167,7 @@ Background@SOUND_PANEL:
 			Key: escape
 		Label@MUTE_LABEL:
 			X: 25
-			Y: PARENT_BOTTOM - 45
+			Y: PARENT_HEIGHT - 45
 			Width: 300
 			Height: 20
 			Font: Small

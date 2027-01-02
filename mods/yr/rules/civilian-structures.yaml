@@ -1197,73 +1197,72 @@ caukfgl:
 	Tooltip:
 		Name: yr-caukfgl-tooltip-name
 
-cavnfgl:
+^FlagPole:
 	Inherits: ^Flag
+	-WithIdleOverlay@flag:
+
+cavnfgl:
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-cavnfgl-tooltip-name
 
 caicfgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-caicfgl-tooltip-name
 
 canwfgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-canwfgl-tooltip-name
 
 caswfgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-caswfgl-tooltip-name
 
 cafifgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-cafifgl-tooltip-name
 
 caesfgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-caesfgl-tooltip-name
 
 calafgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-calafgl-tooltip-name
 
 califgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-califgl-tooltip-name
 
-canlfgl:
-	Inherits: ^Flag
-	Tooltip:
-		Name: yr-canlfgl-tooltip-name
-
 caeifgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-caeifgl-tooltip-name
 
 canlfgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-canlfgl-tooltip-name
 
 caspfgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-caspfgl-tooltip-name
 
 cajpfgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-cajpfgl-tooltip-name
 
 cangfgl:
-	Inherits: ^Flag
+	Inherits: ^FlagPole
 	Tooltip:
 		Name: yr-cangfgl-tooltip-name
 
