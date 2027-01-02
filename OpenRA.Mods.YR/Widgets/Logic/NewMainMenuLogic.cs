@@ -89,6 +89,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			var mainMenu = widget.Get("MAIN_MENU");
 			mainMenu.IsVisible = () => menuType == MenuType.Main;
 
+			mainMenu.Get<ButtonWidget>("QUICK_SKIRMISH_BUTTON").OnClick = StartSkirmishGame;
 			mainMenu.Get<ButtonWidget>("SINGLEPLAYER_BUTTON").OnClick = () => SwitchMenu(MenuType.Singleplayer);
 
 			mainMenu.Get<ButtonWidget>("MULTIPLAYER_BUTTON").OnClick = () => SwitchMenu(MenuType.Multiplayer);
@@ -269,6 +270,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			var playerProfile = widget.GetOrNull("PLAYER_PROFILE_CONTAINER");
 			if (playerProfile != null)
 			{
+				playerProfile.IsVisible = () => menuType == MenuType.Multiplayer;
 				Func<bool> minimalProfile = () => Ui.CurrentWindow() != null;
 				Game.LoadWidget(world, "LOCAL_PROFILE_PANEL", playerProfile, new WidgetArgs()
 				{

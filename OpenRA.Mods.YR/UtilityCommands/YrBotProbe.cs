@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
 using OpenRA.Traits;
+using OpenRA.Widgets;
+using OpenRA.Mods.Common.Widgets;
 using OpenRA.Mods.Common.Traits;
 
 namespace OpenRA.Mods.YR
@@ -14,7 +16,20 @@ namespace OpenRA.Mods.YR
 			var t = w.WorldTick;
 			if (t == 2) w.GameOver += () => { Console.WriteLine("RESULT " + string.Join(",", w.Players.Select(p => p.InternalName + ":" + p.WinState))); Game.Exit(); };
 			if (t == 85 || t == 430 || t == 1050) Game.TakeScreenshot();
-			if (w.Type == WorldType.Shellmap) { if (t >= 480) Game.Exit(); return; }
+			if (w.Type == WorldType.Shellmap)
+			{
+				if (t == 155 && Game.Renderer.Resolution.Width == 1280)
+				{
+					Console.WriteLine("CLICK Skirmish");
+					Ui.Root.Get<ButtonWidget>("QUICK_SKIRMISH_BUTTON").OnClick();
+				}
+				if (t == 160 && Game.Renderer.Resolution.Width == 1024)
+					Ui.Root.Get<ButtonWidget>("SINGLEPLAYER_BUTTON").OnClick();
+				if (t == 300) Game.TakeScreenshot();
+				if (t >= 390) Game.Exit();
+				return;
+			}
+			if (w.Map.Title == "hud" && t > 485) Game.Exit();
 			if (t == 325)
 				foreach (var unit in w.Actors.Where(x => x.Info.Name == "yuri" || (x.Owner.InternalName == "Victims" && x.Info.Name == "pcv")).ToArray())
 					unit.Kill(unit);
