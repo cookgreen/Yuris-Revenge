@@ -11,6 +11,7 @@
  * information, see COPYING.
  */
 #endregion
+using OpenRA.Effects;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Effects;
 using OpenRA.Mods.Common.Traits;
@@ -20,8 +21,6 @@ using OpenRA.Traits;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRA.Mods.YR.Traits.SupportPowers
 {
@@ -49,97 +48,68 @@ namespace OpenRA.Mods.YR.Traits.SupportPowers
     /// <summary>
     /// Transform the victim actors to other actors
     /// </summary>
-    public class TransformActorsPower : SupportPowerWithNotify, ITick
+    public class TransformActorsPower : SupportPowerWithNotify
     {
-        private int delay = -1;
-        private List<TypeDictionary> dics;
-        private TransformActorsPowerInfo info;
-        private Actor self;
-        private string[] excludeActors;
+        readonly TransformActorsPowerInfo info;
+        readonly HashSet<string> excluded;
+
         public TransformActorsPower(Actor self, TransformActorsPowerInfo info) : base(self, info)
         {
-            this.self = self;
             this.info = info;
-            if(!string.IsNullOrEmpty(info.ExcludeActor))
-            {
-                excludeActors = info.ExcludeActor.Split(',');
-            }
+            excluded = new HashSet<string>((info.ExcludeActor ?? "").Split(',',
+                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries), StringComparer.OrdinalIgnoreCase);
         }
 
         public override void Activate(Actor self, Order order, SupportPowerManager manager)
         {
             base.Activate(self, order, manager);
+            if (string.IsNullOrEmpty(info.Actor))
+                return;
 
-            if (info.Actor != null)
+            var owner = self.Owner;
+            var location = order.Target.CenterPosition;
+            self.World.AddFrameEndTask(w =>
             {
-                self.World.AddFrameEndTask(w =>
+                PlayLaunchSounds();
+                var positions = new List<WPos>();
+                foreach (var victim in w.FindActorsInCircle(location, WDist.FromCells(info.Range)))
                 {
-                    dics = new List<TypeDictionary>();
-                    var location = order.Target.CenterPosition;
+                    if (victim.IsDead || !victim.IsInWorld || excluded.Contains(victim.Info.Name) ||
+                        !victim.TraitsImplementing<WithInfantryBody>().Any())
+                        continue;
 
-                    PlayLaunchSounds();
-                    //Game.Sound.Play(SoundType.World, info.DeploySound, location);
+                    var pos = victim.CenterPosition;
+                    victim.Kill(self);
+                    if (!victim.IsDead)
+                        continue;
 
-                    var victimActors = w.FindActorsInCircle(location, WDist.FromCells(10));
-                    if (victimActors != null)
+                    positions.Add(pos);
+                    if (!string.IsNullOrEmpty(info.EffectSequence) && !string.IsNullOrEmpty(info.EffectPalette))
                     {
-                        foreach (Actor victimActor in victimActors)
-                        {
-                            if (!victimActor.IsDead &&
-                                 victimActor.TraitsImplementing<WithInfantryBody>().Count() > 0 &&
-                                 !excludeActors.Contains(victimActor.Info.Name))
-                            {
-                                WPos victimPos = victimActor.CenterPosition;
-                                if (!string.IsNullOrEmpty(info.EffectSequence) && !string.IsNullOrEmpty(info.EffectPalette))
-                                {
-                                    string palette = null;
-                                    if(info.EffectPalette == "player")
-                                    {
-                                        palette = "player" + self.Owner.InternalName;
-                                    }
-                                    else
-                                    {
-                                        palette = info.EffectPalette;
-                                    }
-                                    w.Add(new SpriteEffect(victimPos, w, info.EffectImage ?? victimActor.Info.Name, info.EffectSequence, palette));
-                                }
-                                CPos pos = victimActor.World.Map.CellContaining(victimActor.CenterPosition);
-                                dics.Add(new TypeDictionary
-                                {
-                                    new CenterPositionInit(victimPos),
-                                    new LocationInit(pos),
-                                    new OwnerInit(self.Owner),
-                                    new FacingInit(WAngle.FromFacing(128))
-                                });
-                                victimActor.Kill(self);
-                            }
-                        }
-                        delay = 105;
+                        var palette = info.EffectPalette == "player" ? "player" + owner.InternalName : info.EffectPalette;
+                        w.Add(new SpriteEffect(pos, w, info.EffectImage ?? victim.Info.Name, info.EffectSequence, palette));
                     }
-                });
-            }
-        }
+                }
 
-        public void Tick(Actor self)
-        {
-            if (delay >= 0)
-            {
-                if (delay == 0)
+                // Each launch resolves independently, even if the source is sold during the animation.
+                if (positions.Count == 0)
+                    return;
+
+                w.Add(new DelayedAction(105, () =>
                 {
-                    self.World.AddFrameEndTask(w =>
-                    {
-                        foreach (TypeDictionary dic in dics)
+                    if (owner.WinState == WinState.Lost)
+                        return;
+
+                    foreach (var pos in positions)
+                        w.CreateActor(info.Actor, new TypeDictionary
                         {
-                            w.CreateActor(info.Actor, dic);
-                        }
-                        delay = -1;
-                    });
-                }
-                else
-                {
-                    delay--;
-                }
-            }
+                            new CenterPositionInit(pos),
+                            new LocationInit(w.Map.CellContaining(pos)),
+                            new OwnerInit(owner),
+                            new FacingInit(WAngle.FromFacing(128))
+                        });
+                }));
+            });
         }
     }
 }

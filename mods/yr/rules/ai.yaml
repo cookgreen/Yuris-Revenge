@@ -100,6 +100,11 @@ Player:
 		MaximumExcessPower: 100
 		ExcessPowerIncrement: 20
 		ExcessPowerIncreaseThreshold: 4
+		# Give Yuri time to train miners before opening competing queues.
+		BuildingDelays:
+			napsis: 3000
+			yaweap: 3000
+			yaggun: 3000
 		BuildingLimits:
 			garefn: 4
 			narefn: 4
@@ -208,6 +213,10 @@ Player:
 			disk: 10
 			tele: 10
 			caos: 10
+		UnitDelays:
+			init: 2900
+			brute: 2900
+			virus: 2900
 		UnitLimits:
 			dog: 4
 			cmin: 8

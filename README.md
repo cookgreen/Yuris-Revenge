@@ -11,7 +11,7 @@ A Red Alert 2 Yuri's Revenge mod for OpenRA Engine
 
 ## OpenRA migration / 引擎迁移
 
-**M06 · Skirmish AI and combat.** This development build targets one OpenRA release.
+**M06 · Skirmish AI, combat and interface.** This development build targets one OpenRA release.
 CI checks the M04 rules, six tilesets and bundled maps, opens an offline Arena lobby
 on loopback and validates player color selection, starting units and early build
 requirements for ten factions. On Linux it also opens and dismisses the installer
@@ -29,7 +29,17 @@ Separate tests started the Psychic Dominator and Weather Control Device fully
 charged to check ownership, armor and area damage.
 
 M06 已在 Arena 测试三方 AI 自主展开、采矿、生产和交战。超武测试使用预充能，
-验证了心灵控制器的目标归属和闪电风暴的伤害。完整对局和战役仍需验证。
+验证了心灵控制器的目标归属和闪电风暴的伤害。
+
+M06 第二阶段调整了尤里 AI 的开局采矿顺序，修正基因突变器作用范围和短局胜负条件。
+首页可直接进入遭遇战大厅。账户面板在多人游戏菜单中，原有单人游戏入口仍可用。
+自动检查覆盖大厅和三阵营指令图标。战役及长时间平衡测试仍需单独进行。
+
+For a manual smoke test with installed content, open Skirmish from the main menu,
+change the map, and return to the lobby. Start a match and select a combat unit.
+Check the highlighted stance, attack-move cursor, and the production tabs.
+In a short game, losing the last required structure or MCV should end the match
+even with ordinary infantry left. With Short Game off, the infantry still count.
 
 Some structures
 use idle frames during construction. Thirteen extra flags use bare poles and four
