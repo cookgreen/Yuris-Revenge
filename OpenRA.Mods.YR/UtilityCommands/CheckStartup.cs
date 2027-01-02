@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Text.RegularExpressions;
 using System.Threading;
 using OpenRA.Graphics;
 using OpenRA.Mods.Common.FileSystem;
@@ -33,6 +34,7 @@ namespace OpenRA.Mods.YR.UtilityCommands
 				return;
 			}
 
+			CheckLayoutDimensions(data);
 			ChromeMetrics.Initialize(data);
 			ChromeProvider.Initialize(data);
 			Console.WriteLine($"Loaded {ChromeProvider.Collections.Count} chrome collections.");
@@ -90,6 +92,23 @@ namespace OpenRA.Mods.YR.UtilityCommands
 			finally
 			{
 				server.Shutdown();
+			}
+		}
+
+		// Unknown size variables silently evaluate to zero and can put the entire sidebar off-screen.
+		static void CheckLayoutDimensions(ModData data)
+		{
+			var legacy = new Regex(@"^\s*(?:X|Y|Width|Height):[^#]*\b(?:PARENT|WINDOW)_(?:RIGHT|BOTTOM)\b");
+			foreach (var path in data.Manifest.ChromeLayout)
+			{
+				using var reader = new StreamReader(data.ModFiles.Open(path));
+				var line = 0;
+				while (reader.ReadLine() is string value)
+				{
+					line++;
+					if (legacy.IsMatch(value))
+						throw new InvalidDataException($"{path}:{line} uses a legacy widget dimension: {value.Trim()}");
+				}
 			}
 		}
 
