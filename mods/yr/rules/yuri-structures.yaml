@@ -221,7 +221,8 @@ yarefn:
 	ProvidesPrerequisite:
 		Prerequisite: yarefn
 	Building:
-		Footprint: xx xx
+		# Reserve a walkable unloading cell inside the 2x2 footprint.
+		Footprint: xx x=
 		Dimensions: 2,2
 	Refinery:
 		ShowTicks: True
@@ -257,7 +258,7 @@ yarefn:
 	DockHost:
 		Type: Unload
 		DockAngle: 640
-		DockOffset: 2172,1448,0
+		DockOffset: 0,724,0
 
 yaweap:
 	Inherits: ^Building

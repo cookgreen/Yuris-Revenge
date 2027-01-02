@@ -35,7 +35,7 @@ namespace OpenRA.Mods.YR
 			if (p == null || t < 10 || t % 5 != 0) return;
 			var a = w.Actors.Where(b => b.Owner == p && b.IsInWorld && !b.IsDead).ToArray();
 			if (t == 10 || t % 100 == 0) Console.WriteLine($"OWNED {t} {string.Join(",", a.Select(b => b.Info.Name))}");
-			if (t >= 1800) { Game.Exit(); return; }
+			if (t >= 5200) { Game.Exit(); return; }
 			if (t - last < 15) return;
 			if (t % 50 == 0)
 			{
