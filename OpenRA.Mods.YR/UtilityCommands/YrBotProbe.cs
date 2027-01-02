@@ -12,20 +12,27 @@ namespace OpenRA.Mods.YR
 		{
 			var w = self.World;
 			var t = w.WorldTick;
-			if (t == 150 && w.LocalPlayer != null)
+			if (t == 2) w.GameOver += () => { Console.WriteLine("RESULT " + string.Join(",", w.Players.Select(p => p.InternalName + ":" + p.WinState))); Game.Exit(); };
+			if (t == 85 || t == 430 || t == 1050) Game.TakeScreenshot();
+			if (w.Type == WorldType.Shellmap) { if (t >= 480) Game.Exit(); return; }
+			if (t == 325)
+				foreach (var unit in w.Actors.Where(x => x.Info.Name == "yuri" || (x.Owner.InternalName == "Victims" && x.Info.Name == "pcv")).ToArray())
+					unit.Kill(unit);
+			if ((t == 150 || t == 500) && w.LocalPlayer != null)
 			{
 				var a = w.LocalPlayer.PlayerActor;
 				foreach (var power in a.Trait<SupportPowerManager>().Powers.Values.Where(x => x.Ready))
 				{
 					Console.WriteLine($"POWER {power.Key}");
-					w.IssueOrder(new Order(power.Key, a, Target.FromCell(w, power.Key == "Psychicdominator" ? new CPos(80, 4) : new CPos(45, 2)), false));
+					w.IssueOrder(new Order(power.Key, a, Target.FromCell(w, power.Key != "LightningStorm" && t == 150 ? new CPos(80, 4) : new CPos(45, 2)), false));
 				}
 			}
-			if (t == 2 || t == 250)
+			if (t == 2 || t == 250 || t == 310 || t == 450 || t == 700)
 			{
-				foreach (var a in w.Actors.Where(x => x.Info.Name == "engineer" || x.Info.Name == "gacnst" || x.Info.Name == "mtnk"))
+				foreach (var a in w.Actors.Where(x => new[] { "brute", "engineer", "yuri", "pcv" }.Contains(x.Info.Name) || x.Info.Name == "gacnst" || x.Info.Name == "mtnk"))
 					Console.WriteLine($"CHECK {t} {a.Info.Name} {a.Location} {a.Owner.InternalName} health={a.TraitOrDefault<IHealth>()?.HP}");
 			}
+			if (t == 310 || t == 450 || t == 700) Console.WriteLine("STATES " + string.Join(",", w.Players.Select(p => p.InternalName + ":" + p.WinState)));
 			if (t % 250 != 0 && t != 2) return;
 			if (t == 250 || t == 3000 || t == 15000) Console.WriteLine($"PROGRESS {t} clouds={w.Actors.Count(x=>x.Info.Name == "viruscloud")}");
 			foreach (var p in w.Players.Where(p => p.IsBot))
