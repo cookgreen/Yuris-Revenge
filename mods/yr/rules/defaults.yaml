@@ -1229,7 +1229,7 @@
 	Tooltip:
 		Name: yr-streetlight-tooltip-name
 	Armor:
-		Type: steel
+		Type: Steel
 	Health:
 		HP: 50
 	MapEditorData:

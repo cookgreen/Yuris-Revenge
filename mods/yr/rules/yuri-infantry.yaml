@@ -94,6 +94,9 @@ yengineer:
 	CaptureManager:
 brute:
 	Inherits: ^Infantry
+	# Keep cover modifiers while using the normal poses available in this sprite.
+	TakeCover:
+		ProneSequencePrefix:
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
 	Inherits@SMC: ^SuperMindControllable
@@ -193,6 +196,9 @@ virus:
 
 slav:
 	Inherits: ^Infantry
+	# Keep cover modifiers while using the normal poses available in this sprite.
+	TakeCover:
+		ProneSequencePrefix:
 	Valued:
 		Cost: 700
 	Tooltip:

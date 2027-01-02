@@ -11,7 +11,7 @@ A Red Alert 2 Yuri's Revenge mod for OpenRA Engine
 
 ## OpenRA migration / 引擎迁移
 
-**M05 · Installed content and skirmish startup.** This development build targets one OpenRA release.
+**M06 · Skirmish AI and combat.** This development build targets one OpenRA release.
 CI checks the M04 rules, six tilesets and bundled maps, opens an offline Arena lobby
 on loopback and validates player color selection, starting units and early build
 requirements for ten factions. On Linux it also opens and dismisses the installer
@@ -22,7 +22,16 @@ M05 已加入首次启动和遭遇战大厅测试。自动检查覆盖十个国�
 
 Local checks with installed content cover the six tilesets, sprite frames and shadows.
 The main menu and Arena have been tested on Linux with software OpenGL.
-Verify harvesting, docking, combat and missions in a full playthrough. Some structures
+The startup check also validates the bot's refinery and worker configuration, squad
+exclusions and support power order names. Local Arena simulations with three bots
+used 5,000 starting credits, normal unit costs and accelerated simulation time.
+Separate tests started the Psychic Dominator and Weather Control Device fully
+charged to check ownership, armor and area damage.
+
+M06 已在 Arena 测试三方 AI 自主展开、采矿、生产和交战。超武测试使用预充能，
+验证了心灵控制器的目标归属和闪电风暴的伤害。完整对局和战役仍需验证。
+
+Some structures
 use idle frames during construction. Thirteen extra flags use bare poles and four
 extra fence colors share the black fence art because their sprites are absent from
 the base archives.

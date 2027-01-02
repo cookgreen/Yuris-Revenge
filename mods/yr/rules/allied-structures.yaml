@@ -1011,7 +1011,7 @@ gaweat:
 		Icon: lightningstorm
 		Name: yr-gaweat-particlesupportpower-lightningstorm-name
 		Description: yr-gaweat-particlesupportpower-lightningstorm-description
-		EndChargeSound: swealo2a.wav swealo2b.wav swealo2c.wav
+		EndChargeSound: swearead.wav
 		LaunchSound: sweaintr.wav
 		DisplayTimerRelationships: Ally, Neutral, Enemy
 		DisplayBeacon: True

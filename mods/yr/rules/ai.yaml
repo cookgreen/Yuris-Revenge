@@ -53,8 +53,8 @@ Player:
 					Attractiveness: -10
 					TargetMetric: Value
 					CheckRadius: 7c0
-			psychicdomnator:
-				OrderName: Psychicdomnator
+			psychicdominator:
+				OrderName: Psychicdominator
 				MinimumAttractiveness: 3000
 				Consideration@1:
 					Against: Enemy
@@ -91,11 +91,15 @@ Player:
 		PowerTypes: gapowr, napowr, nanrct, yapowr
 		BarracksTypes: gapile, nahand, yabrck
 		VehiclesFactoryTypes: gaweap, naweap, yaweap
-		ProductionTypes: gapile, nahand, gaweap, naweap, gaairc, amradr, yabrck, yaweap
-		MinimumExcessPower: 60
-			MaximumExcessPower: 160
-			ExcessPowerIncrement: 40
-			ExcessPowerIncreaseThreshold: 3
+		# A Yuri refinery needs a trained worker. Prioritize one barracks
+		# after the first refinery before spending the opening cash on tech.
+		ProductionTypes: gapile, nahand, yabrck
+		NewProductionCashThreshold: 1000
+		AdditionalMinimumRefineryCount: 0
+		MinimumExcessPower: 20
+		MaximumExcessPower: 100
+		ExcessPowerIncrement: 20
+		ExcessPowerIncreaseThreshold: 4
 		BuildingLimits:
 			garefn: 4
 			narefn: 4
@@ -104,9 +108,9 @@ Player:
 			napowr: 8
 			nanrct: 1
 			yapowr: 8
-			gapile: 2
-			nahand: 2
-			yabrck: 2
+			gapile: 1
+			nahand: 1
+			yabrck: 1
 			gaweap: 2
 			naweap: 2
 			yaweap: 2
@@ -124,7 +128,7 @@ Player:
 		BuildingFractions:
 			garefn: 30
 			narefn: 30
-			yarefn: 30
+			yarefn: 12
 			gapowr: 35
 			napowr: 25
 			yapowr: 25
@@ -163,7 +167,7 @@ Player:
 	SquadManagerBotModule@test:
 		RequiresCondition: enable-test-ai
 		SquadSize: 5
-		ExcludeFromSquadsTypes: cmin, harv, smin, amcv, smcv, pcv
+		ExcludeFromSquadsTypes: cmin, harv, slav, smin, amcv, smcv, pcv
 		ConstructionYardTypes: gacnst, nacnst, yacnst
 		AirUnitsTypes: jumpjet, lunr, disk, shad, zep, orca, beag, schp
 		ProtectionTypes: slav, gacnst, gapowr, gapile, garefn, gaairc, amradr, gaweap, gayard, gadept, gatech, gapill, nasam, gtgcan, gaorep, garobo, gaspysat, gagap, gaweat, gacsph, atesla, nacnst, napowr, nahand, narefn, naradr, naweap, nayard, nadept, nanrct, natech, nairon, namisl, naflak, tesla, nalasr, nabnkr, naindp, yapowr, yabrck, yarefn, yaweap, yayard, yagrnd, yatech, natbnk, yaggun, yapsyt, yagntc, yappet, naclon, napsis, amcv, cmin, smcv, harv, pcv
@@ -188,7 +192,7 @@ Player:
 			virus: 5
 			cmin: 10
 			harv: 10
-			smin: 10
+			slav: 25
 			htnk: 50
 			htk: 20
 			mtnk: 50
@@ -208,7 +212,7 @@ Player:
 			dog: 4
 			cmin: 8
 			harv: 8
-			smin: 8
+			slav: 5
 	McvManagerBotModule@test:
 		RequiresCondition: enable-test-ai
 		McvTypes: amcv, smcv, pcv
@@ -216,5 +220,7 @@ Player:
 		McvFactoryTypes: gaweap, naweap, yaweap
 	HarvesterBotModule:
 		RequiresCondition: enable-test-ai
+		HarvesterTypes: slav
+		RefineryTypes: yarefn
 	BuildingRepairBotModule:
 		RequiresCondition: enable-test-ai

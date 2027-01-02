@@ -8,7 +8,7 @@ MammothTusk:
 	Inherits: ^AAMissile
 	ReloadDelay: 80
 	Range: 8c0
-	Report: vapoat2a.wav, vapoar2b.wav, vapoat2c.wav
+	Report: vapoat2a.wav, vapoat2b.wav, vapoat2c.wav
 	Burst: 2
 	Projectile: Missile
 		Inaccuracy: 128
@@ -65,7 +65,7 @@ Maverick:
 
 Maverick2:
 	Inherits: Maverick
-	Report: vblaatta.wav
+	Report: vbleatta.wav
 
 Medusa:
 	Inherits: ^AAMissile

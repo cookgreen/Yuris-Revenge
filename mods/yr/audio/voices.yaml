@@ -11,11 +11,11 @@ EngineerVoice:
 		iraq: iens
 		russia: iens
 	Voices:
-		Select: sea, seb, sec, sed
+		Select: sea, seb, sec
 		Move: moa, mob, moc
-		Action: ata, atb, atc
+		Action: ata, atb
 		Feedback: fea, feb, fec
-		Die: dia, dib, dic, did
+		Die: dia, dib, dic
 		Zapped: igenzapa
 		Burned: ienadia
 		Melted: igenmela, igenmelb, igenmelc
@@ -28,7 +28,7 @@ EngineerYuriVoice:
 		Select: ienysea, ienyseb, ienysec, ienysed, ienysee
 		Move: ienymoa, ienymob, ienymoc, ienymod, ienymoe
 		Action: ienyata, ienyatb, ienyatc, ienyatd, ienyate
-		Feedback: ienyfea, ienyfeb, fec, ienyfed, ienyfee
+		Feedback: ienyfea, ienyfeb, ienyfec, ienyfed, ienyfee
 		Die: ienydia, ienydib, ienydic, ienydid, ienydie
 		Zapped: igenzapa
 		Burned: ienadia #gotta put something as temp else game crashes

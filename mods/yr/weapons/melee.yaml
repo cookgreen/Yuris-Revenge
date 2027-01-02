@@ -99,12 +99,12 @@ shovel:
 
 Mummypunch:
 	Inherits: ^Punch
-	Report: ibruatta, ibruattb, ibruattc, ibruattd, ibruatte, ibruattf
+	Report: ibruatta.wav, ibruattb.wav, ibruattc.wav, ibruattd.wav, ibruatte.wav, ibruattf.wav
 	Warhead@1Dam: SpreadDamage
 		DamageTypes: BulletDeath
 
 MummySmash:
 	Inherits: ^Smash
-	Report: ibruatta, ibruattb, ibruattc, ibruattd, ibruatte, ibruattf
+	Report: ibruatta.wav, ibruattb.wav, ibruattc.wav, ibruattd.wav, ibruatte.wav, ibruattf.wav
 	Warhead@1Dam: SpreadDamage
 		DamageTypes: BulletDeath

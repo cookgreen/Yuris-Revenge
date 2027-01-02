@@ -10,7 +10,7 @@ yacnst:
 	Health:
 		HP: 1000
 	Armor:
-		Type: concrete
+		Type: Concrete
 	RevealsShroud:
 		Range: 8c0
 	Valued:
@@ -83,7 +83,7 @@ yapowr:
 	Health:
 		HP: 700
 	Armor:
-		Type: wood
+		Type: Wood
 	RevealsShroud:
 		Range: 4c0
 	WithIdleOverlay@lights:
@@ -167,7 +167,7 @@ yabrck:
 	ProductionBar:
 		ProductionType: Infantry.Yuris
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 5c0
 	RallyPoint:
@@ -215,7 +215,7 @@ yarefn:
 	Health:
 		HP: 2000
 	Armor:
-		Type: medium
+		Type: Medium
 	RevealsShroud:
 		Range: 8c0
 	ProvidesPrerequisite:
@@ -279,7 +279,7 @@ yaweap:
 	Health:
 		HP: 1000
 	Armor:
-		Type: wood
+		Type: Wood
 	RevealsShroud:
 		Range: 4c0
 	Building:
@@ -348,7 +348,7 @@ yayard:
 	Health:
 		HP: 1500
 	Armor:
-		Type: concrete
+		Type: Concrete
 	RevealsShroud:
 		Range: 8c0
 	Valued:
@@ -494,7 +494,7 @@ yagrnd:
 	Health:
 		HP: 900
 	Armor:
-		Type: wood
+		Type: Wood
 	RevealsShroud:
 		Range: 8c0
 	Valued:
@@ -528,7 +528,7 @@ yatech:
 	Health:
 		HP: 500
 	Armor:
-		Type: wood
+		Type: Wood
 	RevealsShroud:
 		Range: 8c0
 	Valued:
@@ -601,7 +601,7 @@ natbnk:
 	Health:
 		HP: 1000
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 8c0
 	WithYRPipsDecoration:
@@ -636,7 +636,7 @@ yaggun:
 	Health:
 		HP: 810
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 8c0
 	Selectable:
@@ -754,7 +754,7 @@ yapsyt:
 	Health:
 		HP: 455
 	Armor:
-		Type: steel
+		Type: Steel
 	RevealsShroud:
 		Range: 8c0
 	Valued:
@@ -810,7 +810,7 @@ yagntc:
 	Health:
 		HP: 1000
 	Armor:
-		Type: concrete
+		Type: Concrete
 	RevealsShroud:
 		Range: 8c0
 	Valued:
@@ -830,7 +830,7 @@ yagntc:
 		Icon: geneticmute
 		Name: yr-yagntc-transformactorspower-geneticconverter-name
 		Description: yr-yagntc-transformactorspower-geneticconverter-description
-		EndChargeSound: sgenlo1a.wav,sgenlo2a.wav,sgenlo2b.wav,sgenlo2c.wav,sgenlo3a.wav
+		EndChargeSound: sgenopen.wav
 		LaunchSound: sgenon.wav
 		DisplayTimerRelationships: Ally, Neutral, Enemy
 		DisplayBeacon: True
@@ -869,7 +869,7 @@ yappet:
 	Health:
 		HP: 1000
 	Armor:
-		Type: concrete
+		Type: Concrete
 	RevealsShroud:
 		Range: 8c0
 	Valued:
@@ -890,7 +890,7 @@ yappet:
 		Icon: psychicdom
 		Name: yr-yappet-particlesupportpower-psychicdominator-name
 		Description: yr-yappet-particlesupportpower-psychicdominator-description
-		EndChargeSound: spsylo1a.wav,spsylo2a.wav,spsylo2b.wav,spsylo2c.wav,spsylo3a.wav
+		EndChargeSound: spsyopen.wav
 		LaunchSound: spsydom.wav
 		DisplayTimerRelationships: Ally, Neutral, Enemy
 		DisplayBeacon: True

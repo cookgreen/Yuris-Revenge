@@ -252,7 +252,7 @@ MirageGunE:
 	Inherits: ^LargeBullet
 	ReloadDelay: 110
 	Range: 8c0
-	Report: vdesatta.wav, vrdesattb.wav
+	Report: vdesatta.wav, vdesattb.wav
 	Warhead@1Dam: SpreadDamage
 		Damage: 60
 		Versus:
@@ -276,7 +276,7 @@ MirageGunE:
 	Inherits: ^LargeBullet
 	ReloadDelay: 100
 	Range: 12c0
-	Report: vdesatta.wav, vrdesattb.wav
+	Report: vdesatta.wav, vdesattb.wav
 	Warhead@1Dam: SpreadDamage
 		Damage: 90
 		Versus:
