@@ -12,6 +12,7 @@
  */
 #endregion
 using OpenRA.Effects;
+using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Effects;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Mods.Common.Traits.Render;
