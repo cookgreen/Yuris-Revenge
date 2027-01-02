@@ -9,6 +9,7 @@ using OpenRA.Graphics;
 using OpenRA.Mods.Common.FileSystem;
 using OpenRA.Mods.Common.Server;
 using OpenRA.Mods.Common.Traits;
+using OpenRA.Mods.YR.Traits.SupportPowers;
 using OpenRA.Network;
 using OpenRA.Primitives;
 using OpenRA.Server;
@@ -170,6 +171,10 @@ namespace OpenRA.Mods.YR.UtilityCommands
 				if (!squads.ExcludeFromSquadsTypes.Contains(miner))
 					throw new InvalidDataException($"Harvester {miner} must not be assigned to attack squads.");
 
+			var mutator = rules.Actors["yagntc"].TraitInfo<TransformActorsPowerInfo>();
+			if (mutator.Range <= 0 || !rules.Actors.ContainsKey(mutator.Actor))
+				throw new InvalidDataException("Genetic Mutator requires a positive range and a valid replacement actor.");
+
 			var powers = rules.Actors.Values.SelectMany(a => a.TraitInfos<SupportPowerInfo>())
 				.Select(p => p.OrderName).ToHashSet(StringComparer.Ordinal);
 			var decisions = player.TraitInfo<SupportPowerBotModuleInfo>().Decisions;
@@ -194,6 +199,16 @@ namespace OpenRA.Mods.YR.UtilityCommands
 
 			if (factions.Length != 10 || !paths.Keys.All(side => factions.Any(f => f.Side == side)))
 				throw new InvalidDataException("Expected ten playable factions across all three sides.");
+
+			foreach (var path in paths.Values)
+			{
+				foreach (var id in path)
+				{
+					var required = rules.Actors[id].TraitInfo<MustBeDestroyedInfo>().RequiredForShortGame;
+					if (required != (id == path[0] || rules.Actors[id].HasTraitInfo<BuildingInfo>()))
+						throw new InvalidDataException($"Incorrect short-game victory requirement for {id}.");
+				}
+			}
 
 			var queues = rules.Actors[SystemActors.Player].TraitInfos<ProductionQueueInfo>().Select(q => q.Type).ToHashSet();
 			foreach (var faction in factions)
