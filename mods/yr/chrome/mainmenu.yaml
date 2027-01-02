@@ -9,283 +9,370 @@ Container@MAINMENU:
 				NextMusicKey: NextMusic
 				TakeScreenshotKey: TakeScreenshot
 				MuteAudioKey: ToggleMute
-		Background@BORDER:
-			Background: mainmenu-border
-			X: 0 - 15
-			Y: 0 - 15
-			Width: WINDOW_WIDTH + 30
-			Height: WINDOW_HEIGHT + 30
+		GradientColorBlock@MENU_PANEL:
+			Width: 316
+			Height: WINDOW_HEIGHT
+			TopLeftColor: 201630FD
+			TopRightColor: 171229F3
+			BottomLeftColor: 0B0B16FF
+			BottomRightColor: 110E20F6
+		ColorBlock@MENU_EDGE:
+			X: 316
+			Width: 2
+			Height: WINDOW_HEIGHT
+			Color: A675DB
+		GradientColorBlock@MENU_SHADOW:
+			X: 318
+			Width: 56
+			Height: WINDOW_HEIGHT
+			TopLeftColor: 0C08167F
+			BottomLeftColor: 0C08167F
 		Image@LOGO:
-			X: WINDOW_WIDTH - 296
-			Y: 30
+			X: WINDOW_WIDTH - 284
+			Y: 18
 			ImageCollection: logos
 			ImageName: logo
 		Label@VERSION_LABEL:
-			X: WINDOW_WIDTH - 296
-			Y: 296 - 20
-			Width: 296 - 20
-			Height: 25
-			Align: Center
-			Font: Regular
-			Shadow: true
+			X: 32
+			Y: WINDOW_HEIGHT - 46
+			Width: 252
+			Height: 20
+			Font: Small
+			TextColor: A69BB9
 		Container@MENUS:
-			X: 13 + (WINDOW_WIDTH - 522) / 4 - WIDTH / 2
-			Y: WINDOW_HEIGHT / 2 - HEIGHT / 2
-			Width: 200
-			Height: 320
+			X: 32
+			Y: (WINDOW_HEIGHT - HEIGHT) / 2
+			Width: 252
+			Height: 444
 			Children:
-				Background@MAIN_MENU:
+				Label@GAME_SERIES:
+					Width: PARENT_WIDTH
+					Height: 18
+					Text: yr-mainmenu-series
+					Font: Bold
+					TextColor: FFCA64
+				Label@GAME_TITLE:
+					Y: 22
+					Width: PARENT_WIDTH
+					Height: 38
+					Text: yr-mainmenu-title
+					Font: BigBold
+				ColorBlock@TITLE_RULE:
+					Y: 76
+					Width: PARENT_WIDTH
+					Height: 1
+					Color: 665182
+				Container@MAIN_MENU:
 					Width: PARENT_WIDTH
 					Height: PARENT_HEIGHT
 					Children:
 						Label@MAINMENU_LABEL_TITLE:
-							X: 0
-							Y: 20
-							Width: 200
-							Height: 30
+							Y: 87
+							Width: PARENT_WIDTH
+							Height: 20
 							Text: yr-mainmenu-label-mainmenu-label-title-text
-							Align: Center
 							Font: Bold
-						Button@SINGLEPLAYER_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 60
-							Width: 140
-							Height: 30
+							TextColor: C4B2DD
+						YrButton@QUICK_SKIRMISH_BUTTON:
+							Y: 120
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
+							Text: yr-mainmenu-button-skirmish-button-text
+							Font: MediumBold
+							Primary: true
+						YrButton@SINGLEPLAYER_BUTTON:
+							Y: 166
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-singleplayer-button-text
 							Font: Bold
-						Button@MULTIPLAYER_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 100
-							Width: 140
-							Height: 30
+						YrButton@MULTIPLAYER_BUTTON:
+							Y: 212
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-multiplayer-button-text
 							Font: Bold
-						Button@SETTINGS_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 140
-							Width: 140
-							Height: 30
+						YrButton@SETTINGS_BUTTON:
+							Y: 258
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-settings-button-text
 							Font: Bold
-						Button@EXTRAS_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 180
-							Width: 140
-							Height: 30
+						YrButton@EXTRAS_BUTTON:
+							Y: 304
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-extras-button-text
 							Font: Bold
-						Button@CONTENT_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 220
-							Width: 140
-							Height: 30
+						YrButton@CONTENT_BUTTON:
+							Y: 350
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-content-button-text
 							Font: Bold
-						Button@QUIT_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 260
-							Width: 140
-							Height: 30
+						YrButton@QUIT_BUTTON:
+							Y: 404
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-quit-button-text
 							Font: Bold
-				Background@SINGLEPLAYER_MENU:
+				Container@SINGLEPLAYER_MENU:
 					Width: PARENT_WIDTH
 					Height: PARENT_HEIGHT
 					Children:
 						Label@SINGLEPLAYER_MENU_TITLE:
-							X: 0
-							Y: 20
-							Width: 200
-							Height: 30
+							Y: 87
+							Width: PARENT_WIDTH
+							Height: 20
 							Text: yr-mainmenu-label-singleplayer-menu-title-text
-							Align: Center
 							Font: Bold
-						Button@SKIRMISH_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 60
-							Width: 140
-							Height: 30
+							TextColor: C4B2DD
+						YrButton@SKIRMISH_BUTTON:
+							Y: 120
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-skirmish-button-text
-							Font: Bold
-						Button@MISSIONS_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 100
-							Width: 140
-							Height: 30
+							Font: MediumBold
+							Primary: true
+						YrButton@MISSIONS_BUTTON:
+							Y: 166
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-missions-button-text
 							Font: Bold
-						Button@LOAD_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 140
-							Width: 140
-							Height: 30
+						YrButton@LOAD_BUTTON:
+							Y: 212
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-load-button-text
 							Font: Bold
-						Button@BACK_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Key: escape
-							Y: 260
-							Width: 140
-							Height: 30
+						YrButton@BACK_BUTTON:
+							Y: 404
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-back-button-text
 							Font: Bold
-				Background@MULTIPLAYER_MENU:
+							Key: escape
+				Container@MULTIPLAYER_MENU:
 					Width: PARENT_WIDTH
 					Height: PARENT_HEIGHT
 					Children:
 						Label@MULTIPLAYER_MENU_TITLE:
-							X: 0
-							Y: 20
-							Width: 200
-							Height: 30
+							Y: 87
+							Width: PARENT_WIDTH
+							Height: 20
 							Text: yr-mainmenu-label-multiplayer-menu-title-text
-							Align: Center
 							Font: Bold
-						Button@ONLINEGAME_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 60
-							Width: 140
-							Height: 30
+							TextColor: C4B2DD
+						YrButton@ONLINEGAME_BUTTON:
+							Y: 120
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-onlinegame-button-text
-							Font: Bold
-						Button@WD_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 100
-							Width: 140
-							Height: 30
+							Font: MediumBold
+							Primary: true
+						YrButton@WD_BUTTON:
+							Y: 166
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-wd-button-text
 							Font: Bold
-						Button@BACK_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Key: escape
-							Y: 260
-							Width: 140
-							Height: 30
+						YrButton@BACK_BUTTON:
+							Y: 404
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-back-button-text
 							Font: Bold
-				Background@EXTRAS_MENU:
+							Key: escape
+				Container@EXTRAS_MENU:
 					Width: PARENT_WIDTH
 					Height: PARENT_HEIGHT
 					Children:
 						Label@EXTRAS_MENU_TITLE:
-							X: 0
-							Y: 20
-							Width: 200
-							Height: 30
+							Y: 87
+							Width: PARENT_WIDTH
+							Height: 20
 							Text: yr-mainmenu-label-extras-menu-title-text
-							Align: Center
 							Font: Bold
-						Button@REPLAYS_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 60
-							Width: 140
-							Height: 30
+							TextColor: C4B2DD
+						YrButton@REPLAYS_BUTTON:
+							Y: 120
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-replays-button-text
-							Font: Bold
-						Button@MUSIC_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 100
-							Width: 140
-							Height: 30
+							Font: MediumBold
+							Primary: true
+						YrButton@MUSIC_BUTTON:
+							Y: 166
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-music-button-text
 							Font: Bold
-						Button@MAP_EDITOR_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 140
-							Width: 140
-							Height: 30
+						YrButton@MAP_EDITOR_BUTTON:
+							Y: 212
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-map-editor-button-text
 							Font: Bold
-						Button@ASSETBROWSER_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 180
-							Width: 140
-							Height: 30
+						YrButton@ASSETBROWSER_BUTTON:
+							Y: 258
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-assetbrowser-button-text
 							Font: Bold
-						Button@OTHER_TOOLS_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 220
-							Width: 140
-							Height: 30
+						YrButton@OTHER_TOOLS_BUTTON:
+							Y: 304
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-other-tools-button-text
 							Font: Bold
-						Button@BACK_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Key: escape
-							Y: 260
-							Width: 140
-							Height: 30
+						YrButton@BACK_BUTTON:
+							Y: 404
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-back-button-text
 							Font: Bold
-				Background@OTHER_TOOLS_MENU:
+							Key: escape
+				Container@OTHER_TOOLS_MENU:
 					Width: PARENT_WIDTH
 					Height: PARENT_HEIGHT
 					Children:
 						Label@OTHER_TOOLS_MENU_TITLE:
-							X: 0
-							Y: 20
-							Width: 200
-							Height: 30
+							Y: 87
+							Width: PARENT_WIDTH
+							Height: 20
 							Text: yr-mainmenu-label-other-tools-menu-title-text
-							Align: Center
 							Font: Bold
-						Button@VOXELBROWSER_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 60
-							Width: 140
-							Height: 30
+							TextColor: C4B2DD
+						YrButton@VOXELBROWSER_BUTTON:
+							Y: 120
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-voxelbrowser-button-text
-							Font: Bold
-						Button@SOUNDPLAYER_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 100
-							Width: 140
-							Height: 30
+							Font: MediumBold
+							Primary: true
+						YrButton@SOUNDPLAYER_BUTTON:
+							Y: 166
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-soundplayer-button-text
 							Font: Bold
-						Button@BACK_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Key: escape
-							Y: 260
-							Width: 140
-							Height: 30
+						YrButton@BACK_BUTTON:
+							Y: 404
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-back-button-text
 							Font: Bold
-				Background@MAP_EDITOR_MENU:
+							Key: escape
+				Container@MAP_EDITOR_MENU:
 					Width: PARENT_WIDTH
 					Height: PARENT_HEIGHT
 					Children:
 						Label@MAP_EDITOR_MENU_TITLE:
-							X: 0
-							Y: 20
-							Width: 200
-							Height: 30
+							Y: 87
+							Width: PARENT_WIDTH
+							Height: 20
 							Text: yr-mainmenu-label-map-editor-menu-title-text
-							Align: Center
 							Font: Bold
-						Button@NEW_MAP_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 60
-							Width: 140
-							Height: 30
+							TextColor: C4B2DD
+						YrButton@NEW_MAP_BUTTON:
+							Y: 120
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-new-map-button-text
-							Font: Bold
-						Button@LOAD_MAP_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Y: 100
-							Width: 140
-							Height: 30
+							Font: MediumBold
+							Primary: true
+						YrButton@LOAD_MAP_BUTTON:
+							Y: 166
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-load-map-button-text
 							Font: Bold
-						Button@BACK_BUTTON:
-							X: PARENT_WIDTH / 2 - WIDTH / 2
-							Key: escape
-							Y: 260
-							Width: 140
-							Height: 30
+						YrButton@BACK_BUTTON:
+							Y: 404
+							Width: PARENT_WIDTH
+							Height: 40
+							VisualHeight: 0
+							Align: Left
+							LeftMargin: 18
 							Text: yr-mainmenu-button-back-button-text
 							Font: Bold
+							Key: escape
 		Background@SYSTEM_INFO_PROMPT:
 			X: (WINDOW_WIDTH - WIDTH) / 2
 			Y: (WINDOW_HEIGHT - HEIGHT) / 2
@@ -364,8 +451,8 @@ Container@MAINMENU:
 							Width: 200
 							Height: 200
 		Background@NEWS_BG:
-			X: (WINDOW_WIDTH - WIDTH) / 2
-			Y: 35
+			X: 340
+			Y: WINDOW_HEIGHT - 76
 			Width: 430
 			Height: 55
 			Children:
@@ -378,9 +465,9 @@ Container@MAINMENU:
 					Text: yr-mainmenu-dropdownbutton-news-button-text
 					Font: Bold
 		Container@UPDATE_NOTICE:
-			X: (WINDOW_WIDTH - WIDTH) / 2
-			Y: 95
-			Width: 128
+			X: 340
+			Y: WINDOW_HEIGHT - 124
+			Width: 430
 			Children:
 				Label@A:
 					Width: PARENT_WIDTH
@@ -396,5 +483,5 @@ Container@MAINMENU:
 					Shadow: true
 					Text: yr-mainmenu-label-b-text
 		Container@PLAYER_PROFILE_CONTAINER:
-			X: 25
-			Y: 25
+			X: 340
+			Y: 30

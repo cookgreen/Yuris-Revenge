@@ -29,29 +29,39 @@ Container@PLAYER_WIDGETS:
 			X: 80
 			Y: 10
 			Order: Descending
-		Image@COMMAND_BAR_BACKGROUND:
-			Logic: AddFactionSuffixLogic
-			X: 5
-			Y: WINDOW_HEIGHT - HEIGHT - 5
-			Width: 459
-			Height: 31
-			ImageCollection: sidebar
-			ImageName: background-commandbar
-			ClickThrough: False
+		ColorBlock@COMMAND_BAR_BACKGROUND:
+			X: 12
+			Y: WINDOW_HEIGHT - 54
+			Width: 510
+			Height: 42
+			Color: 100E20E8
+		ColorBlock@COMMAND_ACCENT:
+			X: 12
+			Y: WINDOW_HEIGHT - 54
+			Width: 510
+			Height: 2
+			Color: AF88DC
+		ColorBlock@STANCE_DIVIDER:
+			X: 353
+			Y: WINDOW_HEIGHT - 46
+			Width: 1
+			Height: 28
+			Color: 816C98
 		Container@COMMAND_BAR:
 			Logic: CommandBarLogic
 				HighlightOnButtonPress: True
-			X: 36
-			Y: WINDOW_HEIGHT - HEIGHT - 10
-			Width: 270
-			Height: 26
+			X: 19
+			Y: WINDOW_HEIGHT - 48
+			Width: 326
+			Height: 32
 			Children:
 				LogicKeyListener@MODIFIER_OVERRIDES:
-				Button@ATTACK_MOVE:
-					Width: 33
-					Height: 26
+				YrButton@ATTACK_MOVE:
+					X: 0
+					Width: 39
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					Key: AttackMove
 					DisableKeySound: true
 					TooltipText: yr-ingame-player-button-attack-move-tooltiptext
@@ -61,16 +71,16 @@ Container@PLAYER_WIDGETS:
 					Children:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
-							X: 5
+							X: 3
 							Y: 3
 							ImageCollection: command-icons
 							ImageName: attack-move
-				Button@FORCE_MOVE:
-					X: 39
-					Width: 26
-					Height: 26
+				YrButton@FORCE_MOVE:
+					X: 41
+					Width: 39
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					DisableKeySound: true
 					TooltipText: yr-ingame-player-button-force-move-tooltiptext
 					TooltipDesc: yr-ingame-player-button-force-move-tooltipdesc
@@ -79,16 +89,16 @@ Container@PLAYER_WIDGETS:
 					Children:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
-							X: 5
+							X: 6
 							Y: 3
 							ImageCollection: command-icons
 							ImageName: force-move
-				Button@FORCE_ATTACK:
-					X: 71
-					Width: 26
-					Height: 26
+				YrButton@FORCE_ATTACK:
+					X: 82
+					Width: 39
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					DisableKeySound: true
 					TooltipText: yr-ingame-player-button-force-attack-tooltiptext
 					TooltipDesc: yr-ingame-player-button-force-attack-tooltipdesc
@@ -97,16 +107,16 @@ Container@PLAYER_WIDGETS:
 					Children:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
-							X: 5
+							X: 6
 							Y: 3
 							ImageCollection: command-icons
 							ImageName: force-attack
-				Button@GUARD:
-					X: 103
-					Width: 29
-					Height: 26
+				YrButton@GUARD:
+					X: 123
+					Width: 39
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					Key: Guard
 					DisableKeySound: true
 					TooltipText: yr-ingame-player-button-guard-tooltiptext
@@ -115,16 +125,16 @@ Container@PLAYER_WIDGETS:
 					Children:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
-							X: 3
+							X: 5
 							Y: 3
 							ImageCollection: command-icons
 							ImageName: guard
-				Button@DEPLOY:
-					X: 138
-					Width: 27
-					Height: 26
+				YrButton@DEPLOY:
+					X: 164
+					Width: 39
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					Key: Deploy
 					DisableKeyRepeat: true
 					DisableKeySound: true
@@ -134,16 +144,16 @@ Container@PLAYER_WIDGETS:
 					Children:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
-							X: 5
+							X: 6
 							Y: 3
 							ImageCollection: command-icons
 							ImageName: deploy
-				Button@SCATTER:
-					X: 171
-					Width: 29
-					Height: 26
+				YrButton@SCATTER:
+					X: 205
+					Width: 39
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					Key: Scatter
 					DisableKeyRepeat: true
 					DisableKeySound: true
@@ -157,12 +167,12 @@ Container@PLAYER_WIDGETS:
 							Y: 3
 							ImageCollection: command-icons
 							ImageName: scatter
-				Button@STOP:
-					X: 207
-					Width: 22
-					Height: 26
+				YrButton@STOP:
+					X: 246
+					Width: 39
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					Key: Stop
 					DisableKeyRepeat: true
 					DisableKeySound: true
@@ -172,16 +182,16 @@ Container@PLAYER_WIDGETS:
 					Children:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
-							X: 5
+							X: 8
 							Y: 3
 							ImageCollection: command-icons
 							ImageName: stop
-				Button@QUEUE_ORDERS:
-					X: 235
-					Width: 35
-					Height: 26
+				YrButton@QUEUE_ORDERS:
+					X: 287
+					Width: 39
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					DisableKeySound: true
 					TooltipText: yr-ingame-player-button-queue-orders-tooltiptext
 					TooltipDesc: yr-ingame-player-button-queue-orders-tooltipdesc
@@ -190,22 +200,23 @@ Container@PLAYER_WIDGETS:
 					Children:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
-							X: 5
+							X: 2
 							Y: 3
 							ImageCollection: command-icons
 							ImageName: queue-orders
 		Container@STANCE_BAR:
 			Logic: StanceSelectorLogic
-			X: 324
-			Y: WINDOW_HEIGHT - HEIGHT - 10
-			Width: 101
-			Height: 21
+			X: 363
+			Y: WINDOW_HEIGHT - 48
+			Width: 152
+			Height: 32
 			Children:
-				Button@STANCE_ATTACKANYTHING:
-					Width: 25
-					Height: 21
+				YrButton@STANCE_ATTACKANYTHING:
+					X: 0
+					Width: 35
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					Key: StanceAttackAnything
 					DisableKeyRepeat: true
 					DisableKeySound: true
@@ -216,15 +227,15 @@ Container@PLAYER_WIDGETS:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
 							X: 5
-							Y: 1
+							Y: 5
 							ImageCollection: stance-icons
 							ImageName: attack-anything
-				Button@STANCE_DEFEND:
-					X: 29
-					Width: 20
-					Height: 21
+				YrButton@STANCE_DEFEND:
+					X: 39
+					Width: 35
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					Key: StanceDefend
 					DisableKeyRepeat: true
 					DisableKeySound: true
@@ -234,16 +245,16 @@ Container@PLAYER_WIDGETS:
 					Children:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
-							X: 5
-							Y: 1
+							X: 6
+							Y: 5
 							ImageCollection: stance-icons
 							ImageName: defend
-				Button@STANCE_RETURNFIRE:
-					X: 52
-					Width: 22
-					Height: 21
+				YrButton@STANCE_RETURNFIRE:
+					X: 78
+					Width: 35
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					Key: StanceReturnFire
 					DisableKeyRepeat: true
 					DisableKeySound: true
@@ -253,16 +264,16 @@ Container@PLAYER_WIDGETS:
 					Children:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
-							X: 5
-							Y: 1
+							X: 7
+							Y: 5
 							ImageCollection: stance-icons
 							ImageName: return-fire
-				Button@STANCE_HOLDFIRE:
-					X: 76
-					Width: 25
-					Height: 21
+				YrButton@STANCE_HOLDFIRE:
+					X: 117
+					Width: 35
+					Height: 32
 					VisualHeight: 0
-					Background:
+					IconOnly: true
 					Key: StanceHoldFire
 					DisableKeyRepeat: true
 					DisableKeySound: true
@@ -273,7 +284,7 @@ Container@PLAYER_WIDGETS:
 						Image@ICON:
 							Logic: AddFactionSuffixLogic
 							X: 5
-							Y: 1
+							Y: 5
 							ImageCollection: stance-icons
 							ImageName: hold-fire
 		Image@SIDEBAR_BACKGROUND_TOP:
@@ -398,14 +409,16 @@ Container@PLAYER_WIDGETS:
 					Width: PARENT_WIDTH
 					Height: 23
 					Align: Center
-					Font: TinyBold
+					Font: Bold
+					TextColor: E4CFFF
 				LabelWithTooltip@CASH:
 					Logic: IngameCashCounterLogic
-					X: 35
+					X: 32
 					Y: 0
-					Width: 50
+					Width: 60
 					Height: 23
 					Font: Bold
+					TextColor: FFE19C
 					Text: yr-ingame-player-labelwithtooltip-cash-text
 					TooltipContainer: TOOLTIP_CONTAINER
 					TooltipTemplate: SIMPLE_TOOLTIP
@@ -457,6 +470,27 @@ Container@PLAYER_WIDGETS:
 							ClickThrough: false
 							ImageCollection: sidebar
 							ImageName: background-bottom
+							Children:
+								Button@SCROLL_UP_BUTTON:
+									Logic: AddFactionSuffixLogic
+									X: 117
+									Y: 7
+									Width: 77
+									Height: 27
+									VisualHeight: 0
+									Background: scrollup-buttons
+									TooltipText: yr-ingame-player-button-scroll-up-button-tooltiptext
+									TooltipContainer: TOOLTIP_CONTAINER
+								Button@SCROLL_DOWN_BUTTON:
+									Logic: AddFactionSuffixLogic
+									X: 40
+									Y: 7
+									Width: 77
+									Height: 27
+									VisualHeight: 0
+									Background: scrolldown-buttons
+									TooltipText: yr-ingame-player-button-scroll-down-button-tooltiptext
+									TooltipContainer: TOOLTIP_CONTAINER
 				PowerBar:
 					X: WINDOW_WIDTH - 230
 					Y: 270
@@ -481,7 +515,7 @@ Container@PLAYER_WIDGETS:
 					IconSize: 60, 48
 					IconMargin: 2, 2
 					IconSpriteOffset: -1, -1
-					MinimumRows: 4
+					MinimumRows: 5
 					MaximumRows: 6
 					HotkeyPrefix: Production
 					HotkeyCount: 24
@@ -602,23 +636,3 @@ Container@PLAYER_WIDGETS:
 									X: 6
 									Y: 4
 									ImageCollection: production-icons
-						Button@SCROLL_UP_BUTTON:
-							Logic: AddFactionSuffixLogic
-							X: 89
-							Y: PARENT_HEIGHT + 305
-							Width: 77
-							Height: 27
-							VisualHeight: 0
-							Background: scrollup-buttons
-							TooltipText: yr-ingame-player-button-scroll-up-button-tooltiptext
-							TooltipContainer: TOOLTIP_CONTAINER
-						Button@SCROLL_DOWN_BUTTON:
-							Logic: AddFactionSuffixLogic
-							X: 12
-							Y: PARENT_HEIGHT + 305
-							Width: 77
-							Height: 27
-							VisualHeight: 0
-							Background: scrolldown-buttons
-							TooltipText: yr-ingame-player-button-scroll-down-button-tooltiptext
-							TooltipContainer: TOOLTIP_CONTAINER

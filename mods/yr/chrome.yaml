@@ -2216,7 +2216,7 @@ observer-scrollpanel-button-disabled:
 		corner-bl: 768,511,1,1
 		corner-br: 895,511,1,1
 
-observer-scrollheader-selected:
+observer-scrollheader-highlighted:
 	Inherits: ^Chrome
 	Regions:
 		background: 769,897,126,126
@@ -2229,7 +2229,7 @@ observer-scrollheader-selected:
 		corner-bl: 768,511,1,1
 		corner-br: 895,511,1,1
 
-observer-scrollitem-selected:
+observer-scrollitem-highlighted:
 	Inherits: ^Chrome
 	Regions:
 		background: 897,257,126,126
@@ -2333,6 +2333,7 @@ lobby-bits:
 	Image: spawnpoints.png
 	Regions:
 		spawn-unclaimed: 37,5,22,22
+		spawn-disabled: 90,0,10,13
 		spawn-claimed: 5,5,22,22
 		admin: 64,5,7,5
 		colorpicker: 5,5,22,22
@@ -2889,7 +2890,7 @@ checkbox-highlighted:
 		corner-br: 1023,127,1,1
 
 # A copy of dialog3 (pressed button)
-scrollitem-selected:
+scrollitem-highlighted:
 	Inherits: ^Dialog
 	Regions:
 		background: 641,1,126,126
@@ -2917,7 +2918,7 @@ scrollitem-hover:
 		corner-br: 639,127,1,1
 
 # A copy of dialog2 (normal button)
-scrollheader-selected:
+scrollheader-highlighted:
 	Inherits: ^Dialog
 	Regions:
 		background: 513,1,126,126
@@ -2948,7 +2949,7 @@ mainmenu-border:
 		corner-bl: 648,467,40,40
 		corner-br: 728,467,40,40
 
-dropdown:
+dropdown-separators:
 	Inherits: ^Dialog
 	Regions:
 		separator: 512,1,1,19
@@ -2987,3 +2988,156 @@ checkmark-mute:
 		checked: 116,157,16,16
 		checked-disabled: 116,173,16,16
 		unchecked: 0,0,0,0
+
+# Common widgets resolve selected state by collection in release-20250330.
+scrollitem:
+
+scrollitem-pressed:
+	Inherits: button-pressed
+
+scrollitem-nohover:
+
+scrollitem-nohover-highlighted:
+
+scrollheader:
+	Inherits: button
+
+separator:
+	Inherits: button
+
+checkbox-pressed:
+	Inherits: button-pressed
+
+checkbox-highlighted-hover:
+	Inherits: button-highlighted-hover
+
+checkbox-highlighted-pressed:
+	Inherits: button-highlighted-pressed
+
+checkbox-highlighted-disabled:
+	Inherits: button-highlighted-disabled
+
+checkbox-toggle:
+
+checkbox-toggle-hover:
+	Inherits: button-hover
+
+checkbox-toggle-pressed:
+	Inherits: button-pressed
+
+checkbox-toggle-highlighted:
+	Inherits: button-highlighted
+
+checkbox-toggle-highlighted-hover:
+	Inherits: button-highlighted-hover
+
+checkbox-toggle-highlighted-pressed:
+	Inherits: button-highlighted-pressed
+
+checkmark-tick-highlighted:
+	Inherits: checkmark-tick
+
+checkmark-mute-highlighted:
+	Inherits: checkmark-mute
+
+checkmark-cross:
+	Inherits: checkmark-mute
+
+checkmark-cross-highlighted:
+	Inherits: checkmark-cross
+
+command-icons-allies-highlighted:
+	Inherits: command-icons-allies
+	Regions:
+		attack-move: 783, 387, 33, 26
+		attack-move-hover: 783, 439, 33, 26
+		force-move: 816, 387, 26, 26
+		force-move-hover: 816, 439, 26, 26
+		force-attack: 842, 387, 26, 26
+		force-attack-hover: 842, 439, 26, 26
+		guard: 868, 387, 29, 26
+		guard-hover: 868, 439, 29, 26
+		deploy: 897, 387, 27, 26
+		deploy-hover: 897, 439, 27, 26
+		scatter: 924, 387, 29, 26
+		scatter-hover: 924, 439, 29, 26
+		stop: 953, 387, 22, 26
+		stop-hover: 953, 439, 22, 26
+		queue-orders: 975, 387, 35, 26
+		queue-orders-hover: 975, 439, 35, 26
+
+stance-icons-allies-highlighted:
+	Inherits: stance-icons-allies
+	Regions:
+		attack-anything: 769, 57, 25, 21
+		attack-anything-hover: 769, 99, 25, 21
+		return-fire: 794, 57, 20, 21
+		return-fire-hover: 794, 99, 20, 21
+		defend: 816, 57, 22, 21
+		defend-hover: 816, 99, 22, 21
+		hold-fire: 836, 57, 25, 21
+		hold-fire-hover: 836, 99, 25, 21
+
+command-icons-soviets-highlighted:
+	Inherits: command-icons-soviets
+	Regions:
+		attack-move: 783,899,33,26
+		attack-move-hover: 783,951,33,26
+		force-move: 816,899,26,26
+		force-move-hover: 816,951,26,26
+		force-attack: 842,899,26,26
+		force-attack-hover: 842,951,26,26
+		guard: 868,899,29,26
+		guard-hover: 868,951,29,26
+		deploy: 897,899,27,26
+		deploy-hover: 897,951,27,26
+		scatter: 924,899,29,26
+		scatter-hover: 924,951,29,26
+		stop: 953,899,22,26
+		stop-hover: 953,951,22,26
+		queue-orders: 975,899,35,26
+		queue-orders-hover: 975,951,35,26
+
+stance-icons-soviets-highlighted:
+	Inherits: stance-icons-soviets
+	Regions:
+		attack-anything: 769,569,25,21
+		attack-anything-hover: 769,611,25,21
+		return-fire: 794,569,20,21
+		return-fire-hover: 794,611,20,21
+		defend: 816,569,22,21
+		defend-hover: 816,611,22,21
+		hold-fire: 836,569,25,21
+		hold-fire-hover: 836,611,25,21
+
+command-icons-yuris-highlighted:
+	Inherits: command-icons-yuris
+	Regions:
+		attack-move: 783,899,33,26
+		attack-move-hover: 783,951,33,26
+		force-move: 816,899,26,26
+		force-move-hover: 816,951,26,26
+		force-attack: 842,899,26,26
+		force-attack-hover: 842,951,26,26
+		guard: 868,899,29,26
+		guard-hover: 868,951,29,26
+		deploy: 897,899,27,26
+		deploy-hover: 897,951,27,26
+		scatter: 924,899,29,26
+		scatter-hover: 924,951,29,26
+		stop: 953,899,22,26
+		stop-hover: 953,951,22,26
+		queue-orders: 975,899,35,26
+		queue-orders-hover: 975,951,35,26
+
+stance-icons-yuris-highlighted:
+	Inherits: stance-icons-yuris
+	Regions:
+		attack-anything: 769,569,25,21
+		attack-anything-hover: 769,611,25,21
+		return-fire: 794,569,20,21
+		return-fire-hover: 794,611,20,21
+		defend: 816,569,22,21
+		defend-hover: 816,611,22,21
+		hold-fire: 836,569,25,21
+		hold-fire-hover: 836,611,25,21

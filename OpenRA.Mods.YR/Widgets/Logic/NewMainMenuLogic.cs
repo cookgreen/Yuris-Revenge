@@ -89,6 +89,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			var mainMenu = widget.Get("MAIN_MENU");
 			mainMenu.IsVisible = () => menuType == MenuType.Main;
 
+			mainMenu.Get<ButtonWidget>("QUICK_SKIRMISH_BUTTON").OnClick = () => StartSkirmishGame(MenuType.Main);
 			mainMenu.Get<ButtonWidget>("SINGLEPLAYER_BUTTON").OnClick = () => SwitchMenu(MenuType.Singleplayer);
 
 			mainMenu.Get<ButtonWidget>("MULTIPLAYER_BUTTON").OnClick = () => SwitchMenu(MenuType.Multiplayer);
@@ -134,7 +135,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
 			missionsButton.Disabled = !hasCampaign && !hasMissions;
 
-			singleplayerMenu.Get<ButtonWidget>("SKIRMISH_BUTTON").OnClick = StartSkirmishGame;
+			singleplayerMenu.Get<ButtonWidget>("SKIRMISH_BUTTON").OnClick = () => StartSkirmishGame();
 
 			singleplayerMenu.Get<ButtonWidget>("BACK_BUTTON").OnClick = () => SwitchMenu(MenuType.Main);
 
@@ -269,6 +270,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			var playerProfile = widget.GetOrNull("PLAYER_PROFILE_CONTAINER");
 			if (playerProfile != null)
 			{
+				playerProfile.IsVisible = () => menuType == MenuType.Multiplayer;
 				Func<bool> minimalProfile = () => Ui.CurrentWindow() != null;
 				Game.LoadWidget(world, "LOCAL_PROFILE_PANEL", playerProfile, new WidgetArgs()
 				{
@@ -492,7 +494,7 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			rootMenu.Parent.RemoveChild(rootMenu);
 		}
 
-		void StartSkirmishGame()
+		void StartSkirmishGame(MenuType returnTo = MenuType.Singleplayer)
 		{
 			var map = Game.ModData.MapCache.ChooseInitialMap(Game.Settings.Server.Map, Game.CosmeticRandom);
 			Game.Settings.Server.Map = map;
@@ -500,8 +502,8 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 
 			ConnectionLogic.Connect(Game.CreateLocalServer(map, isSkirmish: true),
 				"",
-				OpenSkirmishLobbyPanel,
-				() => { Game.CloseServer(); SwitchMenu(MenuType.Main); });
+				() => OpenSkirmishLobbyPanel(returnTo),
+				() => { Game.CloseServer(); SwitchMenu(returnTo); });
 		}
 
 		void OpenMissionBrowserPanel()
@@ -514,12 +516,12 @@ namespace OpenRA.Mods.YR.Widgets.Logic
 			});
 		}
 
-		void OpenSkirmishLobbyPanel()
+		void OpenSkirmishLobbyPanel(MenuType returnTo)
 		{
 			SwitchMenu(MenuType.None);
 			Game.OpenWindow("SERVER_LOBBY", new WidgetArgs
 			{
-				{ "onExit", () => { Game.Disconnect(); SwitchMenu(MenuType.Singleplayer); } },
+				{ "onExit", () => { Game.Disconnect(); SwitchMenu(returnTo); } },
 				{ "onStart", () => { RemoveShellmapUI(); lastGameState = MenuPanel.Skirmish; } },
 				{ "skirmishMode", true }
 			});
