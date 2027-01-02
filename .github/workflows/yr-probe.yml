@@ -17,9 +17,13 @@ jobs:
           dotnet-version: '6.0.428'
       - run: |
           make all
-          sha256sum engine/bin/OpenRA.Mods.YR.dll
+          sed -i -e '810,820s/if (OrderManager.World != null \&\& OrderManager.World.IsLoadingGameSave)/if (OrderManager.World != null)/' -e 's/renderBeforeNextTick = true;/renderBeforeNextTick = false;/' engine/OpenRA.Game/Game.cs
+          make all
+          sha256sum engine/bin/OpenRA.Mods.YR.dll engine/bin/OpenRA.Game.dll
       - uses: actions/upload-artifact@v4
         with:
           name: yr-simulation
-          path: engine/bin/OpenRA.Mods.YR.dll
+          path: |
+            engine/bin/OpenRA.Mods.YR.dll
+            engine/bin/OpenRA.Game.dll
           retention-days: 1
