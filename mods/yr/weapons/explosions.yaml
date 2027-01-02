@@ -43,14 +43,14 @@ DerrickExplode:
 UnitExplode:
 	Warhead@1Eff: CreateEffect
 		Explosions: large_twlt
-		ImpactSounds: expnew09.wav
+		ImpactSounds: gexp15a.wav
 		ValidTargets: Ground, Water, Air
 
 UnitExplodeSmall:
 	Inherits: UnitExplode
 	Warhead@1Eff: CreateEffect
 		Explosions: medium_brnl
-		ImpactSounds: expnew13.wav
+		ImpactSounds: gexp14a.wav
 		ValidTargets: Ground, Water, Air
 
 V3AmmunitionExplode:
@@ -398,7 +398,7 @@ Demolish:
 		DamageTypes: DefaultDeath
 	Warhead@2Eff: CreateEffect
 		Explosions: large_twlt
-		ImpactSounds: expnew09.wav
+		ImpactSounds: gexp15a.wav
 
 V3WH:
 	Inherits: UnitExplode
@@ -418,7 +418,7 @@ V3WH:
 			Rocket: 0
 	Warhead@2Eff: CreateEffect
 		Explosions: medium_brnl
-		ImpactSounds: expnew13.wav
+		ImpactSounds: gexp14a.wav
 		ValidTargets: Ground, Water
 
 V3EWH:
@@ -439,7 +439,7 @@ V3EWH:
 			Rocket: 0
 	Warhead@2Eff: CreateEffect
 		Explosions: medium_brnl
-		ImpactSounds: expnew13.wav
+		ImpactSounds: gexp14a.wav
 		ValidTargets: Ground, Water
 
 VirusCloudDamage:

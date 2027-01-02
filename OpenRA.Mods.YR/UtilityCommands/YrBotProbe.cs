@@ -27,6 +27,7 @@ namespace OpenRA.Mods.YR
 					Console.WriteLine($"CHECK {t} {a.Info.Name} {a.Location} {a.Owner.InternalName} health={a.TraitOrDefault<IHealth>()?.HP}");
 			}
 			if (t % 250 != 0 && t != 2) return;
+			if (t == 250 || t == 3000 || t == 15000) Console.WriteLine($"PROGRESS {t} clouds={w.Actors.Count(x=>x.Info.Name == "viruscloud")}");
 			foreach (var p in w.Players.Where(p => p.IsBot))
 			{
 				var a = w.Actors.Where(b => b.Owner == p && b.IsInWorld && !b.IsDead).ToArray();
