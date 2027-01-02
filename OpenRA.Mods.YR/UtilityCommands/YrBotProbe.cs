@@ -12,6 +12,20 @@ namespace OpenRA.Mods.YR
 		{
 			var w = self.World;
 			var t = w.WorldTick;
+			if (t == 150 && w.LocalPlayer != null)
+			{
+				var a = w.LocalPlayer.PlayerActor;
+				foreach (var power in a.Trait<SupportPowerManager>().Powers.Values.Where(x => x.Ready))
+				{
+					Console.WriteLine($"POWER {power.Key}");
+					w.IssueOrder(new Order(power.Key, a, Target.FromCell(w, power.Key == "Psychicdominator" ? new CPos(80, 4) : new CPos(45, 2)), false));
+				}
+			}
+			if (t == 2 || t == 250)
+			{
+				foreach (var a in w.Actors.Where(x => x.Info.Name == "engineer" || x.Info.Name == "gacnst" || x.Info.Name == "mtnk"))
+					Console.WriteLine($"CHECK {t} {a.Info.Name} {a.Location} {a.Owner.InternalName} health={a.TraitOrDefault<IHealth>()?.HP}");
+			}
 			if (t % 250 != 0 && t != 2) return;
 			foreach (var p in w.Players.Where(p => p.IsBot))
 			{
